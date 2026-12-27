@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Bronvermelding: Projecticum | Mijn portfolio voor Life Science Datascience</title>
+  <meta name="description" content="Bronvermelding: Projecticum | Mijn portfolio voor Life Science Datascience" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Bronvermelding: Projecticum | Mijn portfolio voor Life Science Datascience" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Bronvermelding: Projecticum | Mijn portfolio voor Life Science Datascience" />
+  
+  
+  
+
+<meta name="author" content="Maurice Boedart" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="r-package-biodatatools-r-package.html"/>
+<link rel="next" href="geparametrizeerde-r-markdown.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Mijn Portfolio</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Welkom!</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#over-dit-portfolio"><i class="fa fa-check"></i>Over dit portfolio</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#mijn-ontwikkeling"><i class="fa fa-check"></i>Mijn ontwikkeling</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html"><i class="fa fa-check"></i>Curriculum Vitae</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#professioneel-profiel"><i class="fa fa-check"></i>Professioneel profiel</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#technische-vaardigheden"><i class="fa fa-check"></i>Technische vaardigheden</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#programmeren-en-softwareontwikkeling"><i class="fa fa-check"></i>Programmeren en softwareontwikkeling</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#data-analyse-en-visualisatie"><i class="fa fa-check"></i>Data-analyse en visualisatie</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bio-informatica"><i class="fa fa-check"></i>Bio-informatica</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#reproduceerbaar-onderzoek"><i class="fa fa-check"></i>Reproduceerbaar onderzoek</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#vaardigheden-in-ontwikkeling"><i class="fa fa-check"></i>Vaardigheden in ontwikkeling</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#relevante-projecten"><i class="fa fa-check"></i>Relevante projecten</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#als-variant-database-assistant"><i class="fa fa-check"></i>ALS Variant Database Assistant</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#biodatatools"><i class="fa fa-check"></i>BioDataTools</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#transcriptomische-data-analyse"><i class="fa fa-check"></i>Transcriptomische data-analyse</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#geautomatiseerde-covid-19-rapportage"><i class="fa fa-check"></i>Geautomatiseerde COVID-19-rapportage</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#wetenschappelijke-reproduceerbaarheid"><i class="fa fa-check"></i>Wetenschappelijke reproduceerbaarheid</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#opleidingen"><i class="fa fa-check"></i>Opleidingen</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bachelor-biologie-en-medisch-laboratoriumonderzoek"><i class="fa fa-check"></i>Bachelor Biologie en medisch laboratoriumonderzoek</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#propedeuse-optometrie"><i class="fa fa-check"></i>Propedeuse Optometrie</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#sportmassage-en-verzorging"><i class="fa fa-check"></i>Sportmassage en Verzorging</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#energy-therapist"><i class="fa fa-check"></i>Energy Therapist</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#vmbo-tl-economie"><i class="fa fa-check"></i>VMBO-TL – Economie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#werkervaring"><i class="fa fa-check"></i>Werkervaring</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#laboratoriummedewerker"><i class="fa fa-check"></i>Laboratoriummedewerker</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#zelfstandig-sportmasseur"><i class="fa fa-check"></i>Zelfstandig sportmasseur</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bestuurservaring"><i class="fa fa-check"></i>Bestuurservaring</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#penningmeester"><i class="fa fa-check"></i>Penningmeester</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#certificaten"><i class="fa fa-check"></i>Certificaten</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#persoonlijke-vaardigheden"><i class="fa fa-check"></i>Persoonlijke vaardigheden</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#talen"><i class="fa fa-check"></i>Talen</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html"><i class="fa fa-check"></i>Toekomstvisie &amp; Professionele Ontwikkeling</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#ambitie-bio-informatica-remote-data-engineering"><i class="fa fa-check"></i>Ambitie: Bio-informatica &amp; Remote Data Engineering</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#huidige-basis-vs.-gewenste-groei"><i class="fa fa-check"></i>Huidige Basis vs. Gewenste Groei</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-pipelines-met-docker.html"><a href="reproduceerbare-bio-informatica-pipelines-met-docker.html"><i class="fa fa-check"></i>Reproduceerbare Bio-informatica Pipelines met Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-pipelines-met-docker.html"><a href="reproduceerbare-bio-informatica-pipelines-met-docker.html#motivatie-relevantie-voor-mijn-toekomstplan"><i class="fa fa-check"></i>Motivatie &amp; Relevantie voor mijn Toekomstplan</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-pipelines-met-docker.html"><a href="reproduceerbare-bio-informatica-pipelines-met-docker.html#leerdoel-aanpak-32-uur"><i class="fa fa-check"></i>Leerdoel &amp; Aanpak (32 uur)</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-pipelines-met-docker.html"><a href="reproduceerbare-bio-informatica-pipelines-met-docker.html#tijdsplanning-urenverdeling"><i class="fa fa-check"></i>Tijdsplanning &amp; Urenverdeling</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i>Data management</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#introductie"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-daur2"><i class="fa fa-check"></i>RNA-seq DAUR2</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository"><i class="fa fa-check"></i>Portfolio repository</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html"><i class="fa fa-check"></i>Data-analyse reproduceren</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#inleiding"><i class="fa fa-check"></i>Inleiding</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#benodigde-packages-en-data-inlezen"><i class="fa fa-check"></i>Benodigde packages en data inlezen</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#data-inspecteren"><i class="fa fa-check"></i>Data inspecteren</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#datatypes-aanpassen"><i class="fa fa-check"></i>Datatypes aanpassen</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#visualisatie-van-de-ruwe-meetgegevens"><i class="fa fa-check"></i>Visualisatie van de ruwe meetgegevens</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#verschillende-experimentele-condities-en-controles"><i class="fa fa-check"></i>Verschillende experimentele condities en controles</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#negatieve-controle"><i class="fa fa-check"></i>Negatieve controle</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#positieve-controle"><i class="fa fa-check"></i>Positieve controle</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#vehicle-controle"><i class="fa fa-check"></i>Vehicle controle</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#normalisatie-van-de-meetgegevens"><i class="fa fa-check"></i>Normalisatie van de meetgegevens</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#nut-van-de-normalisatie"><i class="fa fa-check"></i>Nut van de normalisatie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#visualisatie-van-de-genormaliseerde-meetgegevens"><i class="fa fa-check"></i>Visualisatie van de genormaliseerde meetgegevens</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#vervolgonderzoek-dose-response-analyse"><i class="fa fa-check"></i>Vervolgonderzoek: dose-response-analyse</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#conclusie"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html"><i class="fa fa-check"></i>Article Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#artikelkeuze"><i class="fa fa-check"></i>Artikelkeuze</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#artikelreferentie"><i class="fa fa-check"></i>Artikelreferentie</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#onderzoeksvraag"><i class="fa fa-check"></i>Onderzoeksvraag</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#methode-en-resultaten"><i class="fa fa-check"></i>Methode en resultaten</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#transparantiecriteria"><i class="fa fa-check"></i>Transparantiecriteria</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#transparency-assessment"><i class="fa fa-check"></i>Transparency Assessment</a>
+<ul>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#interpretatie-van-de-transparantie"><i class="fa fa-check"></i>Interpretatie van de transparantie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#computational-reproducibility"><i class="fa fa-check"></i>Computational Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#beschikbaarheid-van-data-en-code"><i class="fa fa-check"></i>Beschikbaarheid van data en code</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#beschrijving-van-de-r-code"><i class="fa fa-check"></i>Beschrijving van de R-code</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#selectie-van-de-te-reproduceren-figuur"><i class="fa fa-check"></i>Selectie van de te reproduceren figuur</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#werking-van-de-geselecteerde-r-scripts"><i class="fa fa-check"></i>Werking van de geselecteerde R-scripts</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#leesbaarheid-van-de-r-code"><i class="fa fa-check"></i>Leesbaarheid van de R-code</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#softwareomgeving"><i class="fa fa-check"></i>Softwareomgeving</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#reproductie-van-figure-1"><i class="fa fa-check"></i>Reproductie van Figure 1</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#logboek-reproduceerbaarheid"><i class="fa fa-check"></i>Logboek reproduceerbaarheid</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#resultaat-van-de-reproductie"><i class="fa fa-check"></i>Resultaat van de reproductie</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#beoordeling-van-de-computationele-reproduceerbaarheid"><i class="fa fa-check"></i>Beoordeling van de computationele reproduceerbaarheid</a></li>
+<li class="chapter" data-level="" data-path="article-reproducibility.html"><a href="article-reproducibility.html#conclusie-1"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html"><i class="fa fa-check"></i>R package: BioDataTools {r-package}</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#introduction"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#package-development"><i class="fa fa-check"></i>Package development</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#package-structure"><i class="fa fa-check"></i>Package structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#description"><i class="fa fa-check"></i>DESCRIPTION</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#namespace"><i class="fa fa-check"></i>NAMESPACE</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#package-functionality"><i class="fa fa-check"></i>Package functionality</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#check_missing"><i class="fa fa-check"></i>check_missing()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#remove_low_variance"><i class="fa fa-check"></i>remove_low_variance()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#summarize_groups"><i class="fa fa-check"></i>summarize_groups()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#plot_distribution"><i class="fa fa-check"></i>plot_distribution()</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#package-documentation"><i class="fa fa-check"></i>Package documentation</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#roxygen2-documentation"><i class="fa fa-check"></i>Roxygen2 documentation</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#vignette"><i class="fa fa-check"></i>Vignette</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#quality-control"><i class="fa fa-check"></i>Quality control</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#manual-function-verification"><i class="fa fa-check"></i>Manual function verification</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#r-cmd-check"><i class="fa fa-check"></i>R CMD check</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#installation-from-github"><i class="fa fa-check"></i>Installation from GitHub</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#demonstration-of-biodatatools"><i class="fa fa-check"></i>Demonstration of BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#simulated-biological-dataset"><i class="fa fa-check"></i>Simulated biological dataset</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#missing-value-assessment"><i class="fa fa-check"></i>Missing value assessment</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#low-variance-filtering"><i class="fa fa-check"></i>Low-variance filtering</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#group-based-descriptive-statistics"><i class="fa fa-check"></i>Group-based descriptive statistics</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#data-visualization"><i class="fa fa-check"></i>Data visualization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#limitations"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#reflection"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools-r-package.html"><a href="r-package-biodatatools-r-package.html#conclusion"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="bronvermelding-projecticum.html"><a href="bronvermelding-projecticum.html"><i class="fa fa-check"></i>Bronvermelding: Projecticum</a>
+<ul>
+<li class="chapter" data-level="" data-path="bronvermelding-projecticum.html"><a href="bronvermelding-projecticum.html#introductie-1"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="bronvermelding-projecticum.html"><a href="bronvermelding-projecticum.html#referenties"><i class="fa fa-check"></i>Referenties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html"><i class="fa fa-check"></i>Geparametrizeerde R Markdown</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#introductie-2"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#dataset"><i class="fa fa-check"></i>Dataset</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#dataset-characteristics"><i class="fa fa-check"></i>Dataset characteristics</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#relevant-variables"><i class="fa fa-check"></i>Relevant variables</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#exploratory-data-analysis"><i class="fa fa-check"></i>Exploratory Data Analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#data-import"><i class="fa fa-check"></i>Data import</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#geographical-and-temporal-coverage"><i class="fa fa-check"></i>Geographical and temporal coverage</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#date-conversion"><i class="fa fa-check"></i>Date conversion</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#data-quality-assessment"><i class="fa fa-check"></i>Data quality assessment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#development-of-the-analysis"><i class="fa fa-check"></i>Development of the analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#initial-data-filtering"><i class="fa fa-check"></i>Initial data filtering</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#descriptive-statistics"><i class="fa fa-check"></i>Descriptive statistics</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#initial-visualizations"><i class="fa fa-check"></i>Initial visualizations</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#parameterization"><i class="fa fa-check"></i>Parameterization</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#yaml-configuration"><i class="fa fa-check"></i>YAML configuration</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#dynamic-data-filtering"><i class="fa fa-check"></i>Dynamic data filtering</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#empty-dataset-validation"><i class="fa fa-check"></i>Empty dataset validation</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#dynamic-report-subtitles"><i class="fa fa-check"></i>Dynamic report subtitles</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#visualization"><i class="fa fa-check"></i>Visualization</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#non-consecutive-reporting-periods"><i class="fa fa-check"></i>Non-consecutive reporting periods</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#covid-19-cases"><i class="fa fa-check"></i>COVID-19 cases</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#covid-19-deaths"><i class="fa fa-check"></i>COVID-19 deaths</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#automated-report-generation"><i class="fa fa-check"></i>Automated report generation</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#netherlands-january-to-march-2021"><i class="fa fa-check"></i>Netherlands — January to March 2021</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#germany-april-to-june-2020"><i class="fa fa-check"></i>Germany — April to June 2020</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#italy-july-to-september-2022"><i class="fa fa-check"></i>Italy — July to September 2022</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#netherlands-non-consecutive-months"><i class="fa fa-check"></i>Netherlands — Non-consecutive months</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#report-gallery"><i class="fa fa-check"></i>Report Gallery</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#validation"><i class="fa fa-check"></i>Validation</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#limitations-1"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#reflection-1"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="geparametrizeerde-r-markdown.html"><a href="geparametrizeerde-r-markdown.html#conclusion-1"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Mijn portfolio voor Life Science Datascience</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="bronvermelding-projecticum" class="section level1 unnumbered hasAnchor">
+<h1>Bronvermelding: Projecticum<a href="bronvermelding-projecticum.html#bronvermelding-projecticum" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="introductie-1" class="section level2 unnumbered hasAnchor">
+<h2>Introductie<a href="bronvermelding-projecticum.html#introductie-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Amyotrofische laterale sclerose (ALS) is een progressieve neurodegeneratieve aandoening waarbij motorische zenuwcellen worden aangetast. Genetische factoren spelen een belangrijke rol in het ontstaan en de ontwikkeling van ALS. Onderzoek naar zowel veelvoorkomende als zeldzame genetische varianten kan bijdragen aan een beter begrip van de onderliggende biologische mechanismen <span class="citation">(<a href="bronvermelding-projecticum.html#ref-vanRheenen2021"><span class="nocase">Rheenen et al.</span> 2021</a>)</span>.</p>
+<p>Project MinE is een internationaal onderzoeksinitiatief dat grootschalige whole-genome sequencing gebruikt om genetische risicofactoren voor ALS te onderzoeken <span class="citation">(<a href="bronvermelding-projecticum.html#ref-projectmine2018">Project MinE ALS Sequencing Consortium 2018</a>)</span>. De grote hoeveelheid genetische informatie maakt het belangrijk dat onderzoekers deze gegevens op een toegankelijke en overzichtelijke manier kunnen verkennen. De Project MinE-databrowser is ontwikkeld om genetische variantinformatie en bijbehorende statistische analyses beschikbaar te maken voor onderzoekers met uiteenlopende achtergronden <span class="citation">(<a href="bronvermelding-projecticum.html#ref-vanDerSpek2019">Spek et al. 2019</a>)</span>.</p>
+<p>Voortbouwend op deze onderzoekscontext is de <em>Project MinE ALS Variant Database Assistant</em> ontwikkeld. Deze applicatie maakt het mogelijk om met natuurlijke taal vragen te stellen over genetische variantgegevens. De oorspronkelijke software combineert R, een lokaal taalmodel, databasequery’s en externe tools om gebruikersvragen te verwerken en antwoorden te genereren <span class="citation">(<a href="bronvermelding-projecticum.html#ref-engelsGitHub">Engels et al., n.d.</a>)</span>. Voor de communicatie tussen het taalmodel en externe hulpmiddelen wordt onder andere het Model Context Protocol (MCP) gebruikt. Dit protocol biedt een gestandaardiseerde manier om AI-toepassingen met databronnen en tools te verbinden <span class="citation">(<a href="bronvermelding-projecticum.html#ref-anthropic2024">Anthropic 2024</a>)</span>.</p>
+<p>De aanwezigheid van een werkende applicatie betekent echter niet automatisch dat de onderliggende software eenvoudig te begrijpen of te onderhouden is. Wetenschappelijke software bestaat vaak uit meerdere onderling afhankelijke componenten. Ontbrekende documentatie en onduidelijke programmastructuren kunnen het hergebruik en de verdere ontwikkeling bemoeilijken. Taschuk en Wilson <span class="citation">(<a href="bronvermelding-projecticum.html#ref-taschuk2017">2017</a>)</span> benadrukken daarom het belang van robuuste, goed gedocumenteerde onderzoekssoftware. Ook Sandve et al. <span class="citation">(<a href="bronvermelding-projecticum.html#ref-sandve2013">2013</a>)</span> beschrijven hoe inzichtelijke en reproduceerbare computationele workflows de betrouwbaarheid van wetenschappelijk onderzoek ondersteunen.</p>
+<p>Binnen dit Projecticum werken Anouk Leendertse en Maurice Boedart aan de documentatie en verbetering van de bestaande ALS-databasepipeline bij UMC Utrecht. De nadruk ligt op het verduidelijken van de functies, de onderlinge afhankelijkheden en de verwerking van gebruikersvragen. De werkzaamheden richten zich op het verbeteren van de codeleesbaarheid, het toegankelijk maken van de verwerkingslogica en het ondersteunen van toekomstig onderhoud, waarbij de bestaande functionaliteit behouden moet blijven.</p>
+<p>Het doel van dit project is daarmee niet om een nieuw AI-model of een nieuwe ALS-database te ontwikkelen, maar om de bestaande software begrijpelijker en beter onderhoudbaar te maken.</p>
+</div>
+<div id="referenties" class="section level2 unnumbered hasAnchor">
+<h2>Referenties<a href="bronvermelding-projecticum.html#referenties" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-anthropic2024" class="csl-entry">
+Anthropic. 2024. <span>“Introducing the Model Context Protocol.”</span> <a href="https://www.anthropic.com/news/model-context-protocol">https://www.anthropic.com/news/model-context-protocol</a>.
+</div>
+<div id="ref-engelsGitHub" class="csl-entry">
+Engels, Luuk, Robin Jansen, and Siard Groot. n.d. <span>“Project MinE ALS Variant Database Assistant.”</span> Accessed December 27, 2026. <a href="https://github.com/ProjecticumDataScience/project_ALS_databse">https://github.com/ProjecticumDataScience/project_ALS_databse</a>.
+</div>
+<div id="ref-projectmine2018" class="csl-entry">
+Project MinE ALS Sequencing Consortium. 2018. <span>“Project MinE: Study Design and Pilot Analyses of a Large-Scale Whole-Genome Sequencing Study in Amyotrophic Lateral Sclerosis.”</span> <em>European Journal of Human Genetics</em> 26 (10): 1537–46. <a href="https://doi.org/10.1038/s41431-018-0177-4">https://doi.org/10.1038/s41431-018-0177-4</a>.
+</div>
+<div id="ref-vanRheenen2021" class="csl-entry">
+<span class="nocase">Rheenen, Wouter van et al.</span> 2021. <span>“Common and Rare Variant Association Analyses in Amyotrophic Lateral Sclerosis Identify 15 Risk Loci with Distinct Genetic Architectures and Neuron-Specific Biology.”</span> <em>Nature Genetics</em> 53 (12): 1636–48. <a href="https://doi.org/10.1038/s41588-021-00973-1">https://doi.org/10.1038/s41588-021-00973-1</a>.
+</div>
+<div id="ref-sandve2013" class="csl-entry">
+Sandve, Geir Kjetil, Anton Nekrutenko, James Taylor, and Eivind Hovig. 2013. <span>“Ten Simple Rules for Reproducible Computational Research.”</span> <em>PLOS Computational Biology</em> 9 (10): e1003285. <a href="https://doi.org/10.1371/journal.pcbi.1003285">https://doi.org/10.1371/journal.pcbi.1003285</a>.
+</div>
+<div id="ref-vanDerSpek2019" class="csl-entry">
+Spek, Rick A. A. van der, Wouter van Rheenen, Sara L. Pulit, Kevin P. Kenna, Leonard H. van den Berg, and Jan H. Veldink. 2019. <span>“The Project MinE Databrowser: Bringing Large-Scale Whole-Genome Sequencing in <span>ALS</span> to Researchers and the Public.”</span> <em>Amyotrophic Lateral Sclerosis and Frontotemporal Degeneration</em> 20 (5-6): 432–40. <a href="https://doi.org/10.1080/21678421.2019.1606244">https://doi.org/10.1080/21678421.2019.1606244</a>.
+</div>
+<div id="ref-taschuk2017" class="csl-entry">
+Taschuk, Morgan, and Greg Wilson. 2017. <span>“Ten Simple Rules for Making Research Software More Robust.”</span> <em>PLOS Computational Biology</em> 13 (4): e1005412. <a href="https://doi.org/10.1371/journal.pcbi.1005412">https://doi.org/10.1371/journal.pcbi.1005412</a>.
+</div>
+</div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="r-package-biodatatools-r-package.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="geparametrizeerde-r-markdown.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

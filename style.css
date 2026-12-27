@@ -18,3 +18,150 @@ h1, h2, h3 {
 p {
   font-size: 16px;
 }
+
+
+/* =========================================
+   COVID-19 Report Gallery
+   ========================================= */
+
+.covid-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+  align-items: stretch;
+}
+
+.covid-report-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid #dce1e6;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  color: #243447;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.covid-report-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+  border-color: #4682b4;
+}
+
+.covid-report-flag {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.covid-report-card h3 {
+  font-size: 21px !important;
+  margin: 0 0 8px !important;
+}
+
+.covid-report-card p {
+  margin: 0 0 10px !important;
+  font-size: 14px;
+}
+
+.covid-report-description {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.covid-report-link {
+  display: block;
+  margin-top: auto;
+  font-weight: 600;
+  color: #2563a6 !important;
+  text-decoration: none !important;
+}
+
+.covid-report-link:hover {
+  text-decoration: underline !important;
+}
+
+/* Responsive layout for smaller screens */
+@media screen and (max-width: 600px) {
+  .covid-report-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* =========================================
+   Curriculum Vitae
+   ========================================= */
+
+.cv-header {
+  padding: 32px;
+  margin: 24px 0;
+  background-color: #f1f5f9;
+  border-left: 5px solid #183c50;
+  border-radius: 8px;
+  color: #334155;
+}
+
+.cv-name {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #183c50;
+  margin-bottom: 8px;
+}
+
+.cv-subtitle {
+  font-size: 17px;
+  font-weight: 500;
+  color: #526779;
+  margin-bottom: 20px;
+}
+
+.cv-header a {
+  color: #2563a6 !important;
+  text-decoration: none !important;
+}
+
+.cv-header a:hover {
+  text-decoration: underline !important;
+}
+
+.cv-language {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #dce1e6;
+  font-size: 14px;
+}
+
+.cv-language a {
+  color: #2563a6 !important;
+  text-decoration: none !important;
+}
+
+.cv-language a:hover {
+  text-decoration: underline !important;
+}
+
+@media screen and (max-width: 600px) {
+  .cv-header {
+    padding: 20px;
+  }
+
+  .cv-name {
+    font-size: 26px;
+  }
+
+  .cv-subtitle {
+    font-size: 15px;
+  }
+}

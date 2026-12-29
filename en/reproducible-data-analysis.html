@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Reproducible Data Analysis | Portfolio – Data Science for Biology</title>
+  <meta name="description" content="Reproducible Data Analysis | Portfolio – Data Science for Biology" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Reproducible Data Analysis | Portfolio – Data Science for Biology" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reproducible Data Analysis | Portfolio – Data Science for Biology" />
+  
+  
+  
+
+<meta name="author" content="Maurice Boedart" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="data-management.html"/>
+<link rel="next" href="reproducibility-of-a-scientific-article.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">My Portfolio</a></li>
+<li class="portfolio-language-switch">
+  <div class="language-switch">
+    <a class="language-option" href="../index.html" lang="nl" title="Nederlandstalig portfolio">🇳🇱 NL</a>
+    <span class="language-option language-active" aria-current="true">🇬🇧 EN</span>
+  </div>
+</li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#about-this-portfolio"><i class="fa fa-check"></i>About this portfolio</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#knowledge-and-skills"><i class="fa fa-check"></i>Knowledge and skills</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#my-development"><i class="fa fa-check"></i>My development</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#portfolio-structure"><i class="fa fa-check"></i>Portfolio structure</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html"><i class="fa fa-check"></i>Curriculum Vitae</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#professional-profile"><i class="fa fa-check"></i>Professional profile</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#technical-skills"><i class="fa fa-check"></i>Technical skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#programming-and-software-development"><i class="fa fa-check"></i>Programming and software development</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#data-analysis-and-visualization"><i class="fa fa-check"></i>Data analysis and visualization</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bioinformatics"><i class="fa fa-check"></i>Bioinformatics</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#reproducible-research"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#skills-in-development"><i class="fa fa-check"></i>Skills in development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#selected-projects"><i class="fa fa-check"></i>Selected projects</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#als-variant-database-assistant"><i class="fa fa-check"></i>ALS Variant Database Assistant</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#biodatatools"><i class="fa fa-check"></i>BioDataTools</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#transcriptomic-data-analysis"><i class="fa fa-check"></i>Transcriptomic data analysis</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#automated-covid-19-reporting"><i class="fa fa-check"></i>Automated COVID-19 reporting</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#scientific-reproducibility"><i class="fa fa-check"></i>Scientific reproducibility</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#education"><i class="fa fa-check"></i>Education</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#work-experience"><i class="fa fa-check"></i>Work experience</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#board-experience"><i class="fa fa-check"></i>Board experience</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#treasurer"><i class="fa fa-check"></i>Treasurer</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#certifications"><i class="fa fa-check"></i>Certifications</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#personal-skills"><i class="fa fa-check"></i>Personal skills</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#languages"><i class="fa fa-check"></i>Languages</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html"><i class="fa fa-check"></i>Career Vision &amp; Professional Development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#professional-ambitions"><i class="fa fa-check"></i>Professional ambitions</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#my-ideal-job"><i class="fa fa-check"></i>My ideal job</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#international-and-location-independent-working-environment"><i class="fa fa-check"></i>International and location-independent working environment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#current-knowledge-and-skills"><i class="fa fa-check"></i>Current knowledge and skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#biological-and-analytical-knowledge"><i class="fa fa-check"></i>Biological and analytical knowledge</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#programming-skills"><i class="fa fa-check"></i>Programming skills</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reproducible-research-1"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#practical-experience-during-the-projecticum"><i class="fa fa-check"></i>Practical experience during the Projecticum</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#competency-assessment"><i class="fa fa-check"></i>Competency assessment</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#desired-professional-development"><i class="fa fa-check"></i>Desired professional development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#python"><i class="fa fa-check"></i>Python</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#sql-and-biological-databases"><i class="fa fa-check"></i>SQL and biological databases</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#linux-bash-and-workflow-automation"><i class="fa fa-check"></i>Linux, Bash and workflow automation</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#docker-and-containerization"><i class="fa fa-check"></i>Docker and containerization</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#software-development-and-data-engineering"><i class="fa fa-check"></i>Software development and data engineering</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#hpc-and-cloud-computing"><i class="fa fa-check"></i>HPC and cloud computing</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#artificial-intelligence-and-llm-integration"><i class="fa fa-check"></i>Artificial intelligence and LLM integration</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#personal-development-plan"><i class="fa fa-check"></i>Personal development plan</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#flexibility-of-my-development-plan"><i class="fa fa-check"></i>Flexibility of my development plan</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reflection"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#conclusion"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html"><i class="fa fa-check"></i>Reproducible Bioinformatics with Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#introduction-2"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#motivation-and-relevance-to-my-career-plans"><i class="fa fa-check"></i>Motivation and relevance to my career plans</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#learning-objectives"><i class="fa fa-check"></i>Learning objectives</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-planning"><i class="fa fa-check"></i>Original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#theoretical-background"><i class="fa fa-check"></i>Theoretical background</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#what-is-docker"><i class="fa fa-check"></i>What is Docker?</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#important-docker-concepts"><i class="fa fa-check"></i>Important Docker concepts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-in-bioinformatics"><i class="fa fa-check"></i>Docker in bioinformatics</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-bioinformatics-application"><i class="fa fa-check"></i>Selection of the bioinformatics application</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-bulk-rna-seq-project"><i class="fa fa-check"></i>Original bulk RNA-seq project</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#scope-of-the-assignment"><i class="fa fa-check"></i>Scope of the assignment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#installation-and-validation-of-docker"><i class="fa fa-check"></i>Installation and validation of Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-desktop"><i class="fa fa-check"></i>Docker Desktop</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#first-docker-container"><i class="fa fa-check"></i>First Docker container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-the-docker-image"><i class="fa fa-check"></i>Development of the Docker image</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#project-structure"><i class="fa fa-check"></i>Project structure</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-base-image"><i class="fa fa-check"></i>Selection of the base image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerfile"><i class="fa fa-check"></i>Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#explanation-of-the-dockerfile"><i class="fa fa-check"></i>Explanation of the Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerignore"><i class="fa fa-check"></i>Dockerignore</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#building-the-image"><i class="fa fa-check"></i>Building the image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#interactive-container"><i class="fa fa-check"></i>Interactive container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#validation-of-the-software-environment"><i class="fa fa-check"></i>Validation of the software environment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation"><i class="fa fa-check"></i>Package validation</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#bind-mounts"><i class="fa fa-check"></i>Bind mounts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation-results"><i class="fa fa-check"></i>Package validation results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-deseq2-validation"><i class="fa fa-check"></i>Functional DESeq2 validation</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#objective"><i class="fa fa-check"></i>Objective</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#simulation-design"><i class="fa fa-check"></i>Simulation design</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#generation-of-count-data"><i class="fa fa-check"></i>Generation of count data</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#differential-gene-expression"><i class="fa fa-check"></i>Differential Gene Expression</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#execution-within-docker"><i class="fa fa-check"></i>Execution within Docker</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-validation-results"><i class="fa fa-check"></i>Functional validation results</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#summary-of-the-analytical-results"><i class="fa fa-check"></i>Summary of the analytical results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#classification-results"><i class="fa fa-check"></i>Classification results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#volcano-plot"><i class="fa fa-check"></i>Volcano plot</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility"><i class="fa fa-check"></i>Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#method"><i class="fa fa-check"></i>Method</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility-test-results"><i class="fa fa-check"></i>Reproducibility test results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#publication-on-docker-hub"><i class="fa fa-check"></i>Publication on Docker Hub</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#distribution-of-the-docker-image"><i class="fa fa-check"></i>Distribution of the Docker image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-environment-for-bulk-rna-seq"><i class="fa fa-check"></i>Docker environment for bulk RNA-seq</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#using-the-published-image"><i class="fa fa-check"></i>Using the published image</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#problems-and-solutions"><i class="fa fa-check"></i>Problems and solutions</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#documentation-and-final-product"><i class="fa fa-check"></i>Documentation and final product</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#limitations"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-my-learning-process"><i class="fa fa-check"></i>Reflection on my learning process</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-technical-skills"><i class="fa fa-check"></i>Development of technical skills</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-the-original-planning"><i class="fa fa-check"></i>Reflection on the original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#further-professional-development"><i class="fa fa-check"></i>Further professional development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#conclusion-1"><i class="fa fa-check"></i>Conclusion</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#references"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i>Data Management</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-daur2"><i class="fa fa-check"></i>RNA-seq DAUR2</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#introduction-3"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#organization-of-project-files"><i class="fa fa-check"></i>Organization of project files</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-directory-structure"><i class="fa fa-check"></i>RNA-seq project directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-readme"><i class="fa fa-check"></i>RNA-seq project README</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository"><i class="fa fa-check"></i>Portfolio repository</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#file-organization"><i class="fa fa-check"></i>File organization</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics-1"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-directory-structure"><i class="fa fa-check"></i>Portfolio repository directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-readme"><i class="fa fa-check"></i>Portfolio repository README</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#reflection-1"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#conclusion-2"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html"><i class="fa fa-check"></i>Reproducible Data Analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#introduction-4"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#required-packages-and-data-import"><i class="fa fa-check"></i>Required packages and data import</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-inspection"><i class="fa fa-check"></i>Data inspection</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-type-correction"><i class="fa fa-check"></i>Data type correction</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#inspection-of-concentrations-and-missing-values"><i class="fa fa-check"></i>Inspection of concentrations and missing values</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-raw-measurements"><i class="fa fa-check"></i>Visualization of the raw measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#experimental-conditions-and-controls"><i class="fa fa-check"></i>Experimental conditions and controls</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#negative-control"><i class="fa fa-check"></i>Negative control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#positive-control"><i class="fa fa-check"></i>Positive control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#vehicle-control"><i class="fa fa-check"></i>Vehicle control</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#normalization-of-the-measurements"><i class="fa fa-check"></i>Normalization of the measurements</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#purpose-of-normalization"><i class="fa fa-check"></i>Purpose of normalization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-normalized-measurements"><i class="fa fa-check"></i>Visualization of the normalized measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#follow-up-research-dose-response-analysis"><i class="fa fa-check"></i>Follow-up research: dose-response analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#step-by-step-plan-for-dose-response-analysis-in-r"><i class="fa fa-check"></i>Step-by-step plan for dose-response analysis in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#conclusion-3"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html"><i class="fa fa-check"></i>Reproducibility of a Scientific Article</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-selection"><i class="fa fa-check"></i>Article selection</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-reference"><i class="fa fa-check"></i>Article reference</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#research-question"><i class="fa fa-check"></i>Research question</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#methods-and-results"><i class="fa fa-check"></i>Methods and results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-criteria"><i class="fa fa-check"></i>Transparency criteria</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-assessment"><i class="fa fa-check"></i>Transparency assessment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#interpretation-of-transparency"><i class="fa fa-check"></i>Interpretation of transparency</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#computational-reproducibility"><i class="fa fa-check"></i>Computational Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#availability-of-data-and-code"><i class="fa fa-check"></i>Availability of data and code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#description-of-the-r-code"><i class="fa fa-check"></i>Description of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#selection-of-the-figure-for-reproduction"><i class="fa fa-check"></i>Selection of the figure for reproduction</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#functionality-of-the-selected-r-scripts"><i class="fa fa-check"></i>Functionality of the selected R scripts</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#readability-of-the-r-code"><i class="fa fa-check"></i>Readability of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#software-environment"><i class="fa fa-check"></i>Software environment</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-of-figure-1"><i class="fa fa-check"></i>Reproduction of Figure 1</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproducibility-logbook"><i class="fa fa-check"></i>Reproducibility logbook</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-results"><i class="fa fa-check"></i>Reproduction results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#assessment-of-computational-reproducibility"><i class="fa fa-check"></i>Assessment of computational reproducibility</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#conclusion-4"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html"><i class="fa fa-check"></i>R package: BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#introduction-5"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-development"><i class="fa fa-check"></i>Package development</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-structure"><i class="fa fa-check"></i>Package structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#description"><i class="fa fa-check"></i>DESCRIPTION</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#namespace"><i class="fa fa-check"></i>NAMESPACE</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-functionality"><i class="fa fa-check"></i>Package functionality</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#check_missing"><i class="fa fa-check"></i>check_missing()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#remove_low_variance"><i class="fa fa-check"></i>remove_low_variance()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#summarize_groups"><i class="fa fa-check"></i>summarize_groups()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#plot_distribution"><i class="fa fa-check"></i>plot_distribution()</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#documentation"><i class="fa fa-check"></i>Documentation</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#roxygen2-documentation"><i class="fa fa-check"></i>Roxygen2 documentation</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#vignette"><i class="fa fa-check"></i>Vignette</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#quality-control"><i class="fa fa-check"></i>Quality control</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#manual-function-verification"><i class="fa fa-check"></i>Manual function verification</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#r-cmd-check"><i class="fa fa-check"></i>R CMD check</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#installation-from-github"><i class="fa fa-check"></i>Installation from GitHub</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#demonstration-of-biodatatools"><i class="fa fa-check"></i>Demonstration of BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#simulated-biological-dataset"><i class="fa fa-check"></i>Simulated biological dataset</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#missing-value-assessment"><i class="fa fa-check"></i>Missing value assessment</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#low-variance-filtering"><i class="fa fa-check"></i>Low-variance filtering</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#descriptive-statistics-per-group"><i class="fa fa-check"></i>Descriptive statistics per group</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#data-visualization"><i class="fa fa-check"></i>Data visualization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#limitations-1"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#reflection-2"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#conclusion-5"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html"><i class="fa fa-check"></i>References: Projecticum</a>
+<ul>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#introduction-6"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#references-1"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html"><i class="fa fa-check"></i>Parameterized R Markdown</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#introduction-7"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset"><i class="fa fa-check"></i>Dataset</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset-characteristics"><i class="fa fa-check"></i>Dataset characteristics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#relevant-variables"><i class="fa fa-check"></i>Relevant variables</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#exploratory-data-analysis-eda"><i class="fa fa-check"></i>Exploratory Data Analysis (EDA)</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-import"><i class="fa fa-check"></i>Data import</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#geographical-and-temporal-coverage"><i class="fa fa-check"></i>Geographical and temporal coverage</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#date-conversion"><i class="fa fa-check"></i>Date conversion</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-quality-assessment"><i class="fa fa-check"></i>Data quality assessment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#development-of-the-analysis"><i class="fa fa-check"></i>Development of the analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-data-filtering"><i class="fa fa-check"></i>Initial data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#descriptive-statistics"><i class="fa fa-check"></i>Descriptive statistics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-visualizations"><i class="fa fa-check"></i>Initial visualizations</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#parameterization"><i class="fa fa-check"></i>Parameterization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#yaml-configuration"><i class="fa fa-check"></i>YAML configuration</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-data-filtering"><i class="fa fa-check"></i>Dynamic data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation-of-empty-datasets"><i class="fa fa-check"></i>Validation of empty datasets</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-report-subtitles"><i class="fa fa-check"></i>Dynamic report subtitles</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#visualization"><i class="fa fa-check"></i>Visualization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#non-consecutive-reporting-periods"><i class="fa fa-check"></i>Non-consecutive reporting periods</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-cases"><i class="fa fa-check"></i>COVID-19 cases</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-deaths"><i class="fa fa-check"></i>COVID-19 deaths</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#automated-reporting"><i class="fa fa-check"></i>Automated reporting</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-january-through-march-2021"><i class="fa fa-check"></i>Netherlands – January through March 2021</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#germany-april-through-june-2020"><i class="fa fa-check"></i>Germany – April through June 2020</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#italy-july-through-september-2022"><i class="fa fa-check"></i>Italy – July through September 2022</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-non-consecutive-months"><i class="fa fa-check"></i>Netherlands – Non-consecutive months</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#report-gallery"><i class="fa fa-check"></i>Report gallery</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation"><i class="fa fa-check"></i>Validation</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#limitations-2"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#reflection-3"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#conclusion-6"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Portfolio – Data Science for Biology</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="reproducible-data-analysis" class="section level1 unnumbered hasAnchor">
+<h1>Reproducible Data Analysis<a href="reproducible-data-analysis.html#reproducible-data-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="introduction-4" class="section level2 unnumbered hasAnchor">
+<h2>Introduction<a href="reproducible-data-analysis.html#introduction-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In this assignment, an existing dataset from the Innovative Testing in Life Sciences &amp; Chemistry research group at HU University of Applied Sciences is analyzed. The objective of this assignment is to reproduce another researcher’s data analysis as accurately and reproducibly as possible using R and R Markdown.</p>
+<p>The dataset contains experimental data in which <em>Caenorhabditis elegans</em> (<em>C. elegans</em>) was exposed to different concentrations of several chemical compounds. <em>C. elegans</em> is a small nematode widely used as a model organism in biological and toxicological research. The organism is suitable for this type of research because it is relatively easy to cultivate, and the effects of chemical compounds can be investigated under controlled conditions.</p>
+<p>The dataset contains measurements of the number of offspring produced by the worms following exposure to different chemical compounds. The number of offspring can be used as an indicator of potential effects of chemical exposure on reproduction.</p>
+<p>The objective of the analysis is to inspect the dataset, visualize the measurements and normalize the results relative to the negative control. Additionally, a possible follow-up investigation using dose-response analysis is described.</p>
+</div>
+<div id="required-packages-and-data-import" class="section level2 unnumbered hasAnchor">
+<h2>Required packages and data import<a href="reproducible-data-analysis.html#required-packages-and-data-import" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Several R packages are used for this analysis. The readxl package is used to import the Excel dataset. The tidyverse package provides several functions for processing, inspecting and visualizing data. The graphs are primarily created using ggplot2, which is part of the tidyverse.</p>
+<p>The dataset is imported from an Excel file stored in the Data directory within the R project. By using a relative file path, the analysis can also be performed by other researchers, provided that the project structure is maintained.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="reproducible-data-analysis.html#cb30-1" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb30-2"><a href="reproducible-data-analysis.html#cb30-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb30-3"><a href="reproducible-data-analysis.html#cb30-3" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="reproducible-data-analysis.html#cb30-4" tabindex="-1"></a><span class="co"># Import the experimental data from the Excel file</span></span>
+<span id="cb30-5"><a href="reproducible-data-analysis.html#cb30-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(</span>
+<span id="cb30-6"><a href="reproducible-data-analysis.html#cb30-6" tabindex="-1"></a>  <span class="st">&quot;Data/CE.LIQ.FLOW.062_Tidydata.xlsx&quot;</span>,</span>
+<span id="cb30-7"><a href="reproducible-data-analysis.html#cb30-7" tabindex="-1"></a>  <span class="at">sheet =</span> <span class="st">&quot;expParameters&quot;</span></span>
+<span id="cb30-8"><a href="reproducible-data-analysis.html#cb30-8" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="data-inspection" class="section level2 unnumbered hasAnchor">
+<h2>Data inspection<a href="reproducible-data-analysis.html#data-inspection" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>After importing the dataset, the first step is to verify whether the data have been imported correctly. This is an important aspect of reproducible research. If data are imported incorrectly, subsequent calculations and analyses may produce inaccurate results.</p>
+<p>The first six rows of the dataset are displayed using <code>head()</code>. The structure of the dataset is examined using <code>str()</code> and <code>glimpse()</code>. These functions make it possible to inspect the number of variables and the data types assigned to the different columns.</p>
+<p>The presence of missing values is also assessed using <code>colSums(is.na(data))</code>.</p>
+<p>The following variables are particularly important for this analysis:</p>
+<ul>
+<li><code>RawData</code>: the measured number of offspring produced by <em>C. elegans</em>.</li>
+<li><code>compName</code>: the name of the chemical compound to which the worms were exposed.</li>
+<li><code>compConcentration</code>: the concentration of the chemical compound used.</li>
+<li><code>expType</code>: the experimental condition to which each measurement belongs.</li>
+</ul>
+<p>The data types of these variables are important for subsequent analysis. <code>RawData</code> must be numeric because it is used in calculations. <code>compName</code> must be a character variable because it contains the names of the different chemical compounds. <code>compConcentration</code> must be numeric because the concentrations need to be compared and logarithmically transformed.</p>
+<p>During inspection, <code>RawData</code> was found to have been imported as a numeric variable, while <code>compName</code> was imported as a character variable. However, <code>compConcentration</code> was also imported as a character variable. This is not the appropriate data type for a concentration variable. Therefore, this variable is converted to a numeric data type in the following step.</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="reproducible-data-analysis.html#cb31-1" tabindex="-1"></a><span class="co"># Inspect the first six rows</span></span>
+<span id="cb31-2"><a href="reproducible-data-analysis.html#cb31-2" tabindex="-1"></a><span class="fu">head</span>(data)</span></code></pre></div>
+<pre><code>## # A tibble: 6 × 34
+##   plateRow plateColumn vialNr dropCode expType    expReplicate expName       expDate            
+##   &lt;lgl&gt;    &lt;lgl&gt;        &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;             &lt;dbl&gt; &lt;chr&gt;         &lt;dttm&gt;             
+## 1 NA       NA               1 a        experiment            3 CE.LIQ.FLOW.… 2020-11-30 00:00:00
+## 2 NA       NA               1 b        experiment            3 CE.LIQ.FLOW.… 2020-11-30 00:00:00
+## 3 NA       NA               1 c        experiment            3 CE.LIQ.FLOW.… 2020-11-30 00:00:00
+## 4 NA       NA               1 d        experiment            3 CE.LIQ.FLOW.… 2020-11-30 00:00:00
+## 5 NA       NA               1 e        experiment            3 CE.LIQ.FLOW.… 2020-11-30 00:00:00
+## 6 NA       NA               2 a        experiment            3 CE.LIQ.FLOW.… 2020-11-30 00:00:00
+## # ℹ 26 more variables: expResearcher &lt;chr&gt;, expTime &lt;dbl&gt;, expUnit &lt;chr&gt;,
+## #   expVolumeCounted &lt;dbl&gt;, RawData &lt;dbl&gt;, compCASRN &lt;chr&gt;, compName &lt;chr&gt;,
+## #   compConcentration &lt;chr&gt;, compUnit &lt;chr&gt;, compDelivery &lt;chr&gt;, compVehicle &lt;chr&gt;,
+## #   elegansStrain &lt;chr&gt;, elegansInput &lt;dbl&gt;, bacterialStrain &lt;chr&gt;, bacterialTreatment &lt;chr&gt;,
+## #   bacterialOD600 &lt;dbl&gt;, bacterialConcX &lt;dbl&gt;, bacterialVolume &lt;dbl&gt;, bacterialVolUnit &lt;chr&gt;,
+## #   incubationVial &lt;chr&gt;, incubationVolume &lt;dbl&gt;, incubationUnit &lt;chr&gt;, incubationMethod &lt;chr&gt;,
+## #   incubationRPM &lt;dbl&gt;, bubble &lt;lgl&gt;, incubateTemperature &lt;dbl&gt;</code></pre>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="reproducible-data-analysis.html#cb33-1" tabindex="-1"></a><span class="co"># Inspect the structure of the dataset</span></span>
+<span id="cb33-2"><a href="reproducible-data-analysis.html#cb33-2" tabindex="-1"></a><span class="fu">str</span>(data)</span></code></pre></div>
+<pre><code>## tibble [360 × 34] (S3: tbl_df/tbl/data.frame)
+##  $ plateRow           : logi [1:360] NA NA NA NA NA NA ...
+##  $ plateColumn        : logi [1:360] NA NA NA NA NA NA ...
+##  $ vialNr             : num [1:360] 1 1 1 1 1 2 2 2 2 2 ...
+##  $ dropCode           : chr [1:360] &quot;a&quot; &quot;b&quot; &quot;c&quot; &quot;d&quot; ...
+##  $ expType            : chr [1:360] &quot;experiment&quot; &quot;experiment&quot; &quot;experiment&quot; &quot;experiment&quot; ...
+##  $ expReplicate       : num [1:360] 3 3 3 3 3 3 3 3 3 3 ...
+##  $ expName            : chr [1:360] &quot;CE.LIQ.FLOW.062&quot; &quot;CE.LIQ.FLOW.062&quot; &quot;CE.LIQ.FLOW.062&quot; &quot;CE.LIQ.FLOW.062&quot; ...
+##  $ expDate            : POSIXct[1:360], format: &quot;2020-11-30&quot; &quot;2020-11-30&quot; &quot;2020-11-30&quot; ...
+##  $ expResearcher      : chr [1:360] &quot;Sergio Reijnders - Ellis Herder&quot; &quot;Sergio Reijnders - Ellis Herder&quot; &quot;Sergio Reijnders - Ellis Herder&quot; &quot;Sergio Reijnders - Ellis Herder&quot; ...
+##  $ expTime            : num [1:360] 68 68 68 68 68 68 68 68 68 68 ...
+##  $ expUnit            : chr [1:360] &quot;hour&quot; &quot;hour&quot; &quot;hour&quot; &quot;hour&quot; ...
+##  $ expVolumeCounted   : num [1:360] 50 50 50 50 50 50 50 50 50 50 ...
+##  $ RawData            : num [1:360] 44 37 45 47 41 35 41 36 40 38 ...
+##  $ compCASRN          : chr [1:360] &quot;24157-81-1&quot; &quot;24157-81-1&quot; &quot;24157-81-1&quot; &quot;24157-81-1&quot; ...
+##  $ compName           : chr [1:360] &quot;2,6-diisopropylnaphthalene&quot; &quot;2,6-diisopropylnaphthalene&quot; &quot;2,6-diisopropylnaphthalene&quot; &quot;2,6-diisopropylnaphthalene&quot; ...
+##  $ compConcentration  : chr [1:360] &quot;4.99&quot; &quot;4.99&quot; &quot;4.99&quot; &quot;4.99&quot; ...
+##  $ compUnit           : chr [1:360] &quot;nM&quot; &quot;nM&quot; &quot;nM&quot; &quot;nM&quot; ...
+##  $ compDelivery       : chr [1:360] &quot;Liquid&quot; &quot;Liquid&quot; &quot;Liquid&quot; &quot;Liquid&quot; ...
+##  $ compVehicle        : chr [1:360] &quot;controlVehicleA&quot; &quot;controlVehicleA&quot; &quot;controlVehicleA&quot; &quot;controlVehicleA&quot; ...
+##  $ elegansStrain      : chr [1:360] &quot;N2&quot; &quot;N2&quot; &quot;N2&quot; &quot;N2&quot; ...
+##  $ elegansInput       : num [1:360] 25 25 25 25 25 25 25 25 25 25 ...
+##  $ bacterialStrain    : chr [1:360] &quot;OP50&quot; &quot;OP50&quot; &quot;OP50&quot; &quot;OP50&quot; ...
+##  $ bacterialTreatment : chr [1:360] &quot;heated&quot; &quot;heated&quot; &quot;heated&quot; &quot;heated&quot; ...
+##  $ bacterialOD600     : num [1:360] 0.743 0.743 0.743 0.743 0.743 0.743 0.743 0.743 0.743 0.743 ...
+##  $ bacterialConcX     : num [1:360] 8 8 8 8 8 8 8 8 8 8 ...
+##  $ bacterialVolume    : num [1:360] 300 300 300 300 300 300 300 300 300 300 ...
+##  $ bacterialVolUnit   : chr [1:360] &quot;ul&quot; &quot;ul&quot; &quot;ul&quot; &quot;ul&quot; ...
+##  $ incubationVial     : chr [1:360] &quot;1,5 glass vial&quot; &quot;1,5 glass vial&quot; &quot;1,5 glass vial&quot; &quot;1,5 glass vial&quot; ...
+##  $ incubationVolume   : num [1:360] 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 ...
+##  $ incubationUnit     : chr [1:360] &quot;ul&quot; &quot;ul&quot; &quot;ul&quot; &quot;ul&quot; ...
+##  $ incubationMethod   : chr [1:360] &quot;rockroll&quot; &quot;rockroll&quot; &quot;rockroll&quot; &quot;rockroll&quot; ...
+##  $ incubationRPM      : num [1:360] 35 35 35 35 35 35 35 35 35 35 ...
+##  $ bubble             : logi [1:360] NA NA NA NA NA NA ...
+##  $ incubateTemperature: num [1:360] 20 20 20 20 20 20 20 20 20 20 ...</code></pre>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="reproducible-data-analysis.html#cb35-1" tabindex="-1"></a><span class="co"># Display an overview of the variables</span></span>
+<span id="cb35-2"><a href="reproducible-data-analysis.html#cb35-2" tabindex="-1"></a><span class="fu">glimpse</span>(data)</span></code></pre></div>
+<pre><code>## Rows: 360
+## Columns: 34
+## $ plateRow            &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA…
+## $ plateColumn         &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA…
+## $ vialNr              &lt;dbl&gt; 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 2, 2, …
+## $ dropCode            &lt;chr&gt; &quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;e&quot;, &quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;e&quot;, &quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;…
+## $ expType             &lt;chr&gt; &quot;experiment&quot;, &quot;experiment&quot;, &quot;experiment&quot;, &quot;experiment&quot;, &quot;experimen…
+## $ expReplicate        &lt;dbl&gt; 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, …
+## $ expName             &lt;chr&gt; &quot;CE.LIQ.FLOW.062&quot;, &quot;CE.LIQ.FLOW.062&quot;, &quot;CE.LIQ.FLOW.062&quot;, &quot;CE.LIQ.F…
+## $ expDate             &lt;dttm&gt; 2020-11-30, 2020-11-30, 2020-11-30, 2020-11-30, 2020-11-30, 2020-…
+## $ expResearcher       &lt;chr&gt; &quot;Sergio Reijnders - Ellis Herder&quot;, &quot;Sergio Reijnders - Ellis Herde…
+## $ expTime             &lt;dbl&gt; 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68…
+## $ expUnit             &lt;chr&gt; &quot;hour&quot;, &quot;hour&quot;, &quot;hour&quot;, &quot;hour&quot;, &quot;hour&quot;, &quot;hour&quot;, &quot;hour&quot;, &quot;hour&quot;, &quot;h…
+## $ expVolumeCounted    &lt;dbl&gt; 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50…
+## $ RawData             &lt;dbl&gt; 44, 37, 45, 47, 41, 35, 41, 36, 40, 38, 44, 48, 43, 50, 16, 48, 42…
+## $ compCASRN           &lt;chr&gt; &quot;24157-81-1&quot;, &quot;24157-81-1&quot;, &quot;24157-81-1&quot;, &quot;24157-81-1&quot;, &quot;24157-81-…
+## $ compName            &lt;chr&gt; &quot;2,6-diisopropylnaphthalene&quot;, &quot;2,6-diisopropylnaphthalene&quot;, &quot;2,6-d…
+## $ compConcentration   &lt;chr&gt; &quot;4.99&quot;, &quot;4.99&quot;, &quot;4.99&quot;, &quot;4.99&quot;, &quot;4.99&quot;, &quot;4.99&quot;, &quot;4.99&quot;, &quot;4.99&quot;, &quot;4…
+## $ compUnit            &lt;chr&gt; &quot;nM&quot;, &quot;nM&quot;, &quot;nM&quot;, &quot;nM&quot;, &quot;nM&quot;, &quot;nM&quot;, &quot;nM&quot;, &quot;nM&quot;, &quot;nM&quot;, &quot;nM&quot;, &quot;nM&quot;, …
+## $ compDelivery        &lt;chr&gt; &quot;Liquid&quot;, &quot;Liquid&quot;, &quot;Liquid&quot;, &quot;Liquid&quot;, &quot;Liquid&quot;, &quot;Liquid&quot;, &quot;Liqui…
+## $ compVehicle         &lt;chr&gt; &quot;controlVehicleA&quot;, &quot;controlVehicleA&quot;, &quot;controlVehicleA&quot;, &quot;controlV…
+## $ elegansStrain       &lt;chr&gt; &quot;N2&quot;, &quot;N2&quot;, &quot;N2&quot;, &quot;N2&quot;, &quot;N2&quot;, &quot;N2&quot;, &quot;N2&quot;, &quot;N2&quot;, &quot;N2&quot;, &quot;N2&quot;, &quot;N2&quot;, …
+## $ elegansInput        &lt;dbl&gt; 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25…
+## $ bacterialStrain     &lt;chr&gt; &quot;OP50&quot;, &quot;OP50&quot;, &quot;OP50&quot;, &quot;OP50&quot;, &quot;OP50&quot;, &quot;OP50&quot;, &quot;OP50&quot;, &quot;OP50&quot;, &quot;O…
+## $ bacterialTreatment  &lt;chr&gt; &quot;heated&quot;, &quot;heated&quot;, &quot;heated&quot;, &quot;heated&quot;, &quot;heated&quot;, &quot;heated&quot;, &quot;heate…
+## $ bacterialOD600      &lt;dbl&gt; 0.743, 0.743, 0.743, 0.743, 0.743, 0.743, 0.743, 0.743, 0.743, 0.7…
+## $ bacterialConcX      &lt;dbl&gt; 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, …
+## $ bacterialVolume     &lt;dbl&gt; 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 3…
+## $ bacterialVolUnit    &lt;chr&gt; &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, …
+## $ incubationVial      &lt;chr&gt; &quot;1,5 glass vial&quot;, &quot;1,5 glass vial&quot;, &quot;1,5 glass vial&quot;, &quot;1,5 glass v…
+## $ incubationVolume    &lt;dbl&gt; 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, …
+## $ incubationUnit      &lt;chr&gt; &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, &quot;ul&quot;, …
+## $ incubationMethod    &lt;chr&gt; &quot;rockroll&quot;, &quot;rockroll&quot;, &quot;rockroll&quot;, &quot;rockroll&quot;, &quot;rockroll&quot;, &quot;rockr…
+## $ incubationRPM       &lt;dbl&gt; 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35…
+## $ bubble              &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA…
+## $ incubateTemperature &lt;dbl&gt; 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20…</code></pre>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="reproducible-data-analysis.html#cb37-1" tabindex="-1"></a><span class="co"># Check for missing values</span></span>
+<span id="cb37-2"><a href="reproducible-data-analysis.html#cb37-2" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(data))</span></code></pre></div>
+<pre><code>##            plateRow         plateColumn              vialNr            dropCode 
+##                 360                 360                   0                   0 
+##             expType        expReplicate             expName             expDate 
+##                   0                   0                   0                   0 
+##       expResearcher             expTime             expUnit    expVolumeCounted 
+##                   0                   0                   0                   0 
+##             RawData           compCASRN            compName   compConcentration 
+##                   5                   0                   0                   0 
+##            compUnit        compDelivery         compVehicle       elegansStrain 
+##                   0                   0                   0                   0 
+##        elegansInput     bacterialStrain  bacterialTreatment      bacterialOD600 
+##                   0                   0                   0                   0 
+##      bacterialConcX     bacterialVolume    bacterialVolUnit      incubationVial 
+##                   0                   0                   0                   0 
+##    incubationVolume      incubationUnit    incubationMethod       incubationRPM 
+##                   0                   0                   0                   0 
+##              bubble incubateTemperature 
+##                 360                   0</code></pre>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="reproducible-data-analysis.html#cb39-1" tabindex="-1"></a><span class="co"># Inspect the data types of the main variables</span></span>
+<span id="cb39-2"><a href="reproducible-data-analysis.html#cb39-2" tabindex="-1"></a><span class="fu">class</span>(data<span class="sc">$</span>RawData)</span></code></pre></div>
+<pre><code>## [1] &quot;numeric&quot;</code></pre>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="reproducible-data-analysis.html#cb41-1" tabindex="-1"></a><span class="fu">class</span>(data<span class="sc">$</span>compName)</span></code></pre></div>
+<pre><code>## [1] &quot;character&quot;</code></pre>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="reproducible-data-analysis.html#cb43-1" tabindex="-1"></a><span class="fu">class</span>(data<span class="sc">$</span>compConcentration)</span></code></pre></div>
+<pre><code>## [1] &quot;character&quot;</code></pre>
+</div>
+<div id="data-type-correction" class="section level2 unnumbered hasAnchor">
+<h2>Data type correction<a href="reproducible-data-analysis.html#data-type-correction" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The data type of <code>compConcentration</code> is converted to a numeric data type. Before this conversion, the concentration values are checked for consistent decimal notation. Any inconsistent notation is corrected, after which the variable is converted using <code>as.numeric()</code> to enable numerical operations.</p>
+<p>After correcting the data type, the three main variables are checked again to ensure that their data types are appropriate.</p>
+<p>Checking data types is important for reproducible research. When a numeric variable is accidentally imported as text, calculations may fail or values may be displayed in an incorrect order. Performing these checks beforehand reduces the risk of errors in subsequent analyses.</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="reproducible-data-analysis.html#cb45-1" tabindex="-1"></a><span class="do">## Inspect the original data types</span></span>
+<span id="cb45-2"><a href="reproducible-data-analysis.html#cb45-2" tabindex="-1"></a><span class="fu">str</span>(data[, <span class="fu">c</span>(<span class="st">&quot;RawData&quot;</span>, <span class="st">&quot;compName&quot;</span>, <span class="st">&quot;compConcentration&quot;</span>)])</span></code></pre></div>
+<pre><code>## tibble [360 × 3] (S3: tbl_df/tbl/data.frame)
+##  $ RawData          : num [1:360] 44 37 45 47 41 35 41 36 40 38 ...
+##  $ compName         : chr [1:360] &quot;2,6-diisopropylnaphthalene&quot; &quot;2,6-diisopropylnaphthalene&quot; &quot;2,6-diisopropylnaphthalene&quot; &quot;2,6-diisopropylnaphthalene&quot; ...
+##  $ compConcentration: chr [1:360] &quot;4.99&quot; &quot;4.99&quot; &quot;4.99&quot; &quot;4.99&quot; ...</code></pre>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="reproducible-data-analysis.html#cb47-1" tabindex="-1"></a><span class="co"># Check for missing concentrations before conversion</span></span>
+<span id="cb47-2"><a href="reproducible-data-analysis.html#cb47-2" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(data<span class="sc">$</span>compConcentration))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="reproducible-data-analysis.html#cb49-1" tabindex="-1"></a><span class="co"># Determine how many missing values are introduced by direct conversion</span></span>
+<span id="cb49-2"><a href="reproducible-data-analysis.html#cb49-2" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(<span class="fu">as.numeric</span>(data<span class="sc">$</span>compConcentration)))</span></code></pre></div>
+<pre><code>## Warning: NAs introduced by coercion</code></pre>
+<pre><code>## [1] 1</code></pre>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="reproducible-data-analysis.html#cb52-1" tabindex="-1"></a><span class="co"># Identify the inconsistent observation in R</span></span>
+<span id="cb52-2"><a href="reproducible-data-analysis.html#cb52-2" tabindex="-1"></a><span class="fu">which</span>(<span class="fu">grepl</span>(<span class="st">&quot;,&quot;</span>, data<span class="sc">$</span>compConcentration))</span></code></pre></div>
+<pre><code>## [1] 259</code></pre>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="reproducible-data-analysis.html#cb54-1" tabindex="-1"></a><span class="co"># Display the inconsistent observation</span></span>
+<span id="cb54-2"><a href="reproducible-data-analysis.html#cb54-2" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb54-3"><a href="reproducible-data-analysis.html#cb54-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(compConcentration, <span class="st">&quot;,&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb54-4"><a href="reproducible-data-analysis.html#cb54-4" tabindex="-1"></a>  <span class="fu">select</span>(compName, compConcentration, RawData)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   compName    compConcentration RawData
+##   &lt;chr&gt;       &lt;chr&gt;               &lt;dbl&gt;
+## 1 naphthalene 0,000195               70</code></pre>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="reproducible-data-analysis.html#cb56-1" tabindex="-1"></a><span class="co"># Replace the decimal comma and convert the data type</span></span>
+<span id="cb56-2"><a href="reproducible-data-analysis.html#cb56-2" tabindex="-1"></a>data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb56-3"><a href="reproducible-data-analysis.html#cb56-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb56-4"><a href="reproducible-data-analysis.html#cb56-4" tabindex="-1"></a>    <span class="at">compConcentration =</span> <span class="fu">as.numeric</span>(</span>
+<span id="cb56-5"><a href="reproducible-data-analysis.html#cb56-5" tabindex="-1"></a>      <span class="fu">str_replace_all</span>(compConcentration, <span class="st">&quot;,&quot;</span>, <span class="st">&quot;.&quot;</span>)</span>
+<span id="cb56-6"><a href="reproducible-data-analysis.html#cb56-6" tabindex="-1"></a>    )</span>
+<span id="cb56-7"><a href="reproducible-data-analysis.html#cb56-7" tabindex="-1"></a>  )</span>
+<span id="cb56-8"><a href="reproducible-data-analysis.html#cb56-8" tabindex="-1"></a></span>
+<span id="cb56-9"><a href="reproducible-data-analysis.html#cb56-9" tabindex="-1"></a><span class="co"># Verify that the data types are now correct</span></span>
+<span id="cb56-10"><a href="reproducible-data-analysis.html#cb56-10" tabindex="-1"></a><span class="fu">str</span>(data[, <span class="fu">c</span>(<span class="st">&quot;RawData&quot;</span>, <span class="st">&quot;compName&quot;</span>, <span class="st">&quot;compConcentration&quot;</span>)])</span></code></pre></div>
+<pre><code>## tibble [360 × 3] (S3: tbl_df/tbl/data.frame)
+##  $ RawData          : num [1:360] 44 37 45 47 41 35 41 36 40 38 ...
+##  $ compName         : chr [1:360] &quot;2,6-diisopropylnaphthalene&quot; &quot;2,6-diisopropylnaphthalene&quot; &quot;2,6-diisopropylnaphthalene&quot; &quot;2,6-diisopropylnaphthalene&quot; ...
+##  $ compConcentration: num [1:360] 4.99 4.99 4.99 4.99 4.99 4.99 4.99 4.99 4.99 4.99 ...</code></pre>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="reproducible-data-analysis.html#cb58-1" tabindex="-1"></a><span class="co"># Verify that both concentrations are now identical</span></span>
+<span id="cb58-2"><a href="reproducible-data-analysis.html#cb58-2" tabindex="-1"></a>data<span class="sc">$</span>compConcentration[<span class="dv">258</span><span class="sc">:</span><span class="dv">259</span>]</span></code></pre></div>
+<pre><code>## [1] 0.000195 0.000195</code></pre>
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="reproducible-data-analysis.html#cb60-1" tabindex="-1"></a><span class="co"># Check for missing concentration values after correction</span></span>
+<span id="cb60-2"><a href="reproducible-data-analysis.html#cb60-2" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(data<span class="sc">$</span>compConcentration))</span></code></pre></div>
+<pre><code>## [1] 0</code></pre>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="reproducible-data-analysis.html#cb62-1" tabindex="-1"></a><span class="co"># Inspect experimental conditions</span></span>
+<span id="cb62-2"><a href="reproducible-data-analysis.html#cb62-2" tabindex="-1"></a><span class="fu">unique</span>(data<span class="sc">$</span>expType)</span></code></pre></div>
+<pre><code>## [1] &quot;experiment&quot;      &quot;controlPositive&quot; &quot;controlNegative&quot; &quot;controlVehicleA&quot;</code></pre>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="reproducible-data-analysis.html#cb64-1" tabindex="-1"></a><span class="co"># Inspect concentrations</span></span>
+<span id="cb64-2"><a href="reproducible-data-analysis.html#cb64-2" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">unique</span>(data<span class="sc">$</span>compConcentration))</span></code></pre></div>
+<pre><code>##  [1] 0.00e+00 4.99e-05 1.95e-04 4.99e-04 1.95e-03 4.99e-03 1.95e-02 4.99e-02 1.95e-01 4.99e-01
+## [11] 5.00e-01 1.50e+00 1.95e+00 4.99e+00 1.95e+01</code></pre>
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="reproducible-data-analysis.html#cb66-1" tabindex="-1"></a><span class="co"># Inspect concentration units</span></span>
+<span id="cb66-2"><a href="reproducible-data-analysis.html#cb66-2" tabindex="-1"></a><span class="fu">table</span>(data<span class="sc">$</span>compUnit)</span></code></pre></div>
+<pre><code>## 
+##  nM pct 
+## 270  90</code></pre>
+<p>During inspection of the dataset, the variable <code>compConcentration</code> was found to have been imported as a <code>character</code> data type. Before correcting the data type, the number of missing concentration values was determined.</p>
+<p>Although the original concentration variable contained no missing values, direct conversion using <code>as.numeric()</code> introduced one missing value (<code>NA</code>).</p>
+<p>Further inspection revealed that observation 259 in R (row 260 in the original Excel file) contained a concentration value represented with a decimal comma (<code>0,000195</code>).</p>
+<p>To prevent data loss, decimal commas were replaced with decimal points using <code>str_replace_all()</code>. The concentration variable was subsequently converted to a numeric data type using <code>as.numeric()</code>.</p>
+<p>After the correction, the concentration variable is checked again for missing values to determine whether all original concentrations have been preserved. The original Excel dataset remains unchanged.</p>
+<div id="inspection-of-concentrations-and-missing-values" class="section level3 unnumbered hasAnchor">
+<h3>Inspection of concentrations and missing values<a href="reproducible-data-analysis.html#inspection-of-concentrations-and-missing-values" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Before creating the scatterplot, the available concentration units, the number of concentrations equal to zero and the presence of missing response values are investigated.</p>
+<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="reproducible-data-analysis.html#cb68-1" tabindex="-1"></a><span class="co"># Inspect the available concentration units</span></span>
+<span id="cb68-2"><a href="reproducible-data-analysis.html#cb68-2" tabindex="-1"></a><span class="fu">table</span>(data<span class="sc">$</span>compUnit)</span></code></pre></div>
+<pre><code>## 
+##  nM pct 
+## 270  90</code></pre>
+<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="reproducible-data-analysis.html#cb70-1" tabindex="-1"></a><span class="co"># Determine how many concentrations are equal to zero</span></span>
+<span id="cb70-2"><a href="reproducible-data-analysis.html#cb70-2" tabindex="-1"></a><span class="fu">sum</span>(data<span class="sc">$</span>compConcentration <span class="sc">==</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## [1] 30</code></pre>
+<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="reproducible-data-analysis.html#cb72-1" tabindex="-1"></a><span class="co"># Determine how many response values are missing</span></span>
+<span id="cb72-2"><a href="reproducible-data-analysis.html#cb72-2" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(data<span class="sc">$</span>RawData))</span></code></pre></div>
+<pre><code>## [1] 5</code></pre>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="reproducible-data-analysis.html#cb74-1" tabindex="-1"></a><span class="co"># Inspect observations with missing response values</span></span>
+<span id="cb74-2"><a href="reproducible-data-analysis.html#cb74-2" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb74-3"><a href="reproducible-data-analysis.html#cb74-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(RawData)) <span class="sc">|&gt;</span></span>
+<span id="cb74-4"><a href="reproducible-data-analysis.html#cb74-4" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb74-5"><a href="reproducible-data-analysis.html#cb74-5" tabindex="-1"></a>    compName,</span>
+<span id="cb74-6"><a href="reproducible-data-analysis.html#cb74-6" tabindex="-1"></a>    compConcentration,</span>
+<span id="cb74-7"><a href="reproducible-data-analysis.html#cb74-7" tabindex="-1"></a>    expType,</span>
+<span id="cb74-8"><a href="reproducible-data-analysis.html#cb74-8" tabindex="-1"></a>    vialNr,</span>
+<span id="cb74-9"><a href="reproducible-data-analysis.html#cb74-9" tabindex="-1"></a>    dropCode</span>
+<span id="cb74-10"><a href="reproducible-data-analysis.html#cb74-10" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb74-11"><a href="reproducible-data-analysis.html#cb74-11" tabindex="-1"></a>  <span class="fu">print</span>()</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 5
+##   compName    compConcentration expType    vialNr dropCode
+##   &lt;chr&gt;                   &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;   
+## 1 naphthalene              19.5 experiment      3 a       
+## 2 naphthalene              19.5 experiment      3 b       
+## 3 naphthalene              19.5 experiment      3 c       
+## 4 naphthalene              19.5 experiment      3 d       
+## 5 naphthalene              19.5 experiment      3 e</code></pre>
+<p>The inspection reveals that the dataset contains 360 observations. Of these, 270 concentrations are expressed in nanomolar units (nM), and 90 concentrations are expressed as percentages (pct).</p>
+<p>Additionally, the dataset contains 30 observations with a concentration of zero and five missing response values in the variable <code>RawData</code>.</p>
+<p>All five missing response values belong to the experimental condition containing 19.5 nM naphthalene, specifically drop measurements a through e from vial number 3. The cause of these missing measurements is unknown. Therefore, these values are not replaced with zero or estimated values.</p>
+<p>When creating the scatterplot, the different concentration units, missing measurements and the fact that a concentration of zero cannot be logarithmically transformed are taken into account.</p>
+</div>
+</div>
+<div id="visualization-of-the-raw-measurements" class="section level2 unnumbered hasAnchor">
+<h2>Visualization of the raw measurements<a href="reproducible-data-analysis.html#visualization-of-the-raw-measurements" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>After inspecting and correcting the data types, an initial scatterplot is created. This visualization is used to investigate the relationship between the concentrations of the different chemical compounds and the number of offspring produced by <em>C. elegans</em>.</p>
+<p>The concentration (<code>compConcentration</code>) is displayed on the x-axis, while the number of offspring (<code>RawData</code>) is displayed on the y-axis. The different chemical compounds are distinguished by color (<code>colour = compName</code>), while experimental conditions are distinguished by different symbols (<code>shape = expType</code>).</p>
+<p>Because the concentrations vary across several orders of magnitude, a logarithmic scale is applied using <code>scale_x_log10()</code>. This improves the visualization of the different concentrations.</p>
+<p>The dataset contains two different concentration units: nanomolar (nM) and percentages (pct). These units are displayed in separate panels using <code>facet_wrap()</code> to avoid directly comparing concentrations expressed in different units.</p>
+<p>To reduce overlap between observations, horizontal jitter is applied using <code>position_jitter()</code>. The vertical position remains unchanged, preserving the actual number of offspring. By using a fixed random seed (<code>seed = 42</code>), the positions of the observations are determined consistently during each execution.</p>
+<p>Because log10(0) is undefined, the 30 negative control measurements are not displayed in this scatterplot. Additionally, the five observations with missing response values are excluded. Consequently, 325 of the 360 observations are visualized.</p>
+<p>The excluded observations remain in the dataset. The negative control is used as the reference for normalizing the measurements in a subsequent analytical step.</p>
+<div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="reproducible-data-analysis.html#cb76-1" tabindex="-1"></a><span class="co"># Scatterplot of the raw measurements</span></span>
+<span id="cb76-2"><a href="reproducible-data-analysis.html#cb76-2" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb76-3"><a href="reproducible-data-analysis.html#cb76-3" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb76-4"><a href="reproducible-data-analysis.html#cb76-4" tabindex="-1"></a>    compConcentration <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb76-5"><a href="reproducible-data-analysis.html#cb76-5" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(RawData)</span>
+<span id="cb76-6"><a href="reproducible-data-analysis.html#cb76-6" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb76-7"><a href="reproducible-data-analysis.html#cb76-7" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb76-8"><a href="reproducible-data-analysis.html#cb76-8" tabindex="-1"></a>    <span class="at">x =</span> compConcentration,</span>
+<span id="cb76-9"><a href="reproducible-data-analysis.html#cb76-9" tabindex="-1"></a>    <span class="at">y =</span> RawData,</span>
+<span id="cb76-10"><a href="reproducible-data-analysis.html#cb76-10" tabindex="-1"></a>    <span class="at">colour =</span> compName,</span>
+<span id="cb76-11"><a href="reproducible-data-analysis.html#cb76-11" tabindex="-1"></a>    <span class="at">shape =</span> expType</span>
+<span id="cb76-12"><a href="reproducible-data-analysis.html#cb76-12" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb76-13"><a href="reproducible-data-analysis.html#cb76-13" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb76-14"><a href="reproducible-data-analysis.html#cb76-14" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_jitter</span>(</span>
+<span id="cb76-15"><a href="reproducible-data-analysis.html#cb76-15" tabindex="-1"></a>      <span class="at">width =</span> <span class="fl">0.08</span>,</span>
+<span id="cb76-16"><a href="reproducible-data-analysis.html#cb76-16" tabindex="-1"></a>      <span class="at">height =</span> <span class="dv">0</span>,</span>
+<span id="cb76-17"><a href="reproducible-data-analysis.html#cb76-17" tabindex="-1"></a>      <span class="at">seed =</span> <span class="dv">42</span></span>
+<span id="cb76-18"><a href="reproducible-data-analysis.html#cb76-18" tabindex="-1"></a>    ),</span>
+<span id="cb76-19"><a href="reproducible-data-analysis.html#cb76-19" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">2</span>,</span>
+<span id="cb76-20"><a href="reproducible-data-analysis.html#cb76-20" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.7</span></span>
+<span id="cb76-21"><a href="reproducible-data-analysis.html#cb76-21" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb76-22"><a href="reproducible-data-analysis.html#cb76-22" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb76-23"><a href="reproducible-data-analysis.html#cb76-23" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> compUnit, <span class="at">scales =</span> <span class="st">&quot;free_x&quot;</span>) <span class="sc">+</span></span>
+<span id="cb76-24"><a href="reproducible-data-analysis.html#cb76-24" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb76-25"><a href="reproducible-data-analysis.html#cb76-25" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Effects of chemical compounds on C. elegans&quot;</span>,</span>
+<span id="cb76-26"><a href="reproducible-data-analysis.html#cb76-26" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Concentration (log10 scale)&quot;</span>,</span>
+<span id="cb76-27"><a href="reproducible-data-analysis.html#cb76-27" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Number of offspring&quot;</span>,</span>
+<span id="cb76-28"><a href="reproducible-data-analysis.html#cb76-28" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">&quot;Chemical compound&quot;</span>,</span>
+<span id="cb76-29"><a href="reproducible-data-analysis.html#cb76-29" tabindex="-1"></a>    <span class="at">shape =</span> <span class="st">&quot;Experimental condition&quot;</span></span>
+<span id="cb76-30"><a href="reproducible-data-analysis.html#cb76-30" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb76-31"><a href="reproducible-data-analysis.html#cb76-31" tabindex="-1"></a>  <span class="fu">guides</span>(</span>
+<span id="cb76-32"><a href="reproducible-data-analysis.html#cb76-32" tabindex="-1"></a>    <span class="at">colour =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>),</span>
+<span id="cb76-33"><a href="reproducible-data-analysis.html#cb76-33" tabindex="-1"></a>    <span class="at">shape =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">1</span>)</span>
+<span id="cb76-34"><a href="reproducible-data-analysis.html#cb76-34" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb76-35"><a href="reproducible-data-analysis.html#cb76-35" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb76-36"><a href="reproducible-data-analysis.html#cb76-36" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb76-37"><a href="reproducible-data-analysis.html#cb76-37" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(</span>
+<span id="cb76-38"><a href="reproducible-data-analysis.html#cb76-38" tabindex="-1"></a>      <span class="at">angle =</span> <span class="dv">45</span>,</span>
+<span id="cb76-39"><a href="reproducible-data-analysis.html#cb76-39" tabindex="-1"></a>      <span class="at">hjust =</span> <span class="dv">1</span></span>
+<span id="cb76-40"><a href="reproducible-data-analysis.html#cb76-40" tabindex="-1"></a>    ),</span>
+<span id="cb76-41"><a href="reproducible-data-analysis.html#cb76-41" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>,</span>
+<span id="cb76-42"><a href="reproducible-data-analysis.html#cb76-42" tabindex="-1"></a>    <span class="at">legend.box =</span> <span class="st">&quot;vertical&quot;</span></span>
+<span id="cb76-43"><a href="reproducible-data-analysis.html#cb76-43" tabindex="-1"></a>  )</span></code></pre></div>
+<p><img src="Images/generated/scatterplot-ruwe-meetgegevens-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>The scatterplot indicates that the number of offspring generally decreases at higher concentrations of the investigated chemical compounds. Differences can also be observed between the concentration-response patterns of the three investigated compounds: 2,6-diisopropylnaphthalene, decane and naphthalene.</p>
+<p>At the highest displayed concentration of naphthalene, the number of offspring approaches zero. The positive control also shows a lower number of offspring than the vehicle control.</p>
+<p>These findings are based on a visual assessment of the measurements. Without additional statistical analyses, no conclusions can be drawn regarding the statistical significance of these differences.</p>
+</div>
+<div id="experimental-conditions-and-controls" class="section level2 unnumbered hasAnchor">
+<h2>Experimental conditions and controls<a href="reproducible-data-analysis.html#experimental-conditions-and-controls" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The dataset contains four different experimental conditions, which are distinguished using the variable <code>expType</code>.</p>
+<p>The following conditions are present:</p>
+<ul>
+<li><code>experiment</code>: measurements in which the worms were exposed to the different test compounds.</li>
+<li><code>controlNegative</code>: the negative control.</li>
+<li><code>controlPositive</code>: the positive control.</li>
+<li><code>controlVehicleA</code>: the vehicle control.</li>
+</ul>
+<p>The dataset contains a total of 360 measurements. Of these, 270 belong to the experimental group. The negative control, positive control and vehicle control each contain 30 measurements.</p>
+<p>Each control serves a specific purpose within the experiment.</p>
+<div id="negative-control" class="section level3 unnumbered hasAnchor">
+<h3>Negative control<a href="reproducible-data-analysis.html#negative-control" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>In this experiment, the negative control consists of S-medium without added test compounds. The negative control is a group of worms that is not exposed to the potentially harmful chemical compound under investigation. This control provides a reference for normal reproduction of <em>C. elegans</em> under the experimental conditions used.</p>
+<p>The negative control is important because it establishes the number of offspring produced in the absence of exposure to the test compound. The results of the experimental groups can subsequently be compared with this reference group.</p>
+</div>
+<div id="positive-control" class="section level3 unnumbered hasAnchor">
+<h3>Positive control<a href="reproducible-data-analysis.html#positive-control" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>In this experiment, ethanol at a concentration of 1.5% is used as the positive control. The positive control consists of worms exposed to a substance known to produce a particular biological effect. This makes it possible to determine whether the assay is sufficiently sensitive to detect an effect.</p>
+<p>When the positive control produces the expected effect, it provides confidence that the experimental method is capable of detecting changes in reproduction.</p>
+</div>
+<div id="vehicle-control" class="section level3 unnumbered hasAnchor">
+<h3>Vehicle control<a href="reproducible-data-analysis.html#vehicle-control" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>In this experiment, ethanol at a concentration of 0.5% is used as the vehicle control. The vehicle control consists of worms exposed to the solvent in which the test compounds are dissolved, but without exposure to the test compound itself.</p>
+<p>The solvent may independently affect the worms and their reproduction. By using a vehicle control, the potential effects of the solvent can be distinguished from those of the chemical compound itself.</p>
+<p>The vehicle control is therefore important for preventing solvent-related effects from being incorrectly attributed to the investigated chemical compounds.</p>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="reproducible-data-analysis.html#cb77-1" tabindex="-1"></a><span class="co"># Available experimental conditions</span></span>
+<span id="cb77-2"><a href="reproducible-data-analysis.html#cb77-2" tabindex="-1"></a><span class="fu">unique</span>(data<span class="sc">$</span>expType)</span></code></pre></div>
+<pre><code>## [1] &quot;experiment&quot;      &quot;controlPositive&quot; &quot;controlNegative&quot; &quot;controlVehicleA&quot;</code></pre>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="reproducible-data-analysis.html#cb79-1" tabindex="-1"></a><span class="co"># Number of measurements per condition</span></span>
+<span id="cb79-2"><a href="reproducible-data-analysis.html#cb79-2" tabindex="-1"></a><span class="fu">table</span>(data<span class="sc">$</span>expType)</span></code></pre></div>
+<pre><code>## 
+## controlNegative controlPositive controlVehicleA      experiment 
+##              30              30              30             270</code></pre>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="reproducible-data-analysis.html#cb81-1" tabindex="-1"></a><span class="co"># Identify the controls used in the experiment</span></span>
+<span id="cb81-2"><a href="reproducible-data-analysis.html#cb81-2" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb81-3"><a href="reproducible-data-analysis.html#cb81-3" tabindex="-1"></a>  <span class="fu">filter</span>(expType <span class="sc">!=</span> <span class="st">&quot;experiment&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb81-4"><a href="reproducible-data-analysis.html#cb81-4" tabindex="-1"></a>  <span class="fu">distinct</span>(</span>
+<span id="cb81-5"><a href="reproducible-data-analysis.html#cb81-5" tabindex="-1"></a>    expType,</span>
+<span id="cb81-6"><a href="reproducible-data-analysis.html#cb81-6" tabindex="-1"></a>    compName,</span>
+<span id="cb81-7"><a href="reproducible-data-analysis.html#cb81-7" tabindex="-1"></a>    compConcentration,</span>
+<span id="cb81-8"><a href="reproducible-data-analysis.html#cb81-8" tabindex="-1"></a>    compUnit</span>
+<span id="cb81-9"><a href="reproducible-data-analysis.html#cb81-9" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 3 × 4
+##   expType         compName compConcentration compUnit
+##   &lt;chr&gt;           &lt;chr&gt;                &lt;dbl&gt; &lt;chr&gt;   
+## 1 controlPositive Ethanol                1.5 pct     
+## 2 controlNegative S-medium               0   pct     
+## 3 controlVehicleA Ethanol                0.5 pct</code></pre>
+</div>
+</div>
+<div id="normalization-of-the-measurements" class="section level2 unnumbered hasAnchor">
+<h2>Normalization of the measurements<a href="reproducible-data-analysis.html#normalization-of-the-measurements" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>To facilitate comparison of the effects of different chemical compounds and concentrations, the measurements are normalized.</p>
+<p>Normalization expresses measurements relative to a fixed reference value. In this analysis, the negative control is used as the reference. The objective is to set the mean of the negative control to 1.</p>
+<p>First, the mean number of offspring in the negative control is calculated. Each individual measurement is subsequently divided by this mean.</p>
+<p>The normalization formula is:</p>
+<p><span class="math display">\[
+\text{Normalized value} =
+\frac{\text{Measured number of offspring}}
+{\text{Mean of the negative control}}
+\]</span></p>
+<p>The mean of the negative control in this dataset is 85.9 offspring.</p>
+<p>For example, when an experimental measurement contains 50 offspring, the normalized value is:</p>
+<p><span class="math display">\[
+\frac{50}{85.9} \approx 0.58
+\]</span></p>
+<p>This means that the measurement corresponds to approximately 58% of the mean of the negative control.</p>
+<p>A normalized value of 1 indicates that the measurement is equal to the mean of the negative control. A value below 1 indicates that fewer offspring were produced compared with the negative control mean. A value above 1 indicates that more offspring were produced.</p>
+<div id="purpose-of-normalization" class="section level3 unnumbered hasAnchor">
+<h3>Purpose of normalization<a href="reproducible-data-analysis.html#purpose-of-normalization" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The advantage of this normalization procedure is that measurements are expressed on the same relative scale. This facilitates comparison of the results obtained for different chemical compounds and concentrations.</p>
+<p>The negative control provides a common reference. Instead of considering only the absolute number of offspring, the magnitude of the effect can be evaluated relative to normal reproduction under the control conditions.</p>
+<p>Normalization therefore makes it easier to identify potential negative or positive effects of chemical compounds on the reproduction of <em>C. elegans</em>.</p>
+<p>However, normalization does not automatically make measurements statistically comparable and does not account for all potential sources of variation between experimental groups. It therefore remains important to assess the variability and statistical uncertainty of the measurements.</p>
+<div class="sourceCode" id="cb83"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb83-1"><a href="reproducible-data-analysis.html#cb83-1" tabindex="-1"></a><span class="co"># Calculate the mean of the negative control</span></span>
+<span id="cb83-2"><a href="reproducible-data-analysis.html#cb83-2" tabindex="-1"></a>mean_negative <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb83-3"><a href="reproducible-data-analysis.html#cb83-3" tabindex="-1"></a>  <span class="fu">filter</span>(expType <span class="sc">==</span> <span class="st">&quot;controlNegative&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb83-4"><a href="reproducible-data-analysis.html#cb83-4" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">mean</span>(RawData, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb83-5"><a href="reproducible-data-analysis.html#cb83-5" tabindex="-1"></a>  <span class="fu">pull</span>()</span>
+<span id="cb83-6"><a href="reproducible-data-analysis.html#cb83-6" tabindex="-1"></a></span>
+<span id="cb83-7"><a href="reproducible-data-analysis.html#cb83-7" tabindex="-1"></a><span class="co"># Display the mean of the negative control</span></span>
+<span id="cb83-8"><a href="reproducible-data-analysis.html#cb83-8" tabindex="-1"></a>mean_negative</span></code></pre></div>
+<pre><code>## [1] 85.9</code></pre>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="reproducible-data-analysis.html#cb85-1" tabindex="-1"></a><span class="co"># Normalize all measurements</span></span>
+<span id="cb85-2"><a href="reproducible-data-analysis.html#cb85-2" tabindex="-1"></a>data_normalisatie <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb85-3"><a href="reproducible-data-analysis.html#cb85-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">normalizedData =</span> RawData <span class="sc">/</span> mean_negative)</span>
+<span id="cb85-4"><a href="reproducible-data-analysis.html#cb85-4" tabindex="-1"></a></span>
+<span id="cb85-5"><a href="reproducible-data-analysis.html#cb85-5" tabindex="-1"></a><span class="co"># Verify that the mean of the negative control equals 1</span></span>
+<span id="cb85-6"><a href="reproducible-data-analysis.html#cb85-6" tabindex="-1"></a>data_normalisatie <span class="sc">|&gt;</span></span>
+<span id="cb85-7"><a href="reproducible-data-analysis.html#cb85-7" tabindex="-1"></a>  <span class="fu">filter</span>(expType <span class="sc">==</span> <span class="st">&quot;controlNegative&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb85-8"><a href="reproducible-data-analysis.html#cb85-8" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb85-9"><a href="reproducible-data-analysis.html#cb85-9" tabindex="-1"></a>    <span class="at">mean_normalized =</span> <span class="fu">mean</span>(</span>
+<span id="cb85-10"><a href="reproducible-data-analysis.html#cb85-10" tabindex="-1"></a>      normalizedData,</span>
+<span id="cb85-11"><a href="reproducible-data-analysis.html#cb85-11" tabindex="-1"></a>      <span class="at">na.rm =</span> <span class="cn">TRUE</span></span>
+<span id="cb85-12"><a href="reproducible-data-analysis.html#cb85-12" tabindex="-1"></a>    )</span>
+<span id="cb85-13"><a href="reproducible-data-analysis.html#cb85-13" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 1
+##   mean_normalized
+##             &lt;dbl&gt;
+## 1               1</code></pre>
+</div>
+</div>
+<div id="visualization-of-the-normalized-measurements" class="section level2 unnumbered hasAnchor">
+<h2>Visualization of the normalized measurements<a href="reproducible-data-analysis.html#visualization-of-the-normalized-measurements" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>After normalizing the measurements, a second scatterplot is created. Unlike the first scatterplot, the normalized measurements are displayed on the y-axis instead of the absolute number of offspring.</p>
+<p>In this visualization, the different chemical compounds are again distinguished by color, while experimental conditions are distinguished by different symbols. Horizontal jitter is applied again to reduce overlap between observations.</p>
+<p>The experimental concentrations are logarithmically transformed, while the concentrations of the control conditions are displayed on a linear scale. This makes it possible to visualize the negative control with a concentration of zero.</p>
+<p>The horizontal dashed line at 1 represents the mean of the normalized negative control. Measurements below 1 indicate a lower number of offspring relative to this mean, while measurements above 1 indicate a higher number of offspring.</p>
+<p>The five observations with missing response values are not displayed. Consequently, the normalized scatterplot contains a total of 355 observations.</p>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="reproducible-data-analysis.html#cb87-1" tabindex="-1"></a><span class="co"># Scatterplot of the normalized measurements</span></span>
+<span id="cb87-2"><a href="reproducible-data-analysis.html#cb87-2" tabindex="-1"></a>data_normalisatie <span class="sc">|&gt;</span></span>
+<span id="cb87-3"><a href="reproducible-data-analysis.html#cb87-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(normalizedData)) <span class="sc">|&gt;</span></span>
+<span id="cb87-4"><a href="reproducible-data-analysis.html#cb87-4" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb87-5"><a href="reproducible-data-analysis.html#cb87-5" tabindex="-1"></a>    <span class="co"># Logarithmically transform only experimental concentrations</span></span>
+<span id="cb87-6"><a href="reproducible-data-analysis.html#cb87-6" tabindex="-1"></a>    <span class="at">plotConcentration =</span> <span class="fu">if_else</span>(</span>
+<span id="cb87-7"><a href="reproducible-data-analysis.html#cb87-7" tabindex="-1"></a>      compUnit <span class="sc">==</span> <span class="st">&quot;nM&quot;</span>,</span>
+<span id="cb87-8"><a href="reproducible-data-analysis.html#cb87-8" tabindex="-1"></a>      <span class="fu">log10</span>(compConcentration),</span>
+<span id="cb87-9"><a href="reproducible-data-analysis.html#cb87-9" tabindex="-1"></a>      compConcentration</span>
+<span id="cb87-10"><a href="reproducible-data-analysis.html#cb87-10" tabindex="-1"></a>    ),</span>
+<span id="cb87-11"><a href="reproducible-data-analysis.html#cb87-11" tabindex="-1"></a>    <span class="at">concentrationScale =</span> <span class="fu">if_else</span>(</span>
+<span id="cb87-12"><a href="reproducible-data-analysis.html#cb87-12" tabindex="-1"></a>      compUnit <span class="sc">==</span> <span class="st">&quot;nM&quot;</span>,</span>
+<span id="cb87-13"><a href="reproducible-data-analysis.html#cb87-13" tabindex="-1"></a>      <span class="st">&quot;nM (log10)&quot;</span>,</span>
+<span id="cb87-14"><a href="reproducible-data-analysis.html#cb87-14" tabindex="-1"></a>      <span class="st">&quot;pct (linear)&quot;</span></span>
+<span id="cb87-15"><a href="reproducible-data-analysis.html#cb87-15" tabindex="-1"></a>    )</span>
+<span id="cb87-16"><a href="reproducible-data-analysis.html#cb87-16" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb87-17"><a href="reproducible-data-analysis.html#cb87-17" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb87-18"><a href="reproducible-data-analysis.html#cb87-18" tabindex="-1"></a>    <span class="at">x =</span> plotConcentration,</span>
+<span id="cb87-19"><a href="reproducible-data-analysis.html#cb87-19" tabindex="-1"></a>    <span class="at">y =</span> normalizedData,</span>
+<span id="cb87-20"><a href="reproducible-data-analysis.html#cb87-20" tabindex="-1"></a>    <span class="at">colour =</span> compName,</span>
+<span id="cb87-21"><a href="reproducible-data-analysis.html#cb87-21" tabindex="-1"></a>    <span class="at">shape =</span> expType</span>
+<span id="cb87-22"><a href="reproducible-data-analysis.html#cb87-22" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb87-23"><a href="reproducible-data-analysis.html#cb87-23" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb87-24"><a href="reproducible-data-analysis.html#cb87-24" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_jitter</span>(</span>
+<span id="cb87-25"><a href="reproducible-data-analysis.html#cb87-25" tabindex="-1"></a>      <span class="at">width =</span> <span class="fl">0.08</span>,</span>
+<span id="cb87-26"><a href="reproducible-data-analysis.html#cb87-26" tabindex="-1"></a>      <span class="at">height =</span> <span class="dv">0</span>,</span>
+<span id="cb87-27"><a href="reproducible-data-analysis.html#cb87-27" tabindex="-1"></a>      <span class="at">seed =</span> <span class="dv">42</span></span>
+<span id="cb87-28"><a href="reproducible-data-analysis.html#cb87-28" tabindex="-1"></a>    ),</span>
+<span id="cb87-29"><a href="reproducible-data-analysis.html#cb87-29" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">2</span>,</span>
+<span id="cb87-30"><a href="reproducible-data-analysis.html#cb87-30" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.7</span></span>
+<span id="cb87-31"><a href="reproducible-data-analysis.html#cb87-31" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb87-32"><a href="reproducible-data-analysis.html#cb87-32" tabindex="-1"></a>  <span class="co"># Reference value of the negative control</span></span>
+<span id="cb87-33"><a href="reproducible-data-analysis.html#cb87-33" tabindex="-1"></a>  <span class="fu">geom_hline</span>(</span>
+<span id="cb87-34"><a href="reproducible-data-analysis.html#cb87-34" tabindex="-1"></a>    <span class="at">yintercept =</span> <span class="dv">1</span>,</span>
+<span id="cb87-35"><a href="reproducible-data-analysis.html#cb87-35" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span></span>
+<span id="cb87-36"><a href="reproducible-data-analysis.html#cb87-36" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb87-37"><a href="reproducible-data-analysis.html#cb87-37" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> concentrationScale, <span class="at">scales =</span> <span class="st">&quot;free_x&quot;</span>) <span class="sc">+</span></span>
+<span id="cb87-38"><a href="reproducible-data-analysis.html#cb87-38" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb87-39"><a href="reproducible-data-analysis.html#cb87-39" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Normalized effects of chemical compounds on C. elegans&quot;</span>,</span>
+<span id="cb87-40"><a href="reproducible-data-analysis.html#cb87-40" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Concentration&quot;</span>,</span>
+<span id="cb87-41"><a href="reproducible-data-analysis.html#cb87-41" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Normalized number of offspring&quot;</span>,</span>
+<span id="cb87-42"><a href="reproducible-data-analysis.html#cb87-42" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">&quot;Chemical compound&quot;</span>,</span>
+<span id="cb87-43"><a href="reproducible-data-analysis.html#cb87-43" tabindex="-1"></a>    <span class="at">shape =</span> <span class="st">&quot;Experimental condition&quot;</span></span>
+<span id="cb87-44"><a href="reproducible-data-analysis.html#cb87-44" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb87-45"><a href="reproducible-data-analysis.html#cb87-45" tabindex="-1"></a>  <span class="fu">guides</span>(</span>
+<span id="cb87-46"><a href="reproducible-data-analysis.html#cb87-46" tabindex="-1"></a>    <span class="at">colour =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>),</span>
+<span id="cb87-47"><a href="reproducible-data-analysis.html#cb87-47" tabindex="-1"></a>    <span class="at">shape =</span> <span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb87-48"><a href="reproducible-data-analysis.html#cb87-48" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb87-49"><a href="reproducible-data-analysis.html#cb87-49" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb87-50"><a href="reproducible-data-analysis.html#cb87-50" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb87-51"><a href="reproducible-data-analysis.html#cb87-51" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>),</span>
+<span id="cb87-52"><a href="reproducible-data-analysis.html#cb87-52" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>,</span>
+<span id="cb87-53"><a href="reproducible-data-analysis.html#cb87-53" tabindex="-1"></a>    <span class="at">legend.box =</span> <span class="st">&quot;vertical&quot;</span></span>
+<span id="cb87-54"><a href="reproducible-data-analysis.html#cb87-54" tabindex="-1"></a>  )</span></code></pre></div>
+<p><img src="Images/generated/scatterplot-na-normalisatie-1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>The normalized scatterplot illustrates how the number of offspring changes relative to the mean of the negative control.</p>
+<p>The negative control measurements are distributed around the reference value of 1. The positive control is located below this reference value, while the vehicle control measurements are predominantly distributed around the reference value.</p>
+<p>At higher concentrations of the investigated chemical compounds, a general decrease in the relative number of offspring can be observed. At the highest displayed concentration of naphthalene, the normalized response approaches zero.</p>
+<p>Through normalization, the measurements can be interpreted as a fraction of the negative control mean. These results provide an initial indication of potential concentration-dependent effects on the reproduction of <em>C. elegans</em>. Further investigation is required to establish statistical significance and quantify these effects.</p>
+</div>
+<div id="follow-up-research-dose-response-analysis" class="section level2 unnumbered hasAnchor">
+<h2>Follow-up research: dose-response analysis<a href="reproducible-data-analysis.html#follow-up-research-dose-response-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A possible next step is to perform a dose-response analysis. This can be used to investigate how the concentration of a chemical compound relates to its biological effect on <em>C. elegans</em>.</p>
+<p>A dose-response analysis investigates whether increasing concentrations of a chemical compound result in stronger effects on reproduction. For this purpose, different concentrations of an individual chemical compound can be compared with their corresponding normalized measurements.</p>
+<p>A commonly used method for this type of analysis is a log-logistic model. In R, the drc package can be used for this purpose. This package provides functions for fitting dose-response curves and estimating their parameters.</p>
+<p>An important parameter that can be estimated through dose-response analysis is the IC50. For an inhibitory response modeled using a relative effect level, the IC50 is the concentration at which the response is halfway between the upper and lower modeled response levels.</p>
+<div id="step-by-step-plan-for-dose-response-analysis-in-r" class="section level3 unnumbered hasAnchor">
+<h3>Step-by-step plan for dose-response analysis in R<a href="reproducible-data-analysis.html#step-by-step-plan-for-dose-response-analysis-in-r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The following steps can be followed to perform a dose-response analysis:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Data selection:</strong> select measurements for one specific chemical compound. Use the experimental measurements and keep the control measurements separate.</p></li>
+<li><p><strong>Data inspection:</strong> verify that concentrations are numeric and that a sufficient number of different concentrations are available. Also check for missing values and potential outliers.</p></li>
+<li><p><strong>Data visualization:</strong> create a scatterplot with concentration on the x-axis and normalized measurements on the y-axis. This provides an initial indication of whether a concentration-dependent effect may be present.</p></li>
+<li><p><strong>Package installation and loading:</strong> install the drc package and load it in R.</p></li>
+<li><p><strong>Model fitting:</strong> use the <code>drm()</code> function to fit a log-logistic model to the measurements. A commonly used model is the four-parameter log-logistic model (<code>LL.4()</code>).</p></li>
+<li><p><strong>Model assessment:</strong> evaluate whether the dose-response curve adequately describes the measurements. Consider the shape of the curve, the variability of the observations and the quality of the model fit.</p></li>
+<li><p><strong>IC50 estimation:</strong> use the <code>ED()</code> function from the drc package to estimate the concentration corresponding to a 50% relative effect. A confidence interval can also be calculated.</p></li>
+<li><p><strong>Interpretation of results:</strong> compare the estimated IC50 values between different chemical compounds. Under comparable experimental conditions and effect definitions, a lower IC50 indicates that a lower concentration is required to achieve the specified effect.</p></li>
+</ol>
+<p>It is important that the selected model is appropriate for the data. If the concentration range is insufficient or the measurements do not show a clear dose-response relationship, the IC50 may not be estimated reliably.</p>
+</div>
+</div>
+<div id="conclusion-3" class="section level2 unnumbered hasAnchor">
+<h2>Conclusion<a href="reproducible-data-analysis.html#conclusion-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In this assignment, an existing dataset from the Innovative Testing in Life Sciences &amp; Chemistry research group was analyzed using R. The dataset contained 360 observations, of which 355 contained a valid measurement of the number of offspring produced by <em>C. elegans</em>.</p>
+<p>During inspection of the dataset, the variable <code>compConcentration</code> was found to have been imported as text. This variable was converted to a numeric data type so that the concentrations could be used correctly in subsequent analyses.</p>
+<p>The raw measurements were subsequently visualized using a scatterplot. Different colors were used to distinguish chemical compounds, while different symbols were used to distinguish experimental conditions. Applying a log10 scale improved the visualization of the different concentrations.</p>
+<p>The measurements were then normalized relative to the negative control. The mean of the negative control was 85.9 offspring. By dividing all measurements by this mean, the mean of the negative control was set to 1.</p>
+<p>The normalized data were subsequently visualized again. This allows the effects of different chemical compounds and concentrations to be assessed relative to the negative control.</p>
+<p>This assignment demonstrates the importance of documenting the individual steps of a data analysis in code. By using R Markdown, the data, processing steps, visualizations and interpretations are combined into a single document. This allows another researcher to repeat the analysis and verify how the results were obtained.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="data-management.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="reproducibility-of-a-scientific-article.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

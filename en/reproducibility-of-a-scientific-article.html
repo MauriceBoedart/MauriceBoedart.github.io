@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Reproducibility of a Scientific Article | Portfolio – Data Science for Biology</title>
+  <meta name="description" content="Reproducibility of a Scientific Article | Portfolio – Data Science for Biology" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Reproducibility of a Scientific Article | Portfolio – Data Science for Biology" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reproducibility of a Scientific Article | Portfolio – Data Science for Biology" />
+  
+  
+  
+
+<meta name="author" content="Maurice Boedart" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="reproducible-data-analysis.html"/>
+<link rel="next" href="r-package-biodatatools.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">My Portfolio</a></li>
+<li class="portfolio-language-switch">
+  <div class="language-switch">
+    <a class="language-option" href="../index.html" lang="nl" title="Nederlandstalig portfolio">🇳🇱 NL</a>
+    <span class="language-option language-active" aria-current="true">🇬🇧 EN</span>
+  </div>
+</li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#about-this-portfolio"><i class="fa fa-check"></i>About this portfolio</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#knowledge-and-skills"><i class="fa fa-check"></i>Knowledge and skills</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#my-development"><i class="fa fa-check"></i>My development</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#portfolio-structure"><i class="fa fa-check"></i>Portfolio structure</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html"><i class="fa fa-check"></i>Curriculum Vitae</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#professional-profile"><i class="fa fa-check"></i>Professional profile</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#technical-skills"><i class="fa fa-check"></i>Technical skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#programming-and-software-development"><i class="fa fa-check"></i>Programming and software development</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#data-analysis-and-visualization"><i class="fa fa-check"></i>Data analysis and visualization</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bioinformatics"><i class="fa fa-check"></i>Bioinformatics</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#reproducible-research"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#skills-in-development"><i class="fa fa-check"></i>Skills in development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#selected-projects"><i class="fa fa-check"></i>Selected projects</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#als-variant-database-assistant"><i class="fa fa-check"></i>ALS Variant Database Assistant</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#biodatatools"><i class="fa fa-check"></i>BioDataTools</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#transcriptomic-data-analysis"><i class="fa fa-check"></i>Transcriptomic data analysis</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#automated-covid-19-reporting"><i class="fa fa-check"></i>Automated COVID-19 reporting</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#scientific-reproducibility"><i class="fa fa-check"></i>Scientific reproducibility</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#education"><i class="fa fa-check"></i>Education</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#work-experience"><i class="fa fa-check"></i>Work experience</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#board-experience"><i class="fa fa-check"></i>Board experience</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#treasurer"><i class="fa fa-check"></i>Treasurer</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#certifications"><i class="fa fa-check"></i>Certifications</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#personal-skills"><i class="fa fa-check"></i>Personal skills</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#languages"><i class="fa fa-check"></i>Languages</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html"><i class="fa fa-check"></i>Career Vision &amp; Professional Development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#professional-ambitions"><i class="fa fa-check"></i>Professional ambitions</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#my-ideal-job"><i class="fa fa-check"></i>My ideal job</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#international-and-location-independent-working-environment"><i class="fa fa-check"></i>International and location-independent working environment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#current-knowledge-and-skills"><i class="fa fa-check"></i>Current knowledge and skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#biological-and-analytical-knowledge"><i class="fa fa-check"></i>Biological and analytical knowledge</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#programming-skills"><i class="fa fa-check"></i>Programming skills</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reproducible-research-1"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#practical-experience-during-the-projecticum"><i class="fa fa-check"></i>Practical experience during the Projecticum</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#competency-assessment"><i class="fa fa-check"></i>Competency assessment</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#desired-professional-development"><i class="fa fa-check"></i>Desired professional development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#python"><i class="fa fa-check"></i>Python</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#sql-and-biological-databases"><i class="fa fa-check"></i>SQL and biological databases</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#linux-bash-and-workflow-automation"><i class="fa fa-check"></i>Linux, Bash and workflow automation</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#docker-and-containerization"><i class="fa fa-check"></i>Docker and containerization</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#software-development-and-data-engineering"><i class="fa fa-check"></i>Software development and data engineering</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#hpc-and-cloud-computing"><i class="fa fa-check"></i>HPC and cloud computing</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#artificial-intelligence-and-llm-integration"><i class="fa fa-check"></i>Artificial intelligence and LLM integration</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#personal-development-plan"><i class="fa fa-check"></i>Personal development plan</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#flexibility-of-my-development-plan"><i class="fa fa-check"></i>Flexibility of my development plan</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reflection"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#conclusion"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html"><i class="fa fa-check"></i>Reproducible Bioinformatics with Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#introduction-2"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#motivation-and-relevance-to-my-career-plans"><i class="fa fa-check"></i>Motivation and relevance to my career plans</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#learning-objectives"><i class="fa fa-check"></i>Learning objectives</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-planning"><i class="fa fa-check"></i>Original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#theoretical-background"><i class="fa fa-check"></i>Theoretical background</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#what-is-docker"><i class="fa fa-check"></i>What is Docker?</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#important-docker-concepts"><i class="fa fa-check"></i>Important Docker concepts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-in-bioinformatics"><i class="fa fa-check"></i>Docker in bioinformatics</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-bioinformatics-application"><i class="fa fa-check"></i>Selection of the bioinformatics application</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-bulk-rna-seq-project"><i class="fa fa-check"></i>Original bulk RNA-seq project</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#scope-of-the-assignment"><i class="fa fa-check"></i>Scope of the assignment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#installation-and-validation-of-docker"><i class="fa fa-check"></i>Installation and validation of Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-desktop"><i class="fa fa-check"></i>Docker Desktop</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#first-docker-container"><i class="fa fa-check"></i>First Docker container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-the-docker-image"><i class="fa fa-check"></i>Development of the Docker image</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#project-structure"><i class="fa fa-check"></i>Project structure</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-base-image"><i class="fa fa-check"></i>Selection of the base image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerfile"><i class="fa fa-check"></i>Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#explanation-of-the-dockerfile"><i class="fa fa-check"></i>Explanation of the Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerignore"><i class="fa fa-check"></i>Dockerignore</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#building-the-image"><i class="fa fa-check"></i>Building the image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#interactive-container"><i class="fa fa-check"></i>Interactive container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#validation-of-the-software-environment"><i class="fa fa-check"></i>Validation of the software environment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation"><i class="fa fa-check"></i>Package validation</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#bind-mounts"><i class="fa fa-check"></i>Bind mounts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation-results"><i class="fa fa-check"></i>Package validation results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-deseq2-validation"><i class="fa fa-check"></i>Functional DESeq2 validation</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#objective"><i class="fa fa-check"></i>Objective</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#simulation-design"><i class="fa fa-check"></i>Simulation design</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#generation-of-count-data"><i class="fa fa-check"></i>Generation of count data</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#differential-gene-expression"><i class="fa fa-check"></i>Differential Gene Expression</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#execution-within-docker"><i class="fa fa-check"></i>Execution within Docker</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-validation-results"><i class="fa fa-check"></i>Functional validation results</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#summary-of-the-analytical-results"><i class="fa fa-check"></i>Summary of the analytical results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#classification-results"><i class="fa fa-check"></i>Classification results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#volcano-plot"><i class="fa fa-check"></i>Volcano plot</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility"><i class="fa fa-check"></i>Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#method"><i class="fa fa-check"></i>Method</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility-test-results"><i class="fa fa-check"></i>Reproducibility test results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#publication-on-docker-hub"><i class="fa fa-check"></i>Publication on Docker Hub</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#distribution-of-the-docker-image"><i class="fa fa-check"></i>Distribution of the Docker image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-environment-for-bulk-rna-seq"><i class="fa fa-check"></i>Docker environment for bulk RNA-seq</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#using-the-published-image"><i class="fa fa-check"></i>Using the published image</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#problems-and-solutions"><i class="fa fa-check"></i>Problems and solutions</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#documentation-and-final-product"><i class="fa fa-check"></i>Documentation and final product</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#limitations"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-my-learning-process"><i class="fa fa-check"></i>Reflection on my learning process</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-technical-skills"><i class="fa fa-check"></i>Development of technical skills</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-the-original-planning"><i class="fa fa-check"></i>Reflection on the original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#further-professional-development"><i class="fa fa-check"></i>Further professional development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#conclusion-1"><i class="fa fa-check"></i>Conclusion</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#references"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i>Data Management</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-daur2"><i class="fa fa-check"></i>RNA-seq DAUR2</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#introduction-3"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#organization-of-project-files"><i class="fa fa-check"></i>Organization of project files</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-directory-structure"><i class="fa fa-check"></i>RNA-seq project directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-readme"><i class="fa fa-check"></i>RNA-seq project README</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository"><i class="fa fa-check"></i>Portfolio repository</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#file-organization"><i class="fa fa-check"></i>File organization</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics-1"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-directory-structure"><i class="fa fa-check"></i>Portfolio repository directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-readme"><i class="fa fa-check"></i>Portfolio repository README</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#reflection-1"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#conclusion-2"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html"><i class="fa fa-check"></i>Reproducible Data Analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#introduction-4"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#required-packages-and-data-import"><i class="fa fa-check"></i>Required packages and data import</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-inspection"><i class="fa fa-check"></i>Data inspection</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-type-correction"><i class="fa fa-check"></i>Data type correction</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#inspection-of-concentrations-and-missing-values"><i class="fa fa-check"></i>Inspection of concentrations and missing values</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-raw-measurements"><i class="fa fa-check"></i>Visualization of the raw measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#experimental-conditions-and-controls"><i class="fa fa-check"></i>Experimental conditions and controls</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#negative-control"><i class="fa fa-check"></i>Negative control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#positive-control"><i class="fa fa-check"></i>Positive control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#vehicle-control"><i class="fa fa-check"></i>Vehicle control</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#normalization-of-the-measurements"><i class="fa fa-check"></i>Normalization of the measurements</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#purpose-of-normalization"><i class="fa fa-check"></i>Purpose of normalization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-normalized-measurements"><i class="fa fa-check"></i>Visualization of the normalized measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#follow-up-research-dose-response-analysis"><i class="fa fa-check"></i>Follow-up research: dose-response analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#step-by-step-plan-for-dose-response-analysis-in-r"><i class="fa fa-check"></i>Step-by-step plan for dose-response analysis in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#conclusion-3"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html"><i class="fa fa-check"></i>Reproducibility of a Scientific Article</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-selection"><i class="fa fa-check"></i>Article selection</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-reference"><i class="fa fa-check"></i>Article reference</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#research-question"><i class="fa fa-check"></i>Research question</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#methods-and-results"><i class="fa fa-check"></i>Methods and results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-criteria"><i class="fa fa-check"></i>Transparency criteria</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-assessment"><i class="fa fa-check"></i>Transparency assessment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#interpretation-of-transparency"><i class="fa fa-check"></i>Interpretation of transparency</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#computational-reproducibility"><i class="fa fa-check"></i>Computational Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#availability-of-data-and-code"><i class="fa fa-check"></i>Availability of data and code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#description-of-the-r-code"><i class="fa fa-check"></i>Description of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#selection-of-the-figure-for-reproduction"><i class="fa fa-check"></i>Selection of the figure for reproduction</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#functionality-of-the-selected-r-scripts"><i class="fa fa-check"></i>Functionality of the selected R scripts</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#readability-of-the-r-code"><i class="fa fa-check"></i>Readability of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#software-environment"><i class="fa fa-check"></i>Software environment</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-of-figure-1"><i class="fa fa-check"></i>Reproduction of Figure 1</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproducibility-logbook"><i class="fa fa-check"></i>Reproducibility logbook</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-results"><i class="fa fa-check"></i>Reproduction results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#assessment-of-computational-reproducibility"><i class="fa fa-check"></i>Assessment of computational reproducibility</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#conclusion-4"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html"><i class="fa fa-check"></i>R package: BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#introduction-5"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-development"><i class="fa fa-check"></i>Package development</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-structure"><i class="fa fa-check"></i>Package structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#description"><i class="fa fa-check"></i>DESCRIPTION</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#namespace"><i class="fa fa-check"></i>NAMESPACE</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-functionality"><i class="fa fa-check"></i>Package functionality</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#check_missing"><i class="fa fa-check"></i>check_missing()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#remove_low_variance"><i class="fa fa-check"></i>remove_low_variance()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#summarize_groups"><i class="fa fa-check"></i>summarize_groups()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#plot_distribution"><i class="fa fa-check"></i>plot_distribution()</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#documentation"><i class="fa fa-check"></i>Documentation</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#roxygen2-documentation"><i class="fa fa-check"></i>Roxygen2 documentation</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#vignette"><i class="fa fa-check"></i>Vignette</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#quality-control"><i class="fa fa-check"></i>Quality control</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#manual-function-verification"><i class="fa fa-check"></i>Manual function verification</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#r-cmd-check"><i class="fa fa-check"></i>R CMD check</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#installation-from-github"><i class="fa fa-check"></i>Installation from GitHub</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#demonstration-of-biodatatools"><i class="fa fa-check"></i>Demonstration of BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#simulated-biological-dataset"><i class="fa fa-check"></i>Simulated biological dataset</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#missing-value-assessment"><i class="fa fa-check"></i>Missing value assessment</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#low-variance-filtering"><i class="fa fa-check"></i>Low-variance filtering</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#descriptive-statistics-per-group"><i class="fa fa-check"></i>Descriptive statistics per group</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#data-visualization"><i class="fa fa-check"></i>Data visualization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#limitations-1"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#reflection-2"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#conclusion-5"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html"><i class="fa fa-check"></i>References: Projecticum</a>
+<ul>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#introduction-6"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#references-1"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html"><i class="fa fa-check"></i>Parameterized R Markdown</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#introduction-7"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset"><i class="fa fa-check"></i>Dataset</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset-characteristics"><i class="fa fa-check"></i>Dataset characteristics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#relevant-variables"><i class="fa fa-check"></i>Relevant variables</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#exploratory-data-analysis-eda"><i class="fa fa-check"></i>Exploratory Data Analysis (EDA)</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-import"><i class="fa fa-check"></i>Data import</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#geographical-and-temporal-coverage"><i class="fa fa-check"></i>Geographical and temporal coverage</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#date-conversion"><i class="fa fa-check"></i>Date conversion</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-quality-assessment"><i class="fa fa-check"></i>Data quality assessment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#development-of-the-analysis"><i class="fa fa-check"></i>Development of the analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-data-filtering"><i class="fa fa-check"></i>Initial data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#descriptive-statistics"><i class="fa fa-check"></i>Descriptive statistics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-visualizations"><i class="fa fa-check"></i>Initial visualizations</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#parameterization"><i class="fa fa-check"></i>Parameterization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#yaml-configuration"><i class="fa fa-check"></i>YAML configuration</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-data-filtering"><i class="fa fa-check"></i>Dynamic data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation-of-empty-datasets"><i class="fa fa-check"></i>Validation of empty datasets</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-report-subtitles"><i class="fa fa-check"></i>Dynamic report subtitles</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#visualization"><i class="fa fa-check"></i>Visualization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#non-consecutive-reporting-periods"><i class="fa fa-check"></i>Non-consecutive reporting periods</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-cases"><i class="fa fa-check"></i>COVID-19 cases</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-deaths"><i class="fa fa-check"></i>COVID-19 deaths</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#automated-reporting"><i class="fa fa-check"></i>Automated reporting</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-january-through-march-2021"><i class="fa fa-check"></i>Netherlands – January through March 2021</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#germany-april-through-june-2020"><i class="fa fa-check"></i>Germany – April through June 2020</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#italy-july-through-september-2022"><i class="fa fa-check"></i>Italy – July through September 2022</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-non-consecutive-months"><i class="fa fa-check"></i>Netherlands – Non-consecutive months</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#report-gallery"><i class="fa fa-check"></i>Report gallery</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation"><i class="fa fa-check"></i>Validation</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#limitations-2"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#reflection-3"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#conclusion-6"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Portfolio – Data Science for Biology</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="reproducibility-of-a-scientific-article" class="section level1 unnumbered hasAnchor">
+<h1>Reproducibility of a Scientific Article<a href="reproducibility-of-a-scientific-article.html#reproducibility-of-a-scientific-article" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="article-selection" class="section level2 unnumbered hasAnchor">
+<h2>Article selection<a href="reproducibility-of-a-scientific-article.html#article-selection" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For this assignment, PLOS ONE was searched for a scientific article for which the original R code was publicly available. During this search, I was directed to the article by Somsen et al. (2025), published in PLOS Computational Biology.</p>
+<p>This article was selected because of its biological relevance, the application of statistical models and the public availability of both the research data and the associated R code. These characteristics make the article suitable for assessing scientific transparency and computational reproducibility.</p>
+</div>
+<div id="article-reference" class="section level2 unnumbered hasAnchor">
+<h2>Article reference<a href="reproducibility-of-a-scientific-article.html#article-reference" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Somsen, E. D., Septer, K. M., Field, C. J., Patel, D. R., Lowen, A. C., Sutton, T. C., &amp; Koelle, K. (2025). Quantifying viral pandemic potential from experimental transmission studies. PLOS Computational Biology, 21(12), e1013808.</p>
+<p><a href="https://doi.org/10.1371/journal.pcbi.1013808" class="uri">https://doi.org/10.1371/journal.pcbi.1013808</a></p>
+</div>
+<div id="research-question" class="section level2 unnumbered hasAnchor">
+<h2>Research question<a href="reproducibility-of-a-scientific-article.html#research-question" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The study addresses how the likelihood of a future viral pandemic can be better predicted using experimental transmission studies.</p>
+<p>The researchers aimed to develop an analytical method that uses viral concentration data from infected animals to assess viral transmissibility and potential pandemic risk.</p>
+</div>
+<div id="methods-and-results" class="section level2 unnumbered hasAnchor">
+<h2>Methods and results<a href="reproducibility-of-a-scientific-article.html#methods-and-results" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The researchers developed a mathematical and statistical model to analyze the transmission of influenza viruses. For this purpose, they used data from two experiments involving ferrets (<em>Mustela putorius furo</em>). These experiments investigated two different influenza viruses:</p>
+<ul>
+<li>Influenza A/California/07/2009 (H1N1).</li>
+<li>Influenza A/Hong Kong/1/1968 (H3N2).</li>
+</ul>
+<p>Using R, the researchers analyzed viral concentrations in infected animals and transmission to other animals. Statistical models and simulations were subsequently used to estimate, among other parameters, the basic reproduction number (R₀) and the potential spread of the viruses.</p>
+<p>According to the developed model, the investigated H1N1 isolate A/California/07/2009 had a higher relative pandemic potential than the investigated H3N2 isolate A/Hong Kong/1/1968. This finding applies to the specific viral isolates investigated and cannot automatically be generalized to other influenza viruses. The developed model may contribute to assessing the pandemic risk of other emerging viruses.</p>
+</div>
+<div id="transparency-criteria" class="section level2 unnumbered hasAnchor">
+<h2>Transparency criteria<a href="reproducibility-of-a-scientific-article.html#transparency-criteria" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The transparency of the article was assessed using the eight transparency criteria described in the <a href="https://lesmaterialen.rstudio.hu.nl/workflows-reader/portfolio-toetsing.html">Data Science Workflows Course Reader</a> of HU University of Applied Sciences (Lesson 10, Portfolio Assignment 4b). These criteria provide the framework for assessing the transparency of the scientific article. Based on the corresponding definitions and response types, the article by Somsen et al. (2025) was systematically evaluated.</p>
+<table>
+<caption><span id="tab:transparency-criteria">Table 6: </span>Transparency criteria used to assess the article</caption>
+<colgroup>
+<col width="21%" />
+<col width="53%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Transparency criterion</th>
+<th align="left">Definition</th>
+<th align="left">Response Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Study Purpose</td>
+<td align="left">A concise statement establishing the reason for the research.</td>
+<td align="left">Binary (Yes or No)</td>
+</tr>
+<tr class="even">
+<td align="left">Data Availability Statement</td>
+<td align="left">A separate section explaining how the study’s data can be accessed.</td>
+<td align="left">Binary (Yes or No)</td>
+</tr>
+<tr class="odd">
+<td align="left">Data Location</td>
+<td align="left">Where the raw or processed data can be accessed.</td>
+<td align="left">Found Value</td>
+</tr>
+<tr class="even">
+<td align="left">Study Location</td>
+<td align="left">Where the study took place or the data originated.</td>
+<td align="left">Binary (Yes or No); Found Value</td>
+</tr>
+<tr class="odd">
+<td align="left">Author Review</td>
+<td align="left">The professionalism of the author’s contact information.</td>
+<td align="left">Found Value</td>
+</tr>
+<tr class="even">
+<td align="left">Ethics Statement</td>
+<td align="left">A statement indicating ethical considerations.</td>
+<td align="left">Binary (Yes or No)</td>
+</tr>
+<tr class="odd">
+<td align="left">Funding Statement</td>
+<td align="left">A statement indicating whether the authors received funding.</td>
+<td align="left">Binary (Yes or No)</td>
+</tr>
+<tr class="even">
+<td align="left">Code Availability</td>
+<td align="left">Whether the authors shared the code used in their study.</td>
+<td align="left">Binary (Yes or No)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="transparency-assessment" class="section level2 unnumbered hasAnchor">
+<h2>Transparency assessment<a href="reproducibility-of-a-scientific-article.html#transparency-assessment" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The article by Somsen et al. (2025) was assessed using the eight transparency criteria described previously. The assessment of each criterion is supported by information from the article. The corresponding page numbers are also provided to ensure that the assessment can be verified.</p>
+<table>
+<caption><span id="tab:transparency-assessment">Table 7: </span>Transparency assessment of Somsen et al. (2025)</caption>
+<colgroup>
+<col width="11%" />
+<col width="20%" />
+<col width="62%" />
+<col width="5%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Transparency criterion</th>
+<th align="left">Response</th>
+<th align="left">Justification</th>
+<th align="left">Page</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Study Purpose</td>
+<td align="left">Yes</td>
+<td align="left">The research objective is explicitly described in the final paragraph of the introduction.</td>
+<td align="left">3</td>
+</tr>
+<tr class="even">
+<td align="left">Data Availability Statement</td>
+<td align="left">No</td>
+<td align="left">A separate statement is present, but it explicitly describes code availability rather than data availability.</td>
+<td align="left">2</td>
+</tr>
+<tr class="odd">
+<td align="left">Data Location</td>
+<td align="left">GitHub repository; Field et al. (2025), reference 6</td>
+<td align="left">The original experimental data are available as two CSV files in the GitHub repository. The authors also refer to the original study by Field et al. (2025).</td>
+<td align="left">3, 18; GitHub</td>
+</tr>
+<tr class="even">
+<td align="left">Study Location</td>
+<td align="left">No</td>
+<td align="left">The geographical location of the original experiments is not explicitly stated in the methods section.</td>
+<td align="left">14</td>
+</tr>
+<tr class="odd">
+<td align="left">Author Review</td>
+<td align="left"><a href="mailto:esomsen@emory.edu" class="email">esomsen@emory.edu</a></td>
+<td align="left">The corresponding author provides a professional institutional email address associated with Emory University.</td>
+<td align="left">1</td>
+</tr>
+<tr class="even">
+<td align="left">Ethics Statement</td>
+<td align="left">No</td>
+<td align="left">No explicit ethics statement concerning the original animal experiments is included.</td>
+<td align="left">13-17</td>
+</tr>
+<tr class="odd">
+<td align="left">Funding Statement</td>
+<td align="left">Yes</td>
+<td align="left">Funding organisations, grant numbers and the role of the funders are reported.</td>
+<td align="left">2</td>
+</tr>
+<tr class="even">
+<td align="left">Code Availability</td>
+<td align="left">Yes</td>
+<td align="left">The authors provide a link to a public GitHub repository containing the research code.</td>
+<td align="left">2</td>
+</tr>
+</tbody>
+</table>
+<div id="interpretation-of-transparency" class="section level3 unnumbered hasAnchor">
+<h3>Interpretation of transparency<a href="reproducibility-of-a-scientific-article.html#interpretation-of-transparency" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The article by Somsen et al. (2025) meets several transparency criteria. The research objective is clearly described, the authors provide professional contact information and the funding sources are explicitly reported. Furthermore, the analysis code is publicly available through GitHub.</p>
+<p>One area for improvement is the Data Availability Statement. Although this statement is present, it refers exclusively to the availability of the analysis code. For the original experimental data, the article refers elsewhere to an earlier publication by Field et al. (2025).</p>
+<p>The geographical location and ethical approval of the original animal experiments are also not explicitly reported. This may partly be explained by the fact that the current study uses previously collected research data.</p>
+<p>Overall, the article provides sufficient information to further investigate computational reproducibility. However, the availability of data and code does not automatically mean that the published results are reproducible. It must therefore be investigated whether the original analysis code can be executed successfully and produces comparable results.</p>
+</div>
+</div>
+<div id="computational-reproducibility" class="section level2 unnumbered hasAnchor">
+<h2>Computational Reproducibility<a href="reproducibility-of-a-scientific-article.html#computational-reproducibility" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="availability-of-data-and-code" class="section level3 unnumbered hasAnchor">
+<h3>Availability of data and code<a href="reproducibility-of-a-scientific-article.html#availability-of-data-and-code" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The original R code of Somsen et al. (2025) is publicly available through the following GitHub repository:</p>
+<p><a href="https://github.com/esomsen/quantifying_pandemic_potential_code" class="uri">https://github.com/esomsen/quantifying_pandemic_potential_code</a></p>
+<p>In addition to the R scripts, the repository contains two CSV files with the original experimental data:</p>
+<ul>
+<li><code>H1N1_raw_titer_data.csv</code></li>
+<li><code>H3N2_raw_titer_data.csv</code></li>
+</ul>
+<p>These data originate from the earlier study conducted by Field et al. (2025).</p>
+<p>The repository also contains a README file describing which R scripts were used to generate the different figures. An RStudio project file is also available, allowing the analysis to be performed within a separate project environment.</p>
+</div>
+<div id="description-of-the-r-code" class="section level3 unnumbered hasAnchor">
+<h3>Description of the R code<a href="reproducibility-of-a-scientific-article.html#description-of-the-r-code" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The R code is organized into several scripts, each responsible for a specific component of the analysis. Among other purposes, the scripts are used to visualize experimental data, estimate model parameters, compare mathematical models and perform epidemiological simulations.</p>
+<p>The following table provides an overview of the main R scripts and their purpose within the study.</p>
+<table>
+<caption><span id="tab:article-script-overview">Table 8: </span>Overview of the original R scripts and corresponding figures</caption>
+<colgroup>
+<col width="37%" />
+<col width="53%" />
+<col width="8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Script</th>
+<th align="left">Description</th>
+<th align="left">Figure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">H1N1.titers.R</td>
+<td align="left">Visualization of H1N1 viral titer data</td>
+<td align="left">1</td>
+</tr>
+<tr class="even">
+<td align="left">H3N2.titers.R</td>
+<td align="left">Visualization of H3N2 viral titer data</td>
+<td align="left">1</td>
+</tr>
+<tr class="odd">
+<td align="left">MLE.R</td>
+<td align="left">Maximum likelihood estimation</td>
+<td align="left">2</td>
+</tr>
+<tr class="even">
+<td align="left">functional_forms.R</td>
+<td align="left">Comparison of mathematical functional forms</td>
+<td align="left">3</td>
+</tr>
+<tr class="odd">
+<td align="left">assessing_pandemic_potential.R</td>
+<td align="left">Epidemiological analyses</td>
+<td align="left">4</td>
+</tr>
+<tr class="even">
+<td align="left">varying_contact_sims.R</td>
+<td align="left">Simulations across different contact rates</td>
+<td align="left">5</td>
+</tr>
+<tr class="odd">
+<td align="left">invasion_dynamics.R</td>
+<td align="left">Analysis of simulated invasion dynamics</td>
+<td align="left">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="selection-of-the-figure-for-reproduction" class="section level3 unnumbered hasAnchor">
+<h3>Selection of the figure for reproduction<a href="reproducibility-of-a-scientific-article.html#selection-of-the-figure-for-reproduction" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Figure 1 from the original article was selected to assess computational reproducibility. This figure displays the viral titers of the experimental animals over time for the influenza viruses A/California/07/2009 (H1N1) and A/Hong Kong/1/1968 (H3N2).</p>
+<p>The selection of this figure was based on the availability of the original research data and the presence of two specific R scripts that can be used to generate the figure.</p>
+<p>Unlike several other figures in the article, this figure does not require extensive epidemiological simulations or statistical parameter estimation.</p>
+<p>The scripts <code>H1N1.titers.R</code> and <code>H3N2.titers.R</code> were therefore selected for detailed assessment and reproduction.</p>
+</div>
+<div id="functionality-of-the-selected-r-scripts" class="section level3 unnumbered hasAnchor">
+<h3>Functionality of the selected R scripts<a href="reproducibility-of-a-scientific-article.html#functionality-of-the-selected-r-scripts" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Both R scripts have a similar structure. First, the required R packages are loaded and the original CSV files are imported.</p>
+<p>The data are subsequently prepared by modifying column names, selecting data for each experimental group and converting the time variable into days after exposure.</p>
+<p>The measurements are classified according to the limit of detection. Additionally, individual animal pairs are assigned different symbols so that the measurements can be distinguished within the visualization.</p>
+<p>Individual plots are generated using <code>ggplot2</code>. The measured viral titers are displayed as points and lines over time.</p>
+<p>Finally, the individual plots are combined into a composite figure using <code>ggpubr</code>.</p>
+<p>The script <code>H1N1.titers.R</code> generates panels A through F, while <code>H3N2.titers.R</code> generates panels G through L.</p>
+<p>When combining the figures, the H3N2 script uses the object <code>H1N1</code>. Consequently, the H1N1 script must be executed first.</p>
+</div>
+<div id="readability-of-the-r-code" class="section level3 unnumbered hasAnchor">
+<h3>Readability of the R code<a href="reproducibility-of-a-scientific-article.html#readability-of-the-r-code" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The readability of the two selected R scripts is assessed on a scale from 1 (very poor) to 5 (very good).</p>
+<table>
+<caption><span id="tab:article-readability-assessment">Table 9: </span>Readability assessment of the selected R scripts</caption>
+<colgroup>
+<col width="19%" />
+<col width="80%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Criterion</th>
+<th align="left">Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Documentation</td>
+<td align="left">Limited explanatory comments</td>
+</tr>
+<tr class="even">
+<td align="left">Variable naming</td>
+<td align="left">Partly descriptive variable names</td>
+</tr>
+<tr class="odd">
+<td align="left">Code structure</td>
+<td align="left">Logical sequence of data processing and visualization</td>
+</tr>
+<tr class="even">
+<td align="left">Modularity</td>
+<td align="left">Separate scripts, but limited use of reusable functions</td>
+</tr>
+<tr class="odd">
+<td align="left">Dependencies</td>
+<td align="left">Required packages are loaded at the beginning</td>
+</tr>
+<tr class="even">
+<td align="left">File paths</td>
+<td align="left">Relative file paths are used</td>
+</tr>
+<tr class="odd">
+<td align="left">Instructions</td>
+<td align="left">README available, but execution order is not explicitly documented</td>
+</tr>
+<tr class="even">
+<td align="left">Redundancy</td>
+<td align="left">Substantial repetition of similar code</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Readability score: 3/5</strong></p>
+<p>The code is reasonably understandable because it uses familiar functions from tidyverse and ggplot2. Furthermore, the required packages are loaded at the beginning of the scripts, and relative file paths are used.</p>
+<p>However, several areas for improvement remain. The scripts contain substantial code repetition, hardcoded values and relatively few explanatory comments. The use of reusable functions would improve the readability and maintainability of the code.</p>
+<p>Additionally, the H3N2 script depends on an object created in the H1N1 script, without this dependency being explicitly documented in the code.</p>
+<p>Despite these limitations, the general structure of the analysis is reasonably easy to follow.</p>
+</div>
+<div id="software-environment" class="section level3 unnumbered hasAnchor">
+<h3>Software environment<a href="reproducibility-of-a-scientific-article.html#software-environment" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>To reproduce the analysis, the original GitHub repository was cloned into a separate local RStudio project.</p>
+<p>This allowed the original research code to be executed without making changes to the existing portfolio project.</p>
+<p>The analysis was performed within the following software environment:</p>
+<table>
+<caption><span id="tab:article-software-environment">Table 10: </span>Software environment used for the reproduction</caption>
+<thead>
+<tr class="header">
+<th align="left">Component</th>
+<th align="left">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Operating system</td>
+<td align="left">Windows 11 x64 (build 26300)</td>
+</tr>
+<tr class="even">
+<td align="left">R version</td>
+<td align="left">4.4.3 (2025-02-28 ucrt)</td>
+</tr>
+<tr class="odd">
+<td align="left">Platform</td>
+<td align="left">x86_64-w64-mingw32/x64</td>
+</tr>
+<tr class="even">
+<td align="left">Time zone</td>
+<td align="left">Europe/Amsterdam</td>
+</tr>
+</tbody>
+</table>
+<p>The versions of the main R packages were recorded using <code>packageVersion()</code> and verified using <code>sessionInfo()</code>.</p>
+<table>
+<caption><span id="tab:article-package-versions">Table 11: </span>R package versions used during reproduction</caption>
+<thead>
+<tr class="header">
+<th align="left">Package</th>
+<th align="left">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">tidyverse</td>
+<td align="left">2.0.0</td>
+</tr>
+<tr class="even">
+<td align="left">ggpubr</td>
+<td align="left">0.6.3</td>
+</tr>
+<tr class="odd">
+<td align="left">khroma</td>
+<td align="left">1.17.0</td>
+</tr>
+<tr class="even">
+<td align="left">rlang</td>
+<td align="left">1.2.0</td>
+</tr>
+<tr class="odd">
+<td align="left">ggplot2</td>
+<td align="left">4.0.3</td>
+</tr>
+<tr class="even">
+<td align="left">dplyr</td>
+<td align="left">1.2.1</td>
+</tr>
+<tr class="odd">
+<td align="left">tidyr</td>
+<td align="left">1.3.2</td>
+</tr>
+<tr class="even">
+<td align="left">readr</td>
+<td align="left">2.1.5</td>
+</tr>
+<tr class="odd">
+<td align="left">rstatix</td>
+<td align="left">0.7.3</td>
+</tr>
+<tr class="even">
+<td align="left">S7</td>
+<td align="left">1.0.1</td>
+</tr>
+</tbody>
+</table>
+<p>The exact version of the original GitHub repository was recorded using the following Git command:</p>
+<div class="sourceCode" id="cb88"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb88-1"><a href="reproducibility-of-a-scientific-article.html#cb88-1" tabindex="-1"></a><span class="fu">git</span> rev-parse HEAD</span></code></pre></div>
+<p>This returned the following commit hash:</p>
+<p><code>1255c4db3918b72af98f8bf8c1859f49585a4087</code></p>
+<p>By recording the commit hash, the same version of the research code can be accessed again in the future.</p>
+<p>The version of the original research code used for this reproduction is available through the <a href="https://github.com/esomsen/quantifying_pandemic_potential_code/tree/1255c4db3918b72af98f8bf8c1859f49585a4087">recorded Git commit</a>.</p>
+</div>
+<div id="reproduction-of-figure-1" class="section level3 unnumbered hasAnchor">
+<h3>Reproduction of Figure 1<a href="reproducibility-of-a-scientific-article.html#reproduction-of-figure-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The original R scripts were executed sequentially using the <code>source()</code> function.</p>
+<p>The original research code was deliberately left unchanged to assess whether the provided code could function independently.</p>
+<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="reproducibility-of-a-scientific-article.html#cb89-1" tabindex="-1"></a><span class="co"># Load the required packages</span></span>
+<span id="cb89-2"><a href="reproducibility-of-a-scientific-article.html#cb89-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb89-3"><a href="reproducibility-of-a-scientific-article.html#cb89-3" tabindex="-1"></a><span class="fu">library</span>(ggpubr)</span>
+<span id="cb89-4"><a href="reproducibility-of-a-scientific-article.html#cb89-4" tabindex="-1"></a><span class="fu">library</span>(khroma)</span>
+<span id="cb89-5"><a href="reproducibility-of-a-scientific-article.html#cb89-5" tabindex="-1"></a></span>
+<span id="cb89-6"><a href="reproducibility-of-a-scientific-article.html#cb89-6" tabindex="-1"></a><span class="co"># Execute the original H1N1 visualization script</span></span>
+<span id="cb89-7"><a href="reproducibility-of-a-scientific-article.html#cb89-7" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;H1N1.titers.R&quot;</span>)</span>
+<span id="cb89-8"><a href="reproducibility-of-a-scientific-article.html#cb89-8" tabindex="-1"></a></span>
+<span id="cb89-9"><a href="reproducibility-of-a-scientific-article.html#cb89-9" tabindex="-1"></a><span class="co"># Check whether the H1N1 plot object exists</span></span>
+<span id="cb89-10"><a href="reproducibility-of-a-scientific-article.html#cb89-10" tabindex="-1"></a><span class="fu">exists</span>(<span class="st">&quot;H1N1&quot;</span>)</span>
+<span id="cb89-11"><a href="reproducibility-of-a-scientific-article.html#cb89-11" tabindex="-1"></a></span>
+<span id="cb89-12"><a href="reproducibility-of-a-scientific-article.html#cb89-12" tabindex="-1"></a><span class="co"># Execute the original H3N2 visualization script</span></span>
+<span id="cb89-13"><a href="reproducibility-of-a-scientific-article.html#cb89-13" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;H3N2.titers.R&quot;</span>)</span>
+<span id="cb89-14"><a href="reproducibility-of-a-scientific-article.html#cb89-14" tabindex="-1"></a></span>
+<span id="cb89-15"><a href="reproducibility-of-a-scientific-article.html#cb89-15" tabindex="-1"></a><span class="co"># Check whether the H3N2 plot object exists</span></span>
+<span id="cb89-16"><a href="reproducibility-of-a-scientific-article.html#cb89-16" tabindex="-1"></a><span class="fu">exists</span>(<span class="st">&quot;H3N2&quot;</span>)</span>
+<span id="cb89-17"><a href="reproducibility-of-a-scientific-article.html#cb89-17" tabindex="-1"></a></span>
+<span id="cb89-18"><a href="reproducibility-of-a-scientific-article.html#cb89-18" tabindex="-1"></a><span class="co"># Combine the two plot objects</span></span>
+<span id="cb89-19"><a href="reproducibility-of-a-scientific-article.html#cb89-19" tabindex="-1"></a>figure_1 <span class="ot">&lt;-</span> ggpubr<span class="sc">::</span><span class="fu">ggarrange</span>(</span>
+<span id="cb89-20"><a href="reproducibility-of-a-scientific-article.html#cb89-20" tabindex="-1"></a>  H1N1,</span>
+<span id="cb89-21"><a href="reproducibility-of-a-scientific-article.html#cb89-21" tabindex="-1"></a>  H3N2,</span>
+<span id="cb89-22"><a href="reproducibility-of-a-scientific-article.html#cb89-22" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">2</span></span>
+<span id="cb89-23"><a href="reproducibility-of-a-scientific-article.html#cb89-23" tabindex="-1"></a>)</span>
+<span id="cb89-24"><a href="reproducibility-of-a-scientific-article.html#cb89-24" tabindex="-1"></a></span>
+<span id="cb89-25"><a href="reproducibility-of-a-scientific-article.html#cb89-25" tabindex="-1"></a><span class="co"># Display the reproduced figure</span></span>
+<span id="cb89-26"><a href="reproducibility-of-a-scientific-article.html#cb89-26" tabindex="-1"></a><span class="fu">print</span>(figure_1)</span></code></pre></div>
+<p>Both scripts were executed successfully, and the composite figure could be generated without modifying the original research code.</p>
+<p>The figure was subsequently exported as a PNG file with a resolution of 300 dpi.</p>
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="reproducibility-of-a-scientific-article.html#cb90-1" tabindex="-1"></a><span class="co"># Create an output directory</span></span>
+<span id="cb90-2"><a href="reproducibility-of-a-scientific-article.html#cb90-2" tabindex="-1"></a><span class="fu">dir.create</span>(</span>
+<span id="cb90-3"><a href="reproducibility-of-a-scientific-article.html#cb90-3" tabindex="-1"></a>  <span class="st">&quot;results&quot;</span>,</span>
+<span id="cb90-4"><a href="reproducibility-of-a-scientific-article.html#cb90-4" tabindex="-1"></a>  <span class="at">showWarnings =</span> <span class="cn">FALSE</span></span>
+<span id="cb90-5"><a href="reproducibility-of-a-scientific-article.html#cb90-5" tabindex="-1"></a>)</span>
+<span id="cb90-6"><a href="reproducibility-of-a-scientific-article.html#cb90-6" tabindex="-1"></a></span>
+<span id="cb90-7"><a href="reproducibility-of-a-scientific-article.html#cb90-7" tabindex="-1"></a><span class="co"># Export the reproduced figure</span></span>
+<span id="cb90-8"><a href="reproducibility-of-a-scientific-article.html#cb90-8" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggsave</span>(</span>
+<span id="cb90-9"><a href="reproducibility-of-a-scientific-article.html#cb90-9" tabindex="-1"></a>  <span class="at">filename =</span> <span class="st">&quot;results/figure_1_reproduced.png&quot;</span>,</span>
+<span id="cb90-10"><a href="reproducibility-of-a-scientific-article.html#cb90-10" tabindex="-1"></a>  <span class="at">plot =</span> figure_1,</span>
+<span id="cb90-11"><a href="reproducibility-of-a-scientific-article.html#cb90-11" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">8</span>,</span>
+<span id="cb90-12"><a href="reproducibility-of-a-scientific-article.html#cb90-12" tabindex="-1"></a>  <span class="at">height =</span> <span class="dv">10</span>,</span>
+<span id="cb90-13"><a href="reproducibility-of-a-scientific-article.html#cb90-13" tabindex="-1"></a>  <span class="at">units =</span> <span class="st">&quot;in&quot;</span>,</span>
+<span id="cb90-14"><a href="reproducibility-of-a-scientific-article.html#cb90-14" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">300</span>,</span>
+<span id="cb90-15"><a href="reproducibility-of-a-scientific-article.html#cb90-15" tabindex="-1"></a>  <span class="at">bg =</span> <span class="st">&quot;white&quot;</span></span>
+<span id="cb90-16"><a href="reproducibility-of-a-scientific-article.html#cb90-16" tabindex="-1"></a>)</span></code></pre></div>
+<p>The code above is included to document the analysis performed. It is not executed again during portfolio rendering because the reproduction was performed within a separate RStudio project.</p>
+</div>
+<div id="reproducibility-logbook" class="section level3 unnumbered hasAnchor">
+<h3>Reproducibility logbook<a href="reproducibility-of-a-scientific-article.html#reproducibility-logbook" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>During the reproduction of the original analysis, the completed steps, identified problems and applied solutions were documented.</p>
+<div id="e01-package-installation-and-dependency-conflict" class="section level4 unnumbered hasAnchor">
+<h4>E01 – Package installation and dependency conflict<a href="reproducibility-of-a-scientific-article.html#e01-package-installation-and-dependency-conflict" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>During installation of the required R packages, a version conflict occurred involving the <code>rlang</code> package.</p>
+<p>The installed version of <code>rlang</code> was 1.1.5, while several newer packages required at least version 1.1.7.</p>
+<p>An automatic update of <code>rlang</code> failed because the package was still in use. Consequently, the corresponding DLL file could not be overwritten.</p>
+<p>The following error messages were displayed:</p>
+<pre class="text"><code>ERROR: cannot remove earlier installation, is it in use?</code></pre>
+<pre class="text"><code>namespace &#39;rlang&#39; 1.1.5 is already loaded, but &gt;= 1.1.7 is required</code></pre>
+<p>As a result, the packages <code>ggplot2</code>, <code>rstatix</code>, <code>ggsci</code> and <code>ggpubr</code> could not be installed successfully.</p>
+<p>To resolve this problem, the R session was restarted and precompiled binary versions of the required packages were installed.</p>
+<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="reproducibility-of-a-scientific-article.html#cb93-1" tabindex="-1"></a><span class="co"># Install a compatible binary version of rlang</span></span>
+<span id="cb93-2"><a href="reproducibility-of-a-scientific-article.html#cb93-2" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
+<span id="cb93-3"><a href="reproducibility-of-a-scientific-article.html#cb93-3" tabindex="-1"></a>  <span class="st">&quot;rlang&quot;</span>,</span>
+<span id="cb93-4"><a href="reproducibility-of-a-scientific-article.html#cb93-4" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;binary&quot;</span></span>
+<span id="cb93-5"><a href="reproducibility-of-a-scientific-article.html#cb93-5" tabindex="-1"></a>)</span>
+<span id="cb93-6"><a href="reproducibility-of-a-scientific-article.html#cb93-6" tabindex="-1"></a></span>
+<span id="cb93-7"><a href="reproducibility-of-a-scientific-article.html#cb93-7" tabindex="-1"></a><span class="co"># Install ggpubr and its dependencies</span></span>
+<span id="cb93-8"><a href="reproducibility-of-a-scientific-article.html#cb93-8" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
+<span id="cb93-9"><a href="reproducibility-of-a-scientific-article.html#cb93-9" tabindex="-1"></a>  <span class="st">&quot;ggpubr&quot;</span>,</span>
+<span id="cb93-10"><a href="reproducibility-of-a-scientific-article.html#cb93-10" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;binary&quot;</span></span>
+<span id="cb93-11"><a href="reproducibility-of-a-scientific-article.html#cb93-11" tabindex="-1"></a>)</span>
+<span id="cb93-12"><a href="reproducibility-of-a-scientific-article.html#cb93-12" tabindex="-1"></a></span>
+<span id="cb93-13"><a href="reproducibility-of-a-scientific-article.html#cb93-13" tabindex="-1"></a><span class="co"># Verify that the required packages can be loaded</span></span>
+<span id="cb93-14"><a href="reproducibility-of-a-scientific-article.html#cb93-14" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb93-15"><a href="reproducibility-of-a-scientific-article.html#cb93-15" tabindex="-1"></a><span class="fu">library</span>(ggpubr)</span>
+<span id="cb93-16"><a href="reproducibility-of-a-scientific-article.html#cb93-16" tabindex="-1"></a><span class="fu">library</span>(khroma)</span></code></pre></div>
+<p>Following these steps, all required packages were available. The installed version of <code>rlang</code> was 1.2.0, which satisfied the minimum version requirements.</p>
+<p>The problem was successfully resolved without modifying the original research code.</p>
+<p>This error was related to the local software environment and was not a demonstrated programming error in the original research code.</p>
+</div>
+<div id="o01-potential-copy-paste-error" class="section level4 unnumbered hasAnchor">
+<h4>O01 – Potential copy-paste error<a href="reproducibility-of-a-scientific-article.html#o01-potential-copy-paste-error" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>During the assessment of the original R code, a potential copy-paste error was identified in both scripts.</p>
+<p>When processing the object <code>all_10.0</code>, the number of rows in the object <code>all_10.1</code> is used in several places.</p>
+<p>The original code includes the following lines:</p>
+<div class="sourceCode" id="cb94"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb94-1"><a href="reproducibility-of-a-scientific-article.html#cb94-1" tabindex="-1"></a>all_10<span class="fl">.0</span><span class="sc">$</span>pair_shape <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">nrow</span>(all_10<span class="fl">.1</span>)))</span>
+<span id="cb94-2"><a href="reproducibility-of-a-scientific-article.html#cb94-2" tabindex="-1"></a></span>
+<span id="cb94-3"><a href="reproducibility-of-a-scientific-article.html#cb94-3" tabindex="-1"></a><span class="cf">for</span> (row <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(all_10<span class="fl">.1</span>)) {</span>
+<span id="cb94-4"><a href="reproducibility-of-a-scientific-article.html#cb94-4" tabindex="-1"></a>  <span class="co"># Original loop operations</span></span>
+<span id="cb94-5"><a href="reproducibility-of-a-scientific-article.html#cb94-5" tabindex="-1"></a>}</span></code></pre></div>
+<p>This construction may cause problems when the two objects contain different numbers of rows.</p>
+<p>A more robust approach would be to consistently use the object being processed when determining the number of rows.</p>
+<p>However, during execution of the original scripts, this potential programming error did not result in an error that prevented execution.</p>
+<p>Therefore, the original research code was not modified. This observation was included solely as a consideration regarding code readability and robustness.</p>
+</div>
+<div id="o02-figure-dimensions-and-visualization" class="section level4 unnumbered hasAnchor">
+<h4>O02 – Figure dimensions and visualization<a href="reproducibility-of-a-scientific-article.html#o02-figure-dimensions-and-visualization" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>When viewing and copying the generated figure, the individual panels initially appeared vertically compressed.</p>
+<p>This appeared to be related to the dimensions of the plot window or the process of copying the image, rather than an error in the processing of the research data.</p>
+<p>The figure was therefore exported with a width of 8 inches, a height of 10 inches and a resolution of 300 dpi.</p>
+<p>This resulted in a more readable figure, in which the individual data points, lines and axis labels were clearly visible.</p>
+<p>This adjustment affected only the export settings. The original research code and research data were not modified.</p>
+</div>
+<div id="logbook-overview" class="section level4 unnumbered hasAnchor">
+<h4>Logbook overview<a href="reproducibility-of-a-scientific-article.html#logbook-overview" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<table style="width:100%;">
+<caption><span id="tab:article-reproducibility-logbook">Table 12: </span>Logbook of the computational reproduction process</caption>
+<colgroup>
+<col width="2%" />
+<col width="17%" />
+<col width="35%" />
+<col width="37%" />
+<col width="7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">ID</th>
+<th align="left">Step</th>
+<th align="left">Finding</th>
+<th align="left">Action</th>
+<th align="left">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">T01</td>
+<td align="left">Repository cloning</td>
+<td align="left">Original repository successfully cloned</td>
+<td align="left">Created a separate RStudio project</td>
+<td align="left">Completed</td>
+</tr>
+<tr class="even">
+<td align="left">T02</td>
+<td align="left">Data and code availability</td>
+<td align="left">Required CSV files and R scripts available</td>
+<td align="left">Verified the required files</td>
+<td align="left">Completed</td>
+</tr>
+<tr class="odd">
+<td align="left">E01</td>
+<td align="left">Package installation</td>
+<td align="left">Dependency conflict involving rlang</td>
+<td align="left">Restarted R and installed binary packages</td>
+<td align="left">Resolved</td>
+</tr>
+<tr class="even">
+<td align="left">O01</td>
+<td align="left">Code inspection</td>
+<td align="left">Potential copy-paste error identified</td>
+<td align="left">Documented the potential issue without modifying the code</td>
+<td align="left">Documented</td>
+</tr>
+<tr class="odd">
+<td align="left">T03</td>
+<td align="left">H1N1 script execution</td>
+<td align="left">H1N1 plot successfully generated</td>
+<td align="left">Executed the original script</td>
+<td align="left">Completed</td>
+</tr>
+<tr class="even">
+<td align="left">T04</td>
+<td align="left">H3N2 script execution</td>
+<td align="left">H3N2 plot successfully generated</td>
+<td align="left">Executed the original script after H1N1</td>
+<td align="left">Completed</td>
+</tr>
+<tr class="odd">
+<td align="left">O02</td>
+<td align="left">Figure dimensions</td>
+<td align="left">Initial visualization appeared compressed</td>
+<td align="left">Exported the figure with adjusted dimensions</td>
+<td align="left">Resolved</td>
+</tr>
+<tr class="even">
+<td align="left">T05</td>
+<td align="left">Figure comparison</td>
+<td align="left">Reproduced figure visually consistent with publication</td>
+<td align="left">Performed a visual comparison</td>
+<td align="left">Completed</td>
+</tr>
+<tr class="odd">
+<td align="left">T06</td>
+<td align="left">Environment documentation</td>
+<td align="left">R version, package versions and Git commit recorded</td>
+<td align="left">Used sessionInfo() and git rev-parse HEAD</td>
+<td align="left">Completed</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="reproduction-results" class="section level3 unnumbered hasAnchor">
+<h3>Reproduction results<a href="reproducibility-of-a-scientific-article.html#reproduction-results" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The original Figure 1 was successfully reproduced using the provided research data and R code.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:article-reproduced-figure"></span>
+<img src="Images/article-reproducibility/figure_1_reproduced.png" alt="Reproduction of Figure 1 from Somsen et al. (2025), generated using the original R scripts and experimental data." width="100%" />
+<p class="caption">
+Figure 7: Reproduction of Figure 1 from Somsen et al. (2025), generated using the original R scripts and experimental data.
+</p>
+</div>
+<p>The reproduced figure contains all twelve panels (A through L), with the left side displaying the Cal/2009 data and the right side displaying the Hong Kong/1968 data.</p>
+<p>The figure was visually compared with Figure 1 from the original article.</p>
+<table>
+<caption><span id="tab:article-figure-comparison">Table 13: </span>Visual comparison between the original and reproduced figure</caption>
+<thead>
+<tr class="header">
+<th align="left">Characteristic</th>
+<th align="left">Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Number of panels</td>
+<td align="left">Consistent</td>
+</tr>
+<tr class="even">
+<td align="left">Panel order</td>
+<td align="left">Consistent</td>
+</tr>
+<tr class="odd">
+<td align="left">Panel titles</td>
+<td align="left">Consistent</td>
+</tr>
+<tr class="even">
+<td align="left">Colour scheme</td>
+<td align="left">Visually consistent</td>
+</tr>
+<tr class="odd">
+<td align="left">Transmission efficiency annotations</td>
+<td align="left">Consistent</td>
+</tr>
+<tr class="even">
+<td align="left">Limit of detection</td>
+<td align="left">Consistent</td>
+</tr>
+<tr class="odd">
+<td align="left">Data point patterns</td>
+<td align="left">Visually consistent</td>
+</tr>
+<tr class="even">
+<td align="left">Axis labels</td>
+<td align="left">Consistent</td>
+</tr>
+<tr class="odd">
+<td align="left">Figure dimensions</td>
+<td align="left">Adjusted for readability</td>
+</tr>
+</tbody>
+</table>
+<p>The reproduced figure is visually consistent with the original figure. The main characteristics, including the layout, colors, data points, limit of detection and transmission efficiencies, have been preserved.</p>
+<p>The export dimensions were adjusted to improve the readability of the figure. The exact original export settings used by the researchers were not established.</p>
+<p>No quantitative comparison of all individual data points or underlying numerical results was performed.</p>
+</div>
+<div id="assessment-of-computational-reproducibility" class="section level3 unnumbered hasAnchor">
+<h3>Assessment of computational reproducibility<a href="reproducibility-of-a-scientific-article.html#assessment-of-computational-reproducibility" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>Reproducibility score: 4/5</strong></p>
+<p>The computational reproducibility of the selected analysis is assessed with a score of 4 out of 5.</p>
+<p>The original research data and R code are publicly available, and the repository contains documentation indicating which scripts correspond to the different figures.</p>
+<p>After resolving an issue with the local software environment, both original R scripts could be executed successfully. No modifications to the original research code or research data were necessary.</p>
+<p>The reproduced figure is visually consistent with the published figure.</p>
+<p>A maximum score is not awarded because of the installation problems involving package dependencies, the limited documentation of the original software environment and several potential areas for improvement in the code.</p>
+<p>This assessment applies exclusively to the reproduction of Figure 1. The other statistical models, simulations and figures presented in the article were not reproduced.</p>
+</div>
+<div id="conclusion-4" class="section level3 unnumbered hasAnchor">
+<h3>Conclusion<a href="reproducibility-of-a-scientific-article.html#conclusion-4" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The assessment demonstrates that the availability of research data and analysis code makes an important contribution to the transparency and computational reproducibility of scientific research.</p>
+<p>Despite some limitations in the readability of the R code and problems during installation of the required packages, Figure 1 was successfully reproduced without modifying the original research code.</p>
+<p>This assignment has demonstrated that reproducibility depends not only on making data and code available, but also on clear documentation, compatible package versions and a well-documented software environment.</p>
+<p>Recording the R version, package versions, Git commit and completed analytical steps contributes to the verifiability and reproducibility of my own analysis.</p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="reproducible-data-analysis.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="r-package-biodatatools.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

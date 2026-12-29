@@ -160,6 +160,12 @@ div.csl-indent {
 
 <ul class="summary">
 <li><a href="./">Mijn Portfolio</a></li>
+<li class="portfolio-language-switch">
+  <div class="language-switch">
+    <span class="language-option language-active" aria-current="true">🇳🇱 NL</span>
+    <a class="language-option" href="en/index.html" lang="en" title="English portfolio">🇬🇧 EN</a>
+  </div>
+</li>
 
 <li class="divider"></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introductie</a>
@@ -188,19 +194,8 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#geautomatiseerde-covid-19-rapportage"><i class="fa fa-check"></i>Geautomatiseerde COVID-19-rapportage</a></li>
 <li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#wetenschappelijke-reproduceerbaarheid"><i class="fa fa-check"></i>Wetenschappelijke reproduceerbaarheid</a></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#opleidingen"><i class="fa fa-check"></i>Opleidingen</a>
-<ul>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bachelor-biologie-en-medisch-laboratoriumonderzoek"><i class="fa fa-check"></i>Bachelor Biologie en medisch laboratoriumonderzoek</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#propedeuse-optometrie"><i class="fa fa-check"></i>Propedeuse Optometrie</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#sportmassage-en-verzorging"><i class="fa fa-check"></i>Sportmassage en Verzorging</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#energy-therapist"><i class="fa fa-check"></i>Energy Therapist</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#vmbo-tl-economie"><i class="fa fa-check"></i>VMBO-TL – Economie</a></li>
-</ul></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#werkervaring"><i class="fa fa-check"></i>Werkervaring</a>
-<ul>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#laboratoriummedewerker"><i class="fa fa-check"></i>Laboratoriummedewerker</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#zelfstandig-sportmasseur"><i class="fa fa-check"></i>Zelfstandig sportmasseur</a></li>
-</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#opleidingen"><i class="fa fa-check"></i>Opleidingen</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#werkervaring"><i class="fa fa-check"></i>Werkervaring</a></li>
 <li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bestuurservaring"><i class="fa fa-check"></i>Bestuurservaring</a>
 <ul>
 <li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#penningmeester"><i class="fa fa-check"></i>Penningmeester</a></li>
@@ -682,42 +677,54 @@ Figure 3: README-bestand van het single-cell RNA-seq-project.
 <td align="left">Automatisch gegenereerde figuren vanuit knitr</td>
 </tr>
 <tr class="even">
-<td align="left"><code>CV/</code></td>
-<td align="left">Engelstalig curriculum vitae</td>
-</tr>
-<tr class="odd">
 <td align="left"><code>COVID-19/</code></td>
 <td align="left">Geparametrizeerde analyse en rapportages</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>Docker/</code></td>
 <td align="left">Containerisatieproject met afzonderlijke scripts, documentatie en resultaten</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>_book/</code></td>
 <td align="left">Gegenereerde Bookdown-website</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>_bookdown_files/</code></td>
 <td align="left">Ondersteunende Bookdown-werkbestanden</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>references.bib</code></td>
 <td align="left">Bibliografische gegevens</td>
 </tr>
+<tr class="odd">
+<td align="left"><code>en/</code></td>
+<td align="left">Engelstalige Bookdown-bronbestanden en configuratie</td>
+</tr>
 <tr class="even">
+<td align="left"><code>render_portfolio.R</code></td>
+<td align="left">Geautomatiseerde tweetalige renderprocedure</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>generate_repository_tree.R</code></td>
+<td align="left">Automatisch visualiseren van de repositorystructuur</td>
+</tr>
+<tr class="even">
+<td align="left"><code>_book_bilingual/</code></td>
+<td align="left">Gegenereerde tweetalige Bookdown-website</td>
+</tr>
+<tr class="odd">
 <td align="left"><code>_bookdown.yml</code></td>
 <td align="left">Bookdown-configuratie</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>_output.yml</code></td>
 <td align="left">Configuratie van het uitvoerformaat</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>style.css</code></td>
 <td align="left">Vormgeving van het portfolio</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>README.md</code></td>
 <td align="left">Documentatie van de repository</td>
 </tr>
@@ -847,279 +854,403 @@ Figure 6: Screenshot van het README-bestand van de portfolio-repository.
 <div class="readme-content">
 <h1 id="data-science-for-biology--portfolio">Data Science for Biology –
 Portfolio</h1>
-<p><strong>Auteur:</strong> Maurice Boedart<br />
-<strong>Opleiding:</strong> Biologie en medisch
-laboratoriumonderzoek<br />
-<strong>Specialisatie:</strong> Data Science for Biology<br />
-<strong>Onderwijsinstelling:</strong> Hogeschool Utrecht<br />
-<strong>Collegejaar:</strong> 2026–2027</p>
-<h2 id="projectbeschrijving">Projectbeschrijving</h2>
-<p>Deze repository bevat mijn portfolio voor de cursus Data Science for
-Biology, onderdeel Workflows.</p>
-<p>In dit portfolio documenteer ik mijn ontwikkeling op het gebied van
-biologische data-analyse, bio-informatica, data engineering,
-softwareontwikkeling en reproduceerbaar wetenschappelijk onderzoek.</p>
-<p>Het portfolio is ontwikkeld met R Markdown en Bookdown en wordt
-gepubliceerd via GitHub Pages.</p>
+<p><strong>Author:</strong> Maurice Boedart<br />
+<strong>Degree:</strong> Biology and Medical Laboratory Research<br />
+<strong>Specialization:</strong> Data Science for Biology<br />
+<strong>Institution:</strong> HU University of Applied Sciences<br />
+<strong>Academic year:</strong> 2026–2027</p>
+<h2 id="project-description">Project description</h2>
+<p>This repository contains my portfolio for the Workflows course within
+the Data Science for Biology specialization.</p>
+<p>The portfolio documents my development in biological data analysis,
+bioinformatics, data engineering, software development and reproducible
+scientific research.</p>
+<p>The portfolio is developed using R Markdown and Bookdown and is
+published through GitHub Pages.</p>
+<p>The portfolio is available in Dutch and English. Both language
+versions share the same research data, supporting resources,
+bibliography and visual styling.</p>
 <h2 id="online-portfolio">Online portfolio</h2>
-<p>Het portfolio is online beschikbaar via:</p>
-<p><a
-href="https://mauriceboedart.github.io/">https://mauriceboedart.github.io/</a></p>
-<h2 id="portfolio-onderdelen">Portfolio-onderdelen</h2>
 <table>
 <thead>
 <tr>
-<th align="left">Bestand</th>
-<th align="left">Beschrijving</th>
+<th align="left">Language</th>
+<th align="left">Website</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Dutch</td>
+<td align="left"><a
+href="https://mauriceboedart.github.io/">Nederlandstalig
+portfolio</a></td>
+</tr>
+<tr>
+<td align="left">English</td>
+<td align="left"><a href="https://mauriceboedart.github.io/en/">English
+portfolio</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="portfolio-chapters">Portfolio chapters</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Chapter</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Introduction</td>
+<td align="left">Personal background, interests, skills and learning
+objectives</td>
+</tr>
+<tr>
+<td align="left">Curriculum Vitae</td>
+<td align="left">Education, professional experience, projects and
+technical skills</td>
+</tr>
+<tr>
+<td align="left">Career Development</td>
+<td align="left">Professional ambitions and personal development
+plan</td>
+</tr>
+<tr>
+<td align="left">Docker Workflow</td>
+<td align="left">Development and validation of a reproducible
+bioinformatics environment</td>
+</tr>
+<tr>
+<td align="left">Data Management</td>
+<td align="left">Application of Guerrilla Analytics principles</td>
+</tr>
+<tr>
+<td align="left">Reproducible Science</td>
+<td align="left">Reproducible analysis of toxicological C. elegans
+data</td>
+</tr>
+<tr>
+<td align="left">Article Reproducibility</td>
+<td align="left">Assessment and reproduction of published scientific
+research</td>
+</tr>
+<tr>
+<td align="left">R Package</td>
+<td align="left">Development and documentation of BioDataTools</td>
+</tr>
+<tr>
+<td align="left">References</td>
+<td align="left">Scientific background of the Projecticum</td>
+</tr>
+<tr>
+<td align="left">Parameterized R Markdown</td>
+<td align="left">Automated COVID-19 reporting</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repository-structure">Repository structure</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Directory or file</th>
+<th align="left">Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td align="left"><code>index.Rmd</code></td>
-<td align="left">Introductie, persoonlijke achtergrond, interesses en
-leerdoelen</td>
+<td align="left">Dutch portfolio homepage</td>
 </tr>
 <tr>
-<td align="left"><code>01-CurriculumVitae.Rmd</code></td>
-<td align="left">Nederlandstalig curriculum vitae</td>
+<td align="left"><code>01-*.Rmd</code> to <code>09-*.Rmd</code></td>
+<td align="left">Dutch portfolio chapters</td>
 </tr>
 <tr>
-<td align="left"><code>02-Toekomstplannen.Rmd</code></td>
-<td align="left">Professionele toekomstvisie en persoonlijk
-ontwikkelplan</td>
-</tr>
-<tr>
-<td align="left"><code>03-Docker-workflow.Rmd</code></td>
-<td align="left">Ontwikkeling en validatie van een bio-informatische
-Docker-omgeving</td>
-</tr>
-<tr>
-<td align="left"><code>04-Data-management.Rmd</code></td>
-<td align="left">Toepassing van Guerilla Analytics-principes</td>
-</tr>
-<tr>
-<td align="left"><code>05-Reproducible-Science.Rmd</code></td>
-<td align="left">Reproduceerbare analyse van toxicologische C.
-elegans-data</td>
-</tr>
-<tr>
-<td align="left"><code>06-Article-reproducibility.Rmd</code></td>
-<td align="left">Beoordeling en reproductie van gepubliceerd
-wetenschappelijk onderzoek</td>
-</tr>
-<tr>
-<td align="left"><code>07-R-package.Rmd</code></td>
-<td align="left">Ontwikkeling en documentatie van het R-package
-BioDataTools</td>
-</tr>
-<tr>
-<td align="left"><code>08-Bronvermelding.Rmd</code></td>
-<td align="left">Wetenschappelijke onderbouwing van het Projecticum</td>
-</tr>
-<tr>
-<td align="left"><code>09-Parameterized-RMarkdown.Rmd</code></td>
-<td align="left">Geparametrizeerde COVID-19-rapportages</td>
-</tr>
-</tbody>
-</table>
-<h2 id="mappenstructuur">Mappenstructuur</h2>
-<table>
-<thead>
-<tr>
-<th align="left">Map of bestand</th>
-<th align="left">Functie</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><code>CV/</code></td>
-<td align="left">Engelstalig curriculum vitae en gegenereerde
-HTML-versie</td>
+<td align="left"><code>en/</code></td>
+<td align="left">English Bookdown source files and configuration</td>
 </tr>
 <tr>
 <td align="left"><code>COVID-19/</code></td>
-<td align="left">Geparametrizeerde COVID-19-analyse en rapportages</td>
+<td align="left">Parameterized COVID-19 analysis and reporting</td>
 </tr>
 <tr>
 <td align="left"><code>COVID-19/data/</code></td>
-<td align="left">Oorspronkelijke COVID-19-dataset</td>
+<td align="left">Original COVID-19 dataset</td>
 </tr>
 <tr>
 <td align="left"><code>COVID-19/reports/</code></td>
-<td align="left">Exploratiescript, R Markdown-bronbestand en
-gegenereerde rapportages</td>
+<td align="left">Analysis script, report source and generated
+reports</td>
 </tr>
 <tr>
 <td align="left"><code>Data/</code></td>
-<td align="left">Onderzoeksdataset voor de toxicologische analyse</td>
+<td align="left">Research data for the toxicological analysis</td>
 </tr>
 <tr>
 <td align="left"><code>Docker/</code></td>
-<td align="left">Containerisatieproject voor bulk RNA-seq</td>
+<td align="left">Containerization project for bulk RNA-seq</td>
 </tr>
 <tr>
 <td align="left"><code>Docker/analysis/</code></td>
-<td align="left">Oorspronkelijke RNA-seq-analyse als referentie voor
-softwareafhankelijkheden</td>
+<td align="left">Original RNA-seq analysis used to identify software
+dependencies</td>
 </tr>
 <tr>
 <td align="left"><code>Docker/tests/</code></td>
-<td align="left">Scripts voor packagevalidatie en functionele
-DESeq2-validatie</td>
+<td align="left">Package validation and functional DESeq2 validation
+scripts</td>
 </tr>
 <tr>
 <td align="left"><code>Docker/results/</code></td>
-<td align="left">Gesimuleerde data, validatieresultaten en
-visualisaties</td>
+<td align="left">Simulated data, validation results and
+visualizations</td>
 </tr>
 <tr>
 <td align="left"><code>Images/</code></td>
-<td align="left">Screenshots en afbeeldingen voor het portfolio</td>
+<td align="left">Screenshots and supporting images</td>
 </tr>
 <tr>
 <td align="left"><code>Images/article-reproducibility/</code></td>
-<td align="left">Gereproduceerde wetenschappelijke figuur</td>
+<td align="left">Reproduced scientific figure</td>
 </tr>
 <tr>
 <td align="left"><code>Images/generated/</code></td>
-<td align="left">Automatisch gegenereerde figuren uit R Markdown en
-knitr</td>
+<td align="left">Figures generated during conventional R Markdown
+rendering</td>
 </tr>
 <tr>
 <td align="left"><code>_book/</code></td>
-<td align="left">Gegenereerde Bookdown-website</td>
+<td align="left">Output of conventional Bookdown rendering</td>
 </tr>
 <tr>
-<td align="left"><code>_bookdown_files/</code></td>
-<td align="left">Door Bookdown gegenereerde ondersteunende
-werkbestanden</td>
+<td align="left"><code>_book_bilingual/</code></td>
+<td align="left">Generated bilingual Bookdown website</td>
 </tr>
 <tr>
 <td align="left"><code>_bookdown.yml</code></td>
-<td align="left">Algemene Bookdown-configuratie</td>
+<td align="left">Dutch Bookdown configuration</td>
 </tr>
 <tr>
 <td align="left"><code>_output.yml</code></td>
-<td align="left">Configuratie van het uitvoerformaat</td>
+<td align="left">Dutch output format configuration</td>
+</tr>
+<tr>
+<td align="left"><code>en/_bookdown.yml</code></td>
+<td align="left">English Bookdown configuration</td>
+</tr>
+<tr>
+<td align="left"><code>en/_output.yml</code></td>
+<td align="left">English output format configuration</td>
 </tr>
 <tr>
 <td align="left"><code>references.bib</code></td>
-<td align="left">Bibliografische gegevens voor wetenschappelijke
-bronvermelding</td>
+<td align="left">Shared scientific bibliography</td>
 </tr>
 <tr>
 <td align="left"><code>style.css</code></td>
-<td align="left">Vormgeving van het portfolio</td>
+<td align="left">Shared portfolio styling</td>
 </tr>
 <tr>
-<td align="left"><code>workflows_portfolio.Rproj</code></td>
-<td align="left">RStudio-projectbestand</td>
+<td align="left"><code>render_portfolio.R</code></td>
+<td align="left">Automated bilingual rendering script</td>
+</tr>
+<tr>
+<td align="left"><code>generate_repository_tree.R</code></td>
+<td align="left">Script for visualizing the repository structure</td>
 </tr>
 <tr>
 <td align="left"><code>README.md</code></td>
-<td align="left">Documentatie van de portfolio-repository</td>
+<td align="left">Repository documentation</td>
 </tr>
 </tbody>
 </table>
-<h2 id="gebruikte-technologieën">Gebruikte technologieën</h2>
-<h3 id="programmeren-en-data-analyse">Programmeren en data-analyse</h3>
+<h2 id="bilingual-architecture">Bilingual architecture</h2>
+<p>The Dutch and English versions are maintained as separate sets of R
+Markdown source files.</p>
+<p>The Dutch chapters are stored in the repository root, while the
+English chapters are stored in the <code>en/</code> directory.</p>
+<p>Both language versions use shared resources:</p>
+<ul>
+<li>Research datasets</li>
+<li>Images and screenshots</li>
+<li>Docker documentation and validation results</li>
+<li>COVID-19 reports</li>
+<li>Bibliographic references</li>
+<li>CSS styling</li>
+<li>Repository documentation</li>
+</ul>
+<p>During rendering, the required resources are copied to isolated
+temporary build environments. Each language version is rendered
+independently to prevent generated figures and intermediate files from
+interfering with the other version.</p>
+<p>The resulting websites are subsequently combined into a single
+publication directory.</p>
+<h2 id="technologies">Technologies</h2>
+<h3 id="programming-and-data-analysis">Programming and data
+analysis</h3>
 <ul>
 <li>R</li>
 <li>RStudio</li>
 <li>tidyverse</li>
 <li>ggplot2</li>
+<li>readxl</li>
 <li>Bioconductor</li>
 <li>DESeq2</li>
-<li>Statistische analyse</li>
+<li>Statistical analysis</li>
 </ul>
-<h3 id="reproduceerbaar-onderzoek">Reproduceerbaar onderzoek</h3>
+<h3 id="reproducible-research">Reproducible research</h3>
 <ul>
 <li>R Markdown</li>
 <li>Bookdown</li>
 <li>knitr</li>
-<li>Geparametrizeerde rapportages</li>
-<li>Bibliografische bronvermelding</li>
+<li>Parameterized reporting</li>
+<li>Pandoc</li>
+<li>Bibliographic references</li>
 </ul>
-<h3 id="softwareontwikkeling-en-data-engineering">Softwareontwikkeling
-en data engineering</h3>
+<h3 id="software-development-and-data-engineering">Software development
+and data engineering</h3>
 <ul>
-<li>Git en GitHub</li>
+<li>Git and GitHub</li>
 <li>GitHub Pages</li>
-<li>R-packageontwikkeling</li>
+<li>R package development</li>
 <li>Docker</li>
 <li>Docker Hub</li>
-<li>Linux en Bash</li>
+<li>Linux and Bash</li>
 </ul>
-<h2 id="afzonderlijke-softwareproducten">Afzonderlijke
-softwareproducten</h2>
+<h2 id="independent-software-products">Independent software
+products</h2>
 <h3 id="biodatatools">BioDataTools</h3>
-<p>BioDataTools is een zelfontwikkeld R-package voor biologische
-data-analyse, datakwaliteitscontrole, beschrijvende statistiek en
-datavisualisatie.</p>
-<p>Het package wordt onderhouden in een afzonderlijke
-GitHub-repository:</p>
+<p>BioDataTools is a custom R package for biological data analysis,
+quality control, descriptive statistics and data visualization.</p>
+<p>The package includes four documented functions and a vignette
+demonstrating its functionality using simulated biological data.</p>
+<p>The package is maintained in a separate GitHub repository:</p>
 <p><a
 href="https://github.com/MauriceBoedart/R-package-portfolio">https://github.com/MauriceBoedart/R-package-portfolio</a></p>
+<p>Installation:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb1-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(</span>
+<span id="cb1-2"><a href="data-management.html#cb1-2" tabindex="-1"></a>  <span class="st">&quot;MauriceBoedart/R-package-portfolio&quot;</span>,</span>
+<span id="cb1-3"><a href="data-management.html#cb1-3" tabindex="-1"></a>  <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-4"><a href="data-management.html#cb1-4" tabindex="-1"></a>  <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span></span>
+<span id="cb1-5"><a href="data-management.html#cb1-5" tabindex="-1"></a>)</span></code></pre></div>
 <h3 id="dockerized-bulk-rna-seq-environment">Dockerized Bulk RNA-seq
 Environment</h3>
-<p>Voor de vrije portfolio-opdracht is een Docker-image ontwikkeld op
-basis van de softwareafhankelijkheden van een eerder uitgevoerd bulk
-RNA-seq-project.</p>
-<p>De omgeving is gevalideerd door alle benodigde R-packages te laden en
-een gesimuleerde DESeq2-analyse uit te voeren.</p>
-<p>De Docker-image is publiek beschikbaar via:</p>
+<p>For the independent portfolio assignment, a Docker image was
+developed based on the software dependencies of a previously conducted
+bulk RNA-seq project.</p>
+<p>The environment was validated by loading all required R packages and
+performing a simulated DESeq2 analysis.</p>
+<p>The Docker image is publicly available at:</p>
 <p><a
 href="https://hub.docker.com/r/mauriceboedart/bulk-rnaseq">https://hub.docker.com/r/mauriceboedart/bulk-rnaseq</a></p>
-<p>De bijbehorende Dockerfile, validatiescripts, resultaten en
-documentatie bevinden zich in de map <code>Docker/</code>.</p>
-<h2 id="reproduceerbaarheid">Reproduceerbaarheid</h2>
-<p>De bronbestanden van het portfolio worden beheerd met Git en
-GitHub.</p>
-<p>Voor het opnieuw genereren van het portfolio is een werkende
-R-omgeving nodig met Bookdown, R Markdown, Pandoc en de overige
-R-packages die in de afzonderlijke hoofdstukken worden gebruikt.</p>
-<p>Open het projectbestand <code>workflows_portfolio.Rproj</code> in
-RStudio.</p>
-<p>Voer vervolgens vanuit de hoofdmap van het project het volgende
-commando uit:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb1-1" tabindex="-1"></a>bookdown<span class="sc">::</span><span class="fu">render_book</span>(</span>
-<span id="cb1-2"><a href="data-management.html#cb1-2" tabindex="-1"></a>  <span class="at">input =</span> <span class="st">&quot;index.Rmd&quot;</span>,</span>
-<span id="cb1-3"><a href="data-management.html#cb1-3" tabindex="-1"></a>  <span class="at">output_format =</span> <span class="st">&quot;bookdown::gitbook&quot;</span></span>
-<span id="cb1-4"><a href="data-management.html#cb1-4" tabindex="-1"></a>)</span></code></pre></div>
-<p>De gegenereerde website wordt opgeslagen in de map
-<code>_book/</code>.</p>
-<p>De afzonderlijke Docker-validaties en geparametrizeerde
-COVID-19-rapportages worden buiten de reguliere Bookdown-rendering
-uitgevoerd. De bijbehorende documentatie en bronbestanden zijn opgenomen
-in de betreffende projectmappen.</p>
+<p>The image can be retrieved using:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb2-1" tabindex="-1"></a><span class="ex">docker</span> pull mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>The corresponding Dockerfile, validation scripts, results and
+documentation are available in the <code>Docker/</code> directory.</p>
+<h2 id="reproducibility">Reproducibility</h2>
+<h3 id="software-requirements">Software requirements</h3>
+<p>The portfolio was developed using R 4.4.3 and RStudio on Windows.</p>
+<p>Rendering requires a working R installation, Pandoc and the R
+packages used throughout the portfolio.</p>
+<p>The main rendering dependencies include:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb3-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(</span>
+<span id="cb3-2"><a href="data-management.html#cb3-2" tabindex="-1"></a>  <span class="st">&quot;bookdown&quot;</span>,</span>
+<span id="cb3-3"><a href="data-management.html#cb3-3" tabindex="-1"></a>  <span class="st">&quot;rmarkdown&quot;</span>,</span>
+<span id="cb3-4"><a href="data-management.html#cb3-4" tabindex="-1"></a>  <span class="st">&quot;knitr&quot;</span>,</span>
+<span id="cb3-5"><a href="data-management.html#cb3-5" tabindex="-1"></a>  <span class="st">&quot;tidyverse&quot;</span>,</span>
+<span id="cb3-6"><a href="data-management.html#cb3-6" tabindex="-1"></a>  <span class="st">&quot;readxl&quot;</span>,</span>
+<span id="cb3-7"><a href="data-management.html#cb3-7" tabindex="-1"></a>  <span class="st">&quot;devtools&quot;</span></span>
+<span id="cb3-8"><a href="data-management.html#cb3-8" tabindex="-1"></a>))</span></code></pre></div>
+<p>BioDataTools must also be installed before rendering the package
+demonstration chapter.</p>
+<p>The <code>fs</code> and <code>ragg</code> packages are required when
+regenerating the repository structure visualization:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="data-management.html#cb4-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;fs&quot;</span>, <span class="st">&quot;ragg&quot;</span>))</span></code></pre></div>
+<h3 id="rendering-the-bilingual-portfolio">Rendering the bilingual
+portfolio</h3>
+<p>Open the repository as an RStudio project or set the working
+directory to the repository root.</p>
+<p>Execute:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb5-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;render_portfolio.R&quot;</span>)</span></code></pre></div>
+<p>The script performs the following operations:</p>
+<ol style="list-style-type: decimal">
+<li>Creates isolated temporary build environments.</li>
+<li>Copies the required source files and shared resources.</li>
+<li>Excludes temporary Excel lock files.</li>
+<li>Renders the Dutch Bookdown website.</li>
+<li>Renders the English Bookdown website.</li>
+<li>Combines both websites into a single publication directory.</li>
+<li>Verifies the presence of both homepages and the
+<code>.nojekyll</code> file.</li>
+<li>Removes temporary build files.</li>
+</ol>
+<p>The generated website is stored in:</p>
+<pre class="text"><code>_book_bilingual/
+├── index.html
+├── Dutch portfolio chapters
+├── Shared publication resources
+├── en/
+│   ├── index.html
+│   ├── English portfolio chapters
+│   └── Publication resources
+└── .nojekyll</code></pre>
+<p>The Dutch portfolio can be opened locally using:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb7-1" tabindex="-1"></a><span class="fu">browseURL</span>(<span class="st">&quot;_book_bilingual/index.html&quot;</span>)</span></code></pre></div>
+<p>The English portfolio can be opened using:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb8-1" tabindex="-1"></a><span class="fu">browseURL</span>(<span class="st">&quot;_book_bilingual/en/index.html&quot;</span>)</span></code></pre></div>
+<p>The rendering script prevents accidental overwriting of an existing
+output directory. Before rendering again, the previous
+<code>_book_bilingual/</code> directory must be renamed or removed.</p>
+<h3 id="supporting-analyses">Supporting analyses</h3>
+<p>The Docker validation analyses, reproduction of the published
+scientific figure and parameterized COVID-19 reports are performed
+separately from the regular Bookdown rendering procedure.</p>
+<p>The corresponding source files, generated results and documentation
+are included in their respective project directories.</p>
+<h3 id="updating-the-repository-visualization">Updating the repository
+visualization</h3>
+<p>The repository structure visualization can be regenerated by
+executing:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb9-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;generate_repository_tree.R&quot;</span>)</span></code></pre></div>
+<p>The generated image is stored at:</p>
+<p><code>Images/dir_tree_portfolio.png</code></p>
 <h2 id="data-management">Data management</h2>
-<p>De repository is georganiseerd volgens de principes van Guerilla
+<p>The repository is organized according to the principles of Guerrilla
 Analytics.</p>
-<p>Hierbij worden de volgende uitgangspunten toegepast:</p>
+<p>The following principles are applied:</p>
 <ul>
-<li>Bestanden worden logisch gegroepeerd op basis van hun functie.</li>
-<li>Oorspronkelijke onderzoeksgegevens worden gescheiden van
-gegenereerde resultaten.</li>
-<li>Analysecode, databestanden en uitvoer worden waar mogelijk
-afzonderlijk georganiseerd.</li>
-<li>Bestanden en mappen hebben herkenbare namen.</li>
-<li>Relatieve bestandspaden worden gebruikt waar dit mogelijk is.</li>
-<li>Projectonderdelen worden voorzien van documentatie.</li>
-<li>Bronbestanden en wijzigingen worden beheerd met versiebeheer.</li>
-<li>Gegenereerde websitebestanden worden afzonderlijk opgeslagen.</li>
+<li>Files are grouped logically according to their purpose.</li>
+<li>Original research data are separated from generated results.</li>
+<li>Analysis code, research data and outputs are organized separately
+where possible.</li>
+<li>Files and directories have descriptive names.</li>
+<li>Relative file paths are used where appropriate.</li>
+<li>Individual project components are documented.</li>
+<li>Source files and modifications are managed using version
+control.</li>
+<li>Generated websites are stored separately from source files.</li>
+<li>Shared resources are maintained centrally to reduce unnecessary
+duplication.</li>
 </ul>
-<p>Deze aanpak ondersteunt de vindbaarheid, onderhoudbaarheid en
-reproduceerbaarheid van het portfolio.</p>
-<h2 id="publicatie">Publicatie</h2>
-<p>Het portfolio is ontwikkeld met Bookdown en wordt gepubliceerd via
+<p>This approach supports the accessibility, maintainability and
+reproducibility of the portfolio.</p>
+<h2 id="publication">Publication</h2>
+<p>The portfolio is developed using Bookdown and published through
 GitHub Pages.</p>
-<p>De bronrepository en de repository voor de gegenereerde website
-worden afzonderlijk beheerd.</p>
-<h2 id="auteur">Auteur</h2>
+<p>The source repository and the repository containing the generated
+website are maintained separately.</p>
+<p>The bilingual publication directory is generated using
+<code>render_portfolio.R</code>.</p>
+<p>Its contents form the deployable GitHub Pages website.</p>
+<p>The <code>.nojekyll</code> file is included to prevent Jekyll from
+processing the generated Bookdown website.</p>
+<h2 id="author">Author</h2>
 <p>Maurice Boedart</p>
-<p>Life Sciences-student aan de Hogeschool Utrecht met een specialisatie
-in Data Science for Biology en een professionele interesse in
-bio-informatica en data engineering.</p>
+<p>Life Sciences student at HU University of Applied Sciences,
+specializing in Data Science for Biology, with professional interests in
+bioinformatics and data engineering.</p>
 </div>
 </details>
 <p>Door de README rechtstreeks vanuit het oorspronkelijke bronbestand in te lezen, wordt voorkomen dat de documentatie in het portfolio afwijkt van het README-bestand in de repository.</p>

@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>R package: BioDataTools | Portfolio – Data Science for Biology</title>
+  <meta name="description" content="R package: BioDataTools | Portfolio – Data Science for Biology" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="R package: BioDataTools | Portfolio – Data Science for Biology" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="R package: BioDataTools | Portfolio – Data Science for Biology" />
+  
+  
+  
+
+<meta name="author" content="Maurice Boedart" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="reproducibility-of-a-scientific-article.html"/>
+<link rel="next" href="references-projecticum.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">My Portfolio</a></li>
+<li class="portfolio-language-switch">
+  <div class="language-switch">
+    <a class="language-option" href="../index.html" lang="nl" title="Nederlandstalig portfolio">🇳🇱 NL</a>
+    <span class="language-option language-active" aria-current="true">🇬🇧 EN</span>
+  </div>
+</li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#about-this-portfolio"><i class="fa fa-check"></i>About this portfolio</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#knowledge-and-skills"><i class="fa fa-check"></i>Knowledge and skills</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#my-development"><i class="fa fa-check"></i>My development</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#portfolio-structure"><i class="fa fa-check"></i>Portfolio structure</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html"><i class="fa fa-check"></i>Curriculum Vitae</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#professional-profile"><i class="fa fa-check"></i>Professional profile</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#technical-skills"><i class="fa fa-check"></i>Technical skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#programming-and-software-development"><i class="fa fa-check"></i>Programming and software development</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#data-analysis-and-visualization"><i class="fa fa-check"></i>Data analysis and visualization</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bioinformatics"><i class="fa fa-check"></i>Bioinformatics</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#reproducible-research"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#skills-in-development"><i class="fa fa-check"></i>Skills in development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#selected-projects"><i class="fa fa-check"></i>Selected projects</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#als-variant-database-assistant"><i class="fa fa-check"></i>ALS Variant Database Assistant</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#biodatatools"><i class="fa fa-check"></i>BioDataTools</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#transcriptomic-data-analysis"><i class="fa fa-check"></i>Transcriptomic data analysis</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#automated-covid-19-reporting"><i class="fa fa-check"></i>Automated COVID-19 reporting</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#scientific-reproducibility"><i class="fa fa-check"></i>Scientific reproducibility</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#education"><i class="fa fa-check"></i>Education</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#work-experience"><i class="fa fa-check"></i>Work experience</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#board-experience"><i class="fa fa-check"></i>Board experience</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#treasurer"><i class="fa fa-check"></i>Treasurer</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#certifications"><i class="fa fa-check"></i>Certifications</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#personal-skills"><i class="fa fa-check"></i>Personal skills</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#languages"><i class="fa fa-check"></i>Languages</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html"><i class="fa fa-check"></i>Career Vision &amp; Professional Development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#professional-ambitions"><i class="fa fa-check"></i>Professional ambitions</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#my-ideal-job"><i class="fa fa-check"></i>My ideal job</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#international-and-location-independent-working-environment"><i class="fa fa-check"></i>International and location-independent working environment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#current-knowledge-and-skills"><i class="fa fa-check"></i>Current knowledge and skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#biological-and-analytical-knowledge"><i class="fa fa-check"></i>Biological and analytical knowledge</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#programming-skills"><i class="fa fa-check"></i>Programming skills</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reproducible-research-1"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#practical-experience-during-the-projecticum"><i class="fa fa-check"></i>Practical experience during the Projecticum</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#competency-assessment"><i class="fa fa-check"></i>Competency assessment</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#desired-professional-development"><i class="fa fa-check"></i>Desired professional development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#python"><i class="fa fa-check"></i>Python</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#sql-and-biological-databases"><i class="fa fa-check"></i>SQL and biological databases</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#linux-bash-and-workflow-automation"><i class="fa fa-check"></i>Linux, Bash and workflow automation</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#docker-and-containerization"><i class="fa fa-check"></i>Docker and containerization</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#software-development-and-data-engineering"><i class="fa fa-check"></i>Software development and data engineering</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#hpc-and-cloud-computing"><i class="fa fa-check"></i>HPC and cloud computing</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#artificial-intelligence-and-llm-integration"><i class="fa fa-check"></i>Artificial intelligence and LLM integration</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#personal-development-plan"><i class="fa fa-check"></i>Personal development plan</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#flexibility-of-my-development-plan"><i class="fa fa-check"></i>Flexibility of my development plan</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reflection"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#conclusion"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html"><i class="fa fa-check"></i>Reproducible Bioinformatics with Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#introduction-2"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#motivation-and-relevance-to-my-career-plans"><i class="fa fa-check"></i>Motivation and relevance to my career plans</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#learning-objectives"><i class="fa fa-check"></i>Learning objectives</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-planning"><i class="fa fa-check"></i>Original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#theoretical-background"><i class="fa fa-check"></i>Theoretical background</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#what-is-docker"><i class="fa fa-check"></i>What is Docker?</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#important-docker-concepts"><i class="fa fa-check"></i>Important Docker concepts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-in-bioinformatics"><i class="fa fa-check"></i>Docker in bioinformatics</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-bioinformatics-application"><i class="fa fa-check"></i>Selection of the bioinformatics application</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-bulk-rna-seq-project"><i class="fa fa-check"></i>Original bulk RNA-seq project</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#scope-of-the-assignment"><i class="fa fa-check"></i>Scope of the assignment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#installation-and-validation-of-docker"><i class="fa fa-check"></i>Installation and validation of Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-desktop"><i class="fa fa-check"></i>Docker Desktop</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#first-docker-container"><i class="fa fa-check"></i>First Docker container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-the-docker-image"><i class="fa fa-check"></i>Development of the Docker image</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#project-structure"><i class="fa fa-check"></i>Project structure</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-base-image"><i class="fa fa-check"></i>Selection of the base image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerfile"><i class="fa fa-check"></i>Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#explanation-of-the-dockerfile"><i class="fa fa-check"></i>Explanation of the Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerignore"><i class="fa fa-check"></i>Dockerignore</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#building-the-image"><i class="fa fa-check"></i>Building the image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#interactive-container"><i class="fa fa-check"></i>Interactive container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#validation-of-the-software-environment"><i class="fa fa-check"></i>Validation of the software environment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation"><i class="fa fa-check"></i>Package validation</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#bind-mounts"><i class="fa fa-check"></i>Bind mounts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation-results"><i class="fa fa-check"></i>Package validation results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-deseq2-validation"><i class="fa fa-check"></i>Functional DESeq2 validation</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#objective"><i class="fa fa-check"></i>Objective</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#simulation-design"><i class="fa fa-check"></i>Simulation design</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#generation-of-count-data"><i class="fa fa-check"></i>Generation of count data</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#differential-gene-expression"><i class="fa fa-check"></i>Differential Gene Expression</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#execution-within-docker"><i class="fa fa-check"></i>Execution within Docker</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-validation-results"><i class="fa fa-check"></i>Functional validation results</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#summary-of-the-analytical-results"><i class="fa fa-check"></i>Summary of the analytical results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#classification-results"><i class="fa fa-check"></i>Classification results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#volcano-plot"><i class="fa fa-check"></i>Volcano plot</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility"><i class="fa fa-check"></i>Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#method"><i class="fa fa-check"></i>Method</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility-test-results"><i class="fa fa-check"></i>Reproducibility test results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#publication-on-docker-hub"><i class="fa fa-check"></i>Publication on Docker Hub</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#distribution-of-the-docker-image"><i class="fa fa-check"></i>Distribution of the Docker image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-environment-for-bulk-rna-seq"><i class="fa fa-check"></i>Docker environment for bulk RNA-seq</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#using-the-published-image"><i class="fa fa-check"></i>Using the published image</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#problems-and-solutions"><i class="fa fa-check"></i>Problems and solutions</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#documentation-and-final-product"><i class="fa fa-check"></i>Documentation and final product</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#limitations"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-my-learning-process"><i class="fa fa-check"></i>Reflection on my learning process</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-technical-skills"><i class="fa fa-check"></i>Development of technical skills</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-the-original-planning"><i class="fa fa-check"></i>Reflection on the original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#further-professional-development"><i class="fa fa-check"></i>Further professional development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#conclusion-1"><i class="fa fa-check"></i>Conclusion</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#references"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i>Data Management</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-daur2"><i class="fa fa-check"></i>RNA-seq DAUR2</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#introduction-3"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#organization-of-project-files"><i class="fa fa-check"></i>Organization of project files</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-directory-structure"><i class="fa fa-check"></i>RNA-seq project directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-readme"><i class="fa fa-check"></i>RNA-seq project README</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository"><i class="fa fa-check"></i>Portfolio repository</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#file-organization"><i class="fa fa-check"></i>File organization</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics-1"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-directory-structure"><i class="fa fa-check"></i>Portfolio repository directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-readme"><i class="fa fa-check"></i>Portfolio repository README</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#reflection-1"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#conclusion-2"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html"><i class="fa fa-check"></i>Reproducible Data Analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#introduction-4"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#required-packages-and-data-import"><i class="fa fa-check"></i>Required packages and data import</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-inspection"><i class="fa fa-check"></i>Data inspection</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-type-correction"><i class="fa fa-check"></i>Data type correction</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#inspection-of-concentrations-and-missing-values"><i class="fa fa-check"></i>Inspection of concentrations and missing values</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-raw-measurements"><i class="fa fa-check"></i>Visualization of the raw measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#experimental-conditions-and-controls"><i class="fa fa-check"></i>Experimental conditions and controls</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#negative-control"><i class="fa fa-check"></i>Negative control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#positive-control"><i class="fa fa-check"></i>Positive control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#vehicle-control"><i class="fa fa-check"></i>Vehicle control</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#normalization-of-the-measurements"><i class="fa fa-check"></i>Normalization of the measurements</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#purpose-of-normalization"><i class="fa fa-check"></i>Purpose of normalization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-normalized-measurements"><i class="fa fa-check"></i>Visualization of the normalized measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#follow-up-research-dose-response-analysis"><i class="fa fa-check"></i>Follow-up research: dose-response analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#step-by-step-plan-for-dose-response-analysis-in-r"><i class="fa fa-check"></i>Step-by-step plan for dose-response analysis in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#conclusion-3"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html"><i class="fa fa-check"></i>Reproducibility of a Scientific Article</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-selection"><i class="fa fa-check"></i>Article selection</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-reference"><i class="fa fa-check"></i>Article reference</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#research-question"><i class="fa fa-check"></i>Research question</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#methods-and-results"><i class="fa fa-check"></i>Methods and results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-criteria"><i class="fa fa-check"></i>Transparency criteria</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-assessment"><i class="fa fa-check"></i>Transparency assessment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#interpretation-of-transparency"><i class="fa fa-check"></i>Interpretation of transparency</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#computational-reproducibility"><i class="fa fa-check"></i>Computational Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#availability-of-data-and-code"><i class="fa fa-check"></i>Availability of data and code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#description-of-the-r-code"><i class="fa fa-check"></i>Description of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#selection-of-the-figure-for-reproduction"><i class="fa fa-check"></i>Selection of the figure for reproduction</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#functionality-of-the-selected-r-scripts"><i class="fa fa-check"></i>Functionality of the selected R scripts</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#readability-of-the-r-code"><i class="fa fa-check"></i>Readability of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#software-environment"><i class="fa fa-check"></i>Software environment</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-of-figure-1"><i class="fa fa-check"></i>Reproduction of Figure 1</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproducibility-logbook"><i class="fa fa-check"></i>Reproducibility logbook</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-results"><i class="fa fa-check"></i>Reproduction results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#assessment-of-computational-reproducibility"><i class="fa fa-check"></i>Assessment of computational reproducibility</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#conclusion-4"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html"><i class="fa fa-check"></i>R package: BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#introduction-5"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-development"><i class="fa fa-check"></i>Package development</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-structure"><i class="fa fa-check"></i>Package structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#description"><i class="fa fa-check"></i>DESCRIPTION</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#namespace"><i class="fa fa-check"></i>NAMESPACE</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-functionality"><i class="fa fa-check"></i>Package functionality</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#check_missing"><i class="fa fa-check"></i>check_missing()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#remove_low_variance"><i class="fa fa-check"></i>remove_low_variance()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#summarize_groups"><i class="fa fa-check"></i>summarize_groups()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#plot_distribution"><i class="fa fa-check"></i>plot_distribution()</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#documentation"><i class="fa fa-check"></i>Documentation</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#roxygen2-documentation"><i class="fa fa-check"></i>Roxygen2 documentation</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#vignette"><i class="fa fa-check"></i>Vignette</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#quality-control"><i class="fa fa-check"></i>Quality control</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#manual-function-verification"><i class="fa fa-check"></i>Manual function verification</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#r-cmd-check"><i class="fa fa-check"></i>R CMD check</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#installation-from-github"><i class="fa fa-check"></i>Installation from GitHub</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#demonstration-of-biodatatools"><i class="fa fa-check"></i>Demonstration of BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#simulated-biological-dataset"><i class="fa fa-check"></i>Simulated biological dataset</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#missing-value-assessment"><i class="fa fa-check"></i>Missing value assessment</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#low-variance-filtering"><i class="fa fa-check"></i>Low-variance filtering</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#descriptive-statistics-per-group"><i class="fa fa-check"></i>Descriptive statistics per group</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#data-visualization"><i class="fa fa-check"></i>Data visualization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#limitations-1"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#reflection-2"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#conclusion-5"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html"><i class="fa fa-check"></i>References: Projecticum</a>
+<ul>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#introduction-6"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#references-1"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html"><i class="fa fa-check"></i>Parameterized R Markdown</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#introduction-7"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset"><i class="fa fa-check"></i>Dataset</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset-characteristics"><i class="fa fa-check"></i>Dataset characteristics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#relevant-variables"><i class="fa fa-check"></i>Relevant variables</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#exploratory-data-analysis-eda"><i class="fa fa-check"></i>Exploratory Data Analysis (EDA)</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-import"><i class="fa fa-check"></i>Data import</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#geographical-and-temporal-coverage"><i class="fa fa-check"></i>Geographical and temporal coverage</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#date-conversion"><i class="fa fa-check"></i>Date conversion</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-quality-assessment"><i class="fa fa-check"></i>Data quality assessment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#development-of-the-analysis"><i class="fa fa-check"></i>Development of the analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-data-filtering"><i class="fa fa-check"></i>Initial data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#descriptive-statistics"><i class="fa fa-check"></i>Descriptive statistics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-visualizations"><i class="fa fa-check"></i>Initial visualizations</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#parameterization"><i class="fa fa-check"></i>Parameterization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#yaml-configuration"><i class="fa fa-check"></i>YAML configuration</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-data-filtering"><i class="fa fa-check"></i>Dynamic data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation-of-empty-datasets"><i class="fa fa-check"></i>Validation of empty datasets</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-report-subtitles"><i class="fa fa-check"></i>Dynamic report subtitles</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#visualization"><i class="fa fa-check"></i>Visualization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#non-consecutive-reporting-periods"><i class="fa fa-check"></i>Non-consecutive reporting periods</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-cases"><i class="fa fa-check"></i>COVID-19 cases</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-deaths"><i class="fa fa-check"></i>COVID-19 deaths</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#automated-reporting"><i class="fa fa-check"></i>Automated reporting</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-january-through-march-2021"><i class="fa fa-check"></i>Netherlands – January through March 2021</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#germany-april-through-june-2020"><i class="fa fa-check"></i>Germany – April through June 2020</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#italy-july-through-september-2022"><i class="fa fa-check"></i>Italy – July through September 2022</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-non-consecutive-months"><i class="fa fa-check"></i>Netherlands – Non-consecutive months</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#report-gallery"><i class="fa fa-check"></i>Report gallery</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation"><i class="fa fa-check"></i>Validation</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#limitations-2"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#reflection-3"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#conclusion-6"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Portfolio – Data Science for Biology</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="r-package-biodatatools" class="section level1 unnumbered hasAnchor">
+<h1>R package: BioDataTools<a href="r-package-biodatatools.html#r-package-biodatatools" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="introduction-5" class="section level2 unnumbered hasAnchor">
+<h2>Introduction<a href="r-package-biodatatools.html#introduction-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For this portfolio assignment, I developed my own R package, called <strong>BioDataTools</strong>. The objective of this assignment was to learn how custom R functions can be combined into a documented, reusable and installable software package.</p>
+<p>Within the life sciences, biological and experimental datasets are frequently analyzed. Before statistical analyses can be performed, it is important to investigate the quality, structure and distribution of the available data.</p>
+<p>Many of these preparatory analytical steps are performed repeatedly. By implementing these steps as separate functions within an R package, analyses can be conducted in a more standardized and reproducible manner.</p>
+<p>BioDataTools was developed to support four common components of exploratory data analysis:</p>
+<ul>
+<li>Identifying missing values.</li>
+<li>Removing numerical variables with low variance.</li>
+<li>Calculating descriptive statistics per experimental group.</li>
+<li>Visualizing numerical data distributions.</li>
+</ul>
+<p>The complete package, including its source code, documentation and vignette, is available through a separate GitHub repository.</p>
+<p><strong>GitHub repository:</strong>
+<a href="https://github.com/MauriceBoedart/R-package-portfolio">BioDataTools – R-package-portfolio</a></p>
+</div>
+<div id="package-development" class="section level2 unnumbered hasAnchor">
+<h2>Package development<a href="r-package-biodatatools.html#package-development" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>BioDataTools was developed within a separate RStudio project. This allowed package development and version control to remain separate from the Bookdown portfolio.</p>
+<p>During the development process, I used several R packages that support the development, documentation and distribution of R packages.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Package</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>usethis</code></td>
+<td align="left">Creating and configuring the package structure.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>devtools</code></td>
+<td align="left">Loading, building, checking and installing the package.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>roxygen2</code></td>
+<td align="left">Generating function documentation and the NAMESPACE file.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>ggplot2</code></td>
+<td align="left">Creating data visualizations.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>rlang</code></td>
+<td align="left">Supporting tidy evaluation in ggplot2.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>knitr</code></td>
+<td align="left">Executing R code in the package vignette.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>rmarkdown</code></td>
+<td align="left">Generating the HTML vignette.</td>
+</tr>
+</tbody>
+</table>
+<p>The package was developed by first creating the general package structure and subsequently developing the four functions individually.</p>
+<p>During development, the functions were loaded using <code>devtools::load_all()</code>. This allowed changes to be tested without reinstalling the entire package after each modification.</p>
+<p>The function documentation and NAMESPACE file were generated using <code>devtools::document()</code>.</p>
+<p>After developing and verifying the functions, a vignette was written to demonstrate the complete functionality of BioDataTools.</p>
+</div>
+<div id="package-structure" class="section level2 unnumbered hasAnchor">
+<h2>Package structure<a href="r-package-biodatatools.html#package-structure" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>BioDataTools contains the following main files and directories:</p>
+<pre class="text"><code>R-package-portfolio/
+├── R/
+│   ├── check_missing.R
+│   ├── remove_low_variance.R
+│   ├── summarize_groups.R
+│   └── plot_distribution.R
+├── man/
+│   ├── check_missing.Rd
+│   ├── remove_low_variance.Rd
+│   ├── summarize_groups.Rd
+│   └── plot_distribution.Rd
+├── vignettes/
+│   └── BioDataTools.Rmd
+├── .Rbuildignore
+├── .gitignore
+├── DESCRIPTION
+├── LICENSE
+├── LICENSE.md
+├── NAMESPACE
+├── README.md
+└── bioDataTools.Rproj</code></pre>
+<p>Each custom function is stored in a separate R file. The file name corresponds to the name of the function.</p>
+<p>The <code>man/</code> directory contains the automatically generated function documentation. The <code>vignettes/</code> directory contains the comprehensive user guide for the package.</p>
+<div id="description" class="section level3 unnumbered hasAnchor">
+<h3>DESCRIPTION<a href="r-package-biodatatools.html#description" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The DESCRIPTION file contains the metadata of BioDataTools, including its name, version, author, description, license and dependencies.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Property</th>
+<th align="left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Package</td>
+<td align="left">BioDataTools</td>
+</tr>
+<tr class="even">
+<td align="left">Title</td>
+<td align="left">Tools for Biological Data Analysis and Quality Control</td>
+</tr>
+<tr class="odd">
+<td align="left">Version</td>
+<td align="left">0.1.0</td>
+</tr>
+<tr class="even">
+<td align="left">Author</td>
+<td align="left">Maurice Boedart</td>
+</tr>
+<tr class="odd">
+<td align="left">License</td>
+<td align="left">MIT</td>
+</tr>
+<tr class="even">
+<td align="left">Encoding</td>
+<td align="left">UTF-8</td>
+</tr>
+<tr class="odd">
+<td align="left">Imports</td>
+<td align="left">ggplot2, rlang</td>
+</tr>
+<tr class="even">
+<td align="left">Suggests</td>
+<td align="left">knitr, rmarkdown</td>
+</tr>
+<tr class="odd">
+<td align="left">VignetteBuilder</td>
+<td align="left">knitr</td>
+</tr>
+</tbody>
+</table>
+<p>The packages <code>ggplot2</code> and <code>rlang</code> are listed under <code>Imports</code> because they are used within the functionality of BioDataTools.</p>
+<p>The packages <code>knitr</code> and <code>rmarkdown</code> are listed under <code>Suggests</code> because they are required to generate the vignette but are not necessary for executing the four functions.</p>
+</div>
+<div id="namespace" class="section level3 unnumbered hasAnchor">
+<h3>NAMESPACE<a href="r-package-biodatatools.html#namespace" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The NAMESPACE file determines which functions are available to package users and which functions or objects are imported from other packages.</p>
+<p>The file was automatically generated using roxygen2 and contains the following exports and import:</p>
+<pre class="text"><code>export(check_missing)
+export(plot_distribution)
+export(remove_low_variance)
+export(summarize_groups)
+importFrom(rlang,.data)</code></pre>
+<p>Consequently, all four functions are directly available after loading BioDataTools.</p>
+</div>
+</div>
+<div id="package-functionality" class="section level2 unnumbered hasAnchor">
+<h2>Package functionality<a href="r-package-biodatatools.html#package-functionality" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>BioDataTools contains four functions that collectively support different components of exploratory biological data analysis.</p>
+<table>
+<colgroup>
+<col width="37%" />
+<col width="33%" />
+<col width="29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Function</th>
+<th align="left">Purpose</th>
+<th align="left">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>check_missing()</code></td>
+<td align="left">Identify missing values per variable.</td>
+<td align="left">Data frame</td>
+</tr>
+<tr class="even">
+<td align="left"><code>remove_low_variance()</code></td>
+<td align="left">Filter numerical variables based on variance.</td>
+<td align="left">Data frame</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>summarize_groups()</code></td>
+<td align="left">Calculate descriptive statistics per group.</td>
+<td align="left">Data frame</td>
+</tr>
+<tr class="even">
+<td align="left"><code>plot_distribution()</code></td>
+<td align="left">Visualize numerical distributions.</td>
+<td align="left">ggplot object</td>
+</tr>
+</tbody>
+</table>
+<div id="check_missing" class="section level3 unnumbered hasAnchor">
+<h3>check_missing()<a href="r-package-biodatatools.html#check_missing" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The <code>check_missing()</code> function provides an overview of missing values within a dataset.</p>
+<p>For each variable, the total number of observations, the number of missing values, the number of non-missing values and the percentage of missing values are calculated.</p>
+<p>The function uses <code>is.na()</code> and <code>colSums()</code> to identify missing values in each column.</p>
+<p>This function is relevant to biological datasets because missing values may arise from technical problems, unsuccessful measurements or incomplete sample information.</p>
+<p>The original dataset is not modified.</p>
+</div>
+<div id="remove_low_variance" class="section level3 unnumbered hasAnchor">
+<h3>remove_low_variance()<a href="r-package-biodatatools.html#remove_low_variance" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The <code>remove_low_variance()</code> function removes numerical variables whose variance is equal to or below a specified threshold.</p>
+<p>The variance of each numerical variable is calculated using <code>stats::var()</code>. Subsequently, the columns that should be retained are identified.</p>
+<p>The default value of the <code>threshold</code> parameter is zero. Consequently, by default, only numerical variables with zero variance are removed.</p>
+<p>Non-numerical variables, such as group names and sample identifiers, are retained. Numerical variables for which variance cannot be calculated are also retained.</p>
+<p>This function can be applied when preparing datasets for statistical analyses and machine learning.</p>
+</div>
+<div id="summarize_groups" class="section level3 unnumbered hasAnchor">
+<h3>summarize_groups()<a href="r-package-biodatatools.html#summarize_groups" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The <code>summarize_groups()</code> function calculates descriptive statistics for a numerical variable across different experimental groups.</p>
+<p>The following statistics are calculated for each group:</p>
+<ul>
+<li>Number of non-missing observations.</li>
+<li>Mean.</li>
+<li>Median.</li>
+<li>Standard deviation.</li>
+<li>Minimum.</li>
+<li>Maximum.</li>
+</ul>
+<p>The data are divided into experimental groups using <code>split()</code>. Subsequently, <code>lapply()</code> is used to calculate descriptive statistics for each group.</p>
+<p>Missing measurements are excluded from the calculations. Observations without a valid group assignment are also excluded.</p>
+<p>This function can therefore be used, for example, to descriptively compare gene expression between a control group and a treatment group.</p>
+</div>
+<div id="plot_distribution" class="section level3 unnumbered hasAnchor">
+<h3>plot_distribution()<a href="r-package-biodatatools.html#plot_distribution" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The <code>plot_distribution()</code> function visualizes the distribution of a numerical variable using ggplot2.</p>
+<p>The user can choose between three different visualizations:</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Plot type</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Histogram</td>
+<td align="left">Visualize the frequency distribution of observations.</td>
+</tr>
+<tr class="even">
+<td align="left">Density plot</td>
+<td align="left">Compare estimated numerical distributions.</td>
+</tr>
+<tr class="odd">
+<td align="left">Boxplot</td>
+<td align="left">Compare medians, quartiles and variability.</td>
+</tr>
+</tbody>
+</table>
+<p>The function supports an optional grouping variable, allowing distributions to be compared between experimental groups.</p>
+<p>The function returns a ggplot object. This allows users to further customize the visualization using additional ggplot2 functions.</p>
+</div>
+</div>
+<div id="documentation" class="section level2 unnumbered hasAnchor">
+<h2>Documentation<a href="r-package-biodatatools.html#documentation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="roxygen2-documentation" class="section level3 unnumbered hasAnchor">
+<h3>Roxygen2 documentation<a href="r-package-biodatatools.html#roxygen2-documentation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>All four functions include roxygen2 documentation.</p>
+<p>This documentation is placed directly above the corresponding function code and includes a title, description, explanation of parameters, information about the return value and examples of function usage.</p>
+<p>The documentation was generated using:</p>
+<div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="r-package-biodatatools.html#cb97-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">document</span>()</span></code></pre></div>
+<p>The corresponding <code>.Rd</code> files and the NAMESPACE file were thereby generated automatically.</p>
+<p>After installing BioDataTools, the documentation can be accessed through the R help system.</p>
+<div class="sourceCode" id="cb98"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb98-1"><a href="r-package-biodatatools.html#cb98-1" tabindex="-1"></a>?check_missing</span>
+<span id="cb98-2"><a href="r-package-biodatatools.html#cb98-2" tabindex="-1"></a>?remove_low_variance</span>
+<span id="cb98-3"><a href="r-package-biodatatools.html#cb98-3" tabindex="-1"></a>?summarize_groups</span>
+<span id="cb98-4"><a href="r-package-biodatatools.html#cb98-4" tabindex="-1"></a>?plot_distribution</span></code></pre></div>
+</div>
+<div id="vignette" class="section level3 unnumbered hasAnchor">
+<h3>Vignette<a href="r-package-biodatatools.html#vignette" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>In addition to the individual function documentation, I developed a comprehensive vignette entitled <em>Introduction to BioDataTools</em>.</p>
+<p>The vignette describes package installation, the available functions and their application to a simulated biological dataset.</p>
+<p>The four functions are combined into a coherent workflow for exploratory data analysis.</p>
+<p>The vignette was written in R Markdown and contains executable R code, tables, visualizations, interpretations and a description of the limitations of the package.</p>
+<p>During development, the vignette was successfully built using:</p>
+<div class="sourceCode" id="cb99"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb99-1"><a href="r-package-biodatatools.html#cb99-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">build_vignettes</span>()</span></code></pre></div>
+<p>After installation, the vignette can be opened using:</p>
+<div class="sourceCode" id="cb100"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb100-1"><a href="r-package-biodatatools.html#cb100-1" tabindex="-1"></a><span class="fu">browseVignettes</span>(<span class="st">&quot;BioDataTools&quot;</span>)</span>
+<span id="cb100-2"><a href="r-package-biodatatools.html#cb100-2" tabindex="-1"></a></span>
+<span id="cb100-3"><a href="r-package-biodatatools.html#cb100-3" tabindex="-1"></a><span class="fu">vignette</span>(</span>
+<span id="cb100-4"><a href="r-package-biodatatools.html#cb100-4" tabindex="-1"></a>  <span class="st">&quot;BioDataTools&quot;</span>,</span>
+<span id="cb100-5"><a href="r-package-biodatatools.html#cb100-5" tabindex="-1"></a>  <span class="at">package =</span> <span class="st">&quot;BioDataTools&quot;</span></span>
+<span id="cb100-6"><a href="r-package-biodatatools.html#cb100-6" tabindex="-1"></a>)</span></code></pre></div>
+<p>Both commands were verified. The installed vignette was opened, and its content was visually inspected.</p>
+</div>
+</div>
+<div id="quality-control" class="section level2 unnumbered hasAnchor">
+<h2>Quality control<a href="r-package-biodatatools.html#quality-control" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="manual-function-verification" class="section level3 unnumbered hasAnchor">
+<h3>Manual function verification<a href="r-package-biodatatools.html#manual-function-verification" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>During development, the four functions were individually verified using custom datasets.</p>
+<p>Both regular input and several specific situations were investigated, including missing values, constant variables and differences between experimental groups.</p>
+<table>
+<colgroup>
+<col width="31%" />
+<col width="43%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Function</th>
+<th align="left">Verification</th>
+<th align="left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>check_missing()</code></td>
+<td align="left">Identification of missing values and invalid input.</td>
+<td align="left">Passed</td>
+</tr>
+<tr class="even">
+<td align="left"><code>remove_low_variance()</code></td>
+<td align="left">Removal of constant and low-variance variables.</td>
+<td align="left">Passed</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>summarize_groups()</code></td>
+<td align="left">Group statistics, missing values and observation order.</td>
+<td align="left">Passed</td>
+</tr>
+<tr class="even">
+<td align="left"><code>plot_distribution()</code></td>
+<td align="left">Generation of histograms, density plots and boxplots.</td>
+<td align="left">Passed</td>
+</tr>
+</tbody>
+</table>
+<p>The results of these manual checks were consistent with the expected functionality of the functions.</p>
+</div>
+<div id="r-cmd-check" class="section level3 unnumbered hasAnchor">
+<h3>R CMD check<a href="r-package-biodatatools.html#r-cmd-check" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>After developing the functions and the vignette, the complete package was checked using:</p>
+<div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="r-package-biodatatools.html#cb101-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">check</span>()</span></code></pre></div>
+<p>This procedure checks the package structure, dependencies, R syntax, documentation, function examples and vignette, among other components.</p>
+<p>The package check was performed using R version 4.4.3 on Windows 11.</p>
+<p>The check of development version 0.0.0.9000 produced the following results:</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Check result</th>
+<th align="right">Number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Errors</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Warnings</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Notes</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<p>The only NOTE was related to the verification of file timestamps:</p>
+<pre class="text"><code>checking for future file timestamps ... NOTE
+unable to verify current time</code></pre>
+<p>R was unable to verify the current time during this check. No problems were identified with the function code, documentation, dependencies or vignette.</p>
+<p>Additionally, a message appeared concerning the passing of the TMPDIR environment variable to Quarto. This message did not result in an error in the final R CMD check results.</p>
+<p>Following the technical check, the version number was increased to 0.1.0, after which the package was published through GitHub and reinstalled.</p>
+</div>
+</div>
+<div id="installation-from-github" class="section level2 unnumbered hasAnchor">
+<h2>Installation from GitHub<a href="r-package-biodatatools.html#installation-from-github" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>BioDataTools has been published in a separate GitHub repository:</p>
+<p><a href="https://github.com/MauriceBoedart/R-package-portfolio" class="uri">https://github.com/MauriceBoedart/R-package-portfolio</a></p>
+<p>The package can be installed using <code>devtools::install_github()</code>.</p>
+<div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="r-package-biodatatools.html#cb103-1" tabindex="-1"></a><span class="co"># Install devtools if necessary</span></span>
+<span id="cb103-2"><a href="r-package-biodatatools.html#cb103-2" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;devtools&quot;</span>)</span>
+<span id="cb103-3"><a href="r-package-biodatatools.html#cb103-3" tabindex="-1"></a></span>
+<span id="cb103-4"><a href="r-package-biodatatools.html#cb103-4" tabindex="-1"></a><span class="co"># Install BioDataTools from GitHub</span></span>
+<span id="cb103-5"><a href="r-package-biodatatools.html#cb103-5" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(</span>
+<span id="cb103-6"><a href="r-package-biodatatools.html#cb103-6" tabindex="-1"></a>  <span class="st">&quot;MauriceBoedart/R-package-portfolio&quot;</span>,</span>
+<span id="cb103-7"><a href="r-package-biodatatools.html#cb103-7" tabindex="-1"></a>  <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb103-8"><a href="r-package-biodatatools.html#cb103-8" tabindex="-1"></a>  <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span></span>
+<span id="cb103-9"><a href="r-package-biodatatools.html#cb103-9" tabindex="-1"></a>)</span></code></pre></div>
+<p>The argument <code>build_vignettes = TRUE</code> ensures that the user guide is also generated and installed during installation.</p>
+<p>The argument <code>upgrade = "never"</code> prevents existing dependencies from being automatically updated during this installation.</p>
+<p>The installation was completed successfully. The console output ended with:</p>
+<pre class="text"><code>* DONE (BioDataTools)</code></pre>
+<p>During installation, a warning appeared indicating that <code>devtools::install_github()</code> had been deprecated since devtools 2.5.0.</p>
+<p>This warning did not prevent successful installation. Because the portfolio assignment specifically requires this installation method, it was retained.</p>
+<p>The verified installation originated from the following Git commit:</p>
+<p><a href="https://github.com/MauriceBoedart/R-package-portfolio/commit/7e1bf89a57b92488db26dbc232d34fd5ad9ca39b">7e1bf89a57b92488db26dbc232d34fd5ad9ca39b</a></p>
+<p>After installation, the package was loaded, and the version number and exported functions were verified.</p>
+<div class="sourceCode" id="cb105"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb105-1"><a href="r-package-biodatatools.html#cb105-1" tabindex="-1"></a><span class="fu">library</span>(BioDataTools)</span>
+<span id="cb105-2"><a href="r-package-biodatatools.html#cb105-2" tabindex="-1"></a></span>
+<span id="cb105-3"><a href="r-package-biodatatools.html#cb105-3" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;BioDataTools&quot;</span>)</span></code></pre></div>
+<pre><code>## [1] &#39;0.1.0&#39;</code></pre>
+<div class="sourceCode" id="cb107"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb107-1"><a href="r-package-biodatatools.html#cb107-1" tabindex="-1"></a><span class="fu">getNamespaceExports</span>(<span class="st">&quot;BioDataTools&quot;</span>)</span></code></pre></div>
+<pre><code>## [1] &quot;summarize_groups&quot;    &quot;plot_distribution&quot;   &quot;remove_low_variance&quot; &quot;check_missing&quot;</code></pre>
+</div>
+<div id="demonstration-of-biodatatools" class="section level2 unnumbered hasAnchor">
+<h2>Demonstration of BioDataTools<a href="r-package-biodatatools.html#demonstration-of-biodatatools" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A simulated gene expression dataset is used to demonstrate the functionality of BioDataTools.</p>
+<p>The dataset consists of 100 samples divided into a control group and a treatment group.</p>
+<p>The dataset contains four numerical variables with different characteristics.</p>
+<table>
+<colgroup>
+<col width="43%" />
+<col width="56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Sample</td>
+<td align="left">Unique sample identifier.</td>
+</tr>
+<tr class="even">
+<td align="left">Group</td>
+<td align="left">Experimental group.</td>
+</tr>
+<tr class="odd">
+<td align="left">Gene_A</td>
+<td align="left">Different simulated expression distributions between groups.</td>
+</tr>
+<tr class="even">
+<td align="left">Gene_B</td>
+<td align="left">Constant expression values.</td>
+</tr>
+<tr class="odd">
+<td align="left">Gene_C</td>
+<td align="left">Expression values with low variance.</td>
+</tr>
+<tr class="even">
+<td align="left">Gene_D</td>
+<td align="left">Expression values containing missing observations.</td>
+</tr>
+</tbody>
+</table>
+<p>The dataset was simulated exclusively to demonstrate the functionality of the package. The results do not represent an actual biological experiment.</p>
+<div id="simulated-biological-dataset" class="section level3 unnumbered hasAnchor">
+<h3>Simulated biological dataset<a href="r-package-biodatatools.html#simulated-biological-dataset" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb109"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb109-1"><a href="r-package-biodatatools.html#cb109-1" tabindex="-1"></a><span class="co"># Set a seed for reproducibility</span></span>
+<span id="cb109-2"><a href="r-package-biodatatools.html#cb109-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb109-3"><a href="r-package-biodatatools.html#cb109-3" tabindex="-1"></a></span>
+<span id="cb109-4"><a href="r-package-biodatatools.html#cb109-4" tabindex="-1"></a><span class="co"># Generate simulated gene expression data</span></span>
+<span id="cb109-5"><a href="r-package-biodatatools.html#cb109-5" tabindex="-1"></a>biological_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb109-6"><a href="r-package-biodatatools.html#cb109-6" tabindex="-1"></a>  <span class="at">Sample =</span> <span class="fu">paste0</span>(<span class="st">&quot;S&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>),</span>
+<span id="cb109-7"><a href="r-package-biodatatools.html#cb109-7" tabindex="-1"></a></span>
+<span id="cb109-8"><a href="r-package-biodatatools.html#cb109-8" tabindex="-1"></a>  <span class="at">Group =</span> <span class="fu">rep</span>(</span>
+<span id="cb109-9"><a href="r-package-biodatatools.html#cb109-9" tabindex="-1"></a>    <span class="fu">c</span>(<span class="st">&quot;Control&quot;</span>, <span class="st">&quot;Treatment&quot;</span>),</span>
+<span id="cb109-10"><a href="r-package-biodatatools.html#cb109-10" tabindex="-1"></a>    <span class="at">each =</span> <span class="dv">50</span></span>
+<span id="cb109-11"><a href="r-package-biodatatools.html#cb109-11" tabindex="-1"></a>  ),</span>
+<span id="cb109-12"><a href="r-package-biodatatools.html#cb109-12" tabindex="-1"></a></span>
+<span id="cb109-13"><a href="r-package-biodatatools.html#cb109-13" tabindex="-1"></a>  <span class="at">Gene_A =</span> <span class="fu">c</span>(</span>
+<span id="cb109-14"><a href="r-package-biodatatools.html#cb109-14" tabindex="-1"></a>    <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="at">mean =</span> <span class="dv">12</span>, <span class="at">sd =</span> <span class="dv">2</span>),</span>
+<span id="cb109-15"><a href="r-package-biodatatools.html#cb109-15" tabindex="-1"></a>    <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="at">mean =</span> <span class="dv">20</span>, <span class="at">sd =</span> <span class="dv">3</span>)</span>
+<span id="cb109-16"><a href="r-package-biodatatools.html#cb109-16" tabindex="-1"></a>  ),</span>
+<span id="cb109-17"><a href="r-package-biodatatools.html#cb109-17" tabindex="-1"></a></span>
+<span id="cb109-18"><a href="r-package-biodatatools.html#cb109-18" tabindex="-1"></a>  <span class="at">Gene_B =</span> <span class="fu">rep</span>(<span class="dv">5</span>, <span class="dv">100</span>),</span>
+<span id="cb109-19"><a href="r-package-biodatatools.html#cb109-19" tabindex="-1"></a></span>
+<span id="cb109-20"><a href="r-package-biodatatools.html#cb109-20" tabindex="-1"></a>  <span class="at">Gene_C =</span> <span class="fu">rnorm</span>(</span>
+<span id="cb109-21"><a href="r-package-biodatatools.html#cb109-21" tabindex="-1"></a>    <span class="dv">100</span>,</span>
+<span id="cb109-22"><a href="r-package-biodatatools.html#cb109-22" tabindex="-1"></a>    <span class="at">mean =</span> <span class="dv">10</span>,</span>
+<span id="cb109-23"><a href="r-package-biodatatools.html#cb109-23" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fl">0.05</span></span>
+<span id="cb109-24"><a href="r-package-biodatatools.html#cb109-24" tabindex="-1"></a>  ),</span>
+<span id="cb109-25"><a href="r-package-biodatatools.html#cb109-25" tabindex="-1"></a></span>
+<span id="cb109-26"><a href="r-package-biodatatools.html#cb109-26" tabindex="-1"></a>  <span class="at">Gene_D =</span> <span class="fu">rnorm</span>(</span>
+<span id="cb109-27"><a href="r-package-biodatatools.html#cb109-27" tabindex="-1"></a>    <span class="dv">100</span>,</span>
+<span id="cb109-28"><a href="r-package-biodatatools.html#cb109-28" tabindex="-1"></a>    <span class="at">mean =</span> <span class="dv">15</span>,</span>
+<span id="cb109-29"><a href="r-package-biodatatools.html#cb109-29" tabindex="-1"></a>    <span class="at">sd =</span> <span class="dv">2</span></span>
+<span id="cb109-30"><a href="r-package-biodatatools.html#cb109-30" tabindex="-1"></a>  )</span>
+<span id="cb109-31"><a href="r-package-biodatatools.html#cb109-31" tabindex="-1"></a>)</span>
+<span id="cb109-32"><a href="r-package-biodatatools.html#cb109-32" tabindex="-1"></a></span>
+<span id="cb109-33"><a href="r-package-biodatatools.html#cb109-33" tabindex="-1"></a><span class="co"># Introduce missing values</span></span>
+<span id="cb109-34"><a href="r-package-biodatatools.html#cb109-34" tabindex="-1"></a>biological_data<span class="sc">$</span>Gene_D[</span>
+<span id="cb109-35"><a href="r-package-biodatatools.html#cb109-35" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">25</span>, <span class="dv">55</span>, <span class="dv">75</span>)</span>
+<span id="cb109-36"><a href="r-package-biodatatools.html#cb109-36" tabindex="-1"></a>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb109-37"><a href="r-package-biodatatools.html#cb109-37" tabindex="-1"></a></span>
+<span id="cb109-38"><a href="r-package-biodatatools.html#cb109-38" tabindex="-1"></a><span class="co"># Display the first six observations</span></span>
+<span id="cb109-39"><a href="r-package-biodatatools.html#cb109-39" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb109-40"><a href="r-package-biodatatools.html#cb109-40" tabindex="-1"></a>  <span class="fu">head</span>(biological_data),</span>
+<span id="cb109-41"><a href="r-package-biodatatools.html#cb109-41" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb109-42"><a href="r-package-biodatatools.html#cb109-42" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;First six observations of the simulated dataset.&quot;</span></span>
+<span id="cb109-43"><a href="r-package-biodatatools.html#cb109-43" tabindex="-1"></a>)</span></code></pre></div>
+<table>
+<caption><span id="tab:biodatatools-dataset">Table 14: </span>First six observations of the simulated dataset.</caption>
+<thead>
+<tr class="header">
+<th align="left">Sample</th>
+<th align="left">Group</th>
+<th align="right">Gene_A</th>
+<th align="right">Gene_B</th>
+<th align="right">Gene_C</th>
+<th align="right">Gene_D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">S1</td>
+<td align="left">Control</td>
+<td align="right">14.74</td>
+<td align="right">5</td>
+<td align="right">10.06</td>
+<td align="right">11.00</td>
+</tr>
+<tr class="even">
+<td align="left">S2</td>
+<td align="left">Control</td>
+<td align="right">10.87</td>
+<td align="right">5</td>
+<td align="right">10.05</td>
+<td align="right">15.67</td>
+</tr>
+<tr class="odd">
+<td align="left">S3</td>
+<td align="left">Control</td>
+<td align="right">12.73</td>
+<td align="right">5</td>
+<td align="right">9.95</td>
+<td align="right">17.34</td>
+</tr>
+<tr class="even">
+<td align="left">S4</td>
+<td align="left">Control</td>
+<td align="right">13.27</td>
+<td align="right">5</td>
+<td align="right">10.09</td>
+<td align="right">19.12</td>
+</tr>
+<tr class="odd">
+<td align="left">S5</td>
+<td align="left">Control</td>
+<td align="right">12.81</td>
+<td align="right">5</td>
+<td align="right">9.97</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">S6</td>
+<td align="left">Control</td>
+<td align="right">11.79</td>
+<td align="right">5</td>
+<td align="right">10.01</td>
+<td align="right">12.70</td>
+</tr>
+</tbody>
+</table>
+<p>By using <code>set.seed()</code>, the same simulated dataset can be generated again under the same random number generation settings.</p>
+</div>
+<div id="missing-value-assessment" class="section level3 unnumbered hasAnchor">
+<h3>Missing value assessment<a href="r-package-biodatatools.html#missing-value-assessment" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The first step consists of identifying missing values.</p>
+<div class="sourceCode" id="cb110"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb110-1"><a href="r-package-biodatatools.html#cb110-1" tabindex="-1"></a>missing_summary <span class="ot">&lt;-</span> <span class="fu">check_missing</span>(</span>
+<span id="cb110-2"><a href="r-package-biodatatools.html#cb110-2" tabindex="-1"></a>  biological_data</span>
+<span id="cb110-3"><a href="r-package-biodatatools.html#cb110-3" tabindex="-1"></a>)</span>
+<span id="cb110-4"><a href="r-package-biodatatools.html#cb110-4" tabindex="-1"></a></span>
+<span id="cb110-5"><a href="r-package-biodatatools.html#cb110-5" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb110-6"><a href="r-package-biodatatools.html#cb110-6" tabindex="-1"></a>  missing_summary,</span>
+<span id="cb110-7"><a href="r-package-biodatatools.html#cb110-7" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb110-8"><a href="r-package-biodatatools.html#cb110-8" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;Missing value assessment of the simulated dataset.&quot;</span></span>
+<span id="cb110-9"><a href="r-package-biodatatools.html#cb110-9" tabindex="-1"></a>)</span></code></pre></div>
+<table>
+<caption><span id="tab:biodatatools-missing">Table 15: </span>Missing value assessment of the simulated dataset.</caption>
+<thead>
+<tr class="header">
+<th align="left">variable</th>
+<th align="right">n_total</th>
+<th align="right">n_missing</th>
+<th align="right">n_complete</th>
+<th align="right">pct_missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Sample</td>
+<td align="right">100</td>
+<td align="right">0</td>
+<td align="right">100</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Group</td>
+<td align="right">100</td>
+<td align="right">0</td>
+<td align="right">100</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Gene_A</td>
+<td align="right">100</td>
+<td align="right">0</td>
+<td align="right">100</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Gene_B</td>
+<td align="right">100</td>
+<td align="right">0</td>
+<td align="right">100</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Gene_C</td>
+<td align="right">100</td>
+<td align="right">0</td>
+<td align="right">100</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Gene_D</td>
+<td align="right">100</td>
+<td align="right">5</td>
+<td align="right">95</td>
+<td align="right">5</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows that Gene_D contains five missing observations. This corresponds to 5% of the total number of measurements for this variable.</p>
+<p>The remaining variables do not contain missing values.</p>
+<p>This information can be used to determine whether further processing of missing values is necessary.</p>
+</div>
+<div id="low-variance-filtering" class="section level3 unnumbered hasAnchor">
+<h3>Low-variance filtering<a href="r-package-biodatatools.html#low-variance-filtering" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Subsequently, variables with low variance are identified.</p>
+<div class="sourceCode" id="cb111"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb111-1"><a href="r-package-biodatatools.html#cb111-1" tabindex="-1"></a>gene_variances <span class="ot">&lt;-</span> <span class="fu">sapply</span>(</span>
+<span id="cb111-2"><a href="r-package-biodatatools.html#cb111-2" tabindex="-1"></a>  biological_data[, <span class="fu">c</span>(</span>
+<span id="cb111-3"><a href="r-package-biodatatools.html#cb111-3" tabindex="-1"></a>    <span class="st">&quot;Gene_A&quot;</span>,</span>
+<span id="cb111-4"><a href="r-package-biodatatools.html#cb111-4" tabindex="-1"></a>    <span class="st">&quot;Gene_B&quot;</span>,</span>
+<span id="cb111-5"><a href="r-package-biodatatools.html#cb111-5" tabindex="-1"></a>    <span class="st">&quot;Gene_C&quot;</span>,</span>
+<span id="cb111-6"><a href="r-package-biodatatools.html#cb111-6" tabindex="-1"></a>    <span class="st">&quot;Gene_D&quot;</span></span>
+<span id="cb111-7"><a href="r-package-biodatatools.html#cb111-7" tabindex="-1"></a>  )],</span>
+<span id="cb111-8"><a href="r-package-biodatatools.html#cb111-8" tabindex="-1"></a>  stats<span class="sc">::</span>var,</span>
+<span id="cb111-9"><a href="r-package-biodatatools.html#cb111-9" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span></span>
+<span id="cb111-10"><a href="r-package-biodatatools.html#cb111-10" tabindex="-1"></a>)</span>
+<span id="cb111-11"><a href="r-package-biodatatools.html#cb111-11" tabindex="-1"></a></span>
+<span id="cb111-12"><a href="r-package-biodatatools.html#cb111-12" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb111-13"><a href="r-package-biodatatools.html#cb111-13" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb111-14"><a href="r-package-biodatatools.html#cb111-14" tabindex="-1"></a>    <span class="at">Gene =</span> <span class="fu">names</span>(gene_variances),</span>
+<span id="cb111-15"><a href="r-package-biodatatools.html#cb111-15" tabindex="-1"></a>    <span class="at">Variance =</span> <span class="fu">unname</span>(gene_variances)</span>
+<span id="cb111-16"><a href="r-package-biodatatools.html#cb111-16" tabindex="-1"></a>  ),</span>
+<span id="cb111-17"><a href="r-package-biodatatools.html#cb111-17" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">4</span>,</span>
+<span id="cb111-18"><a href="r-package-biodatatools.html#cb111-18" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;Variance of the simulated gene expression variables.&quot;</span></span>
+<span id="cb111-19"><a href="r-package-biodatatools.html#cb111-19" tabindex="-1"></a>)</span></code></pre></div>
+<table>
+<caption><span id="tab:biodatatools-variance">Table 16: </span>Variance of the simulated gene expression variables.</caption>
+<thead>
+<tr class="header">
+<th align="left">Gene</th>
+<th align="right">Variance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Gene_A</td>
+<td align="right">24.1420</td>
+</tr>
+<tr class="even">
+<td align="left">Gene_B</td>
+<td align="right">0.0000</td>
+</tr>
+<tr class="odd">
+<td align="left">Gene_C</td>
+<td align="right">0.0020</td>
+</tr>
+<tr class="even">
+<td align="left">Gene_D</td>
+<td align="right">4.1795</td>
+</tr>
+</tbody>
+</table>
+<p>Gene_B has zero variance because all expression values are identical.</p>
+<p>Gene_C has low variance because this variable was simulated using a small standard deviation.</p>
+<p>Using a variance threshold of 0.1, both variables can be removed.</p>
+<div class="sourceCode" id="cb112"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb112-1"><a href="r-package-biodatatools.html#cb112-1" tabindex="-1"></a>filtered_data <span class="ot">&lt;-</span> <span class="fu">remove_low_variance</span>(</span>
+<span id="cb112-2"><a href="r-package-biodatatools.html#cb112-2" tabindex="-1"></a>  biological_data,</span>
+<span id="cb112-3"><a href="r-package-biodatatools.html#cb112-3" tabindex="-1"></a>  <span class="at">threshold =</span> <span class="fl">0.1</span></span>
+<span id="cb112-4"><a href="r-package-biodatatools.html#cb112-4" tabindex="-1"></a>)</span>
+<span id="cb112-5"><a href="r-package-biodatatools.html#cb112-5" tabindex="-1"></a></span>
+<span id="cb112-6"><a href="r-package-biodatatools.html#cb112-6" tabindex="-1"></a><span class="fu">names</span>(filtered_data)</span></code></pre></div>
+<pre><code>## [1] &quot;Sample&quot; &quot;Group&quot;  &quot;Gene_A&quot; &quot;Gene_D&quot;</code></pre>
+<p>The filtered dataset contains the variables Sample, Group, Gene_A and Gene_D.</p>
+<p>The selected threshold is intended exclusively for demonstration purposes. For actual biological datasets, the threshold should be selected according to the measurement scale and the objective of the analysis.</p>
+</div>
+<div id="descriptive-statistics-per-group" class="section level3 unnumbered hasAnchor">
+<h3>Descriptive statistics per group<a href="r-package-biodatatools.html#descriptive-statistics-per-group" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>After filtering the dataset, descriptive statistics are calculated for Gene_A.</p>
+<div class="sourceCode" id="cb114"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb114-1"><a href="r-package-biodatatools.html#cb114-1" tabindex="-1"></a>gene_a_summary <span class="ot">&lt;-</span> <span class="fu">summarize_groups</span>(</span>
+<span id="cb114-2"><a href="r-package-biodatatools.html#cb114-2" tabindex="-1"></a>  filtered_data,</span>
+<span id="cb114-3"><a href="r-package-biodatatools.html#cb114-3" tabindex="-1"></a>  <span class="at">group =</span> <span class="st">&quot;Group&quot;</span>,</span>
+<span id="cb114-4"><a href="r-package-biodatatools.html#cb114-4" tabindex="-1"></a>  <span class="at">variable =</span> <span class="st">&quot;Gene_A&quot;</span></span>
+<span id="cb114-5"><a href="r-package-biodatatools.html#cb114-5" tabindex="-1"></a>)</span>
+<span id="cb114-6"><a href="r-package-biodatatools.html#cb114-6" tabindex="-1"></a></span>
+<span id="cb114-7"><a href="r-package-biodatatools.html#cb114-7" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb114-8"><a href="r-package-biodatatools.html#cb114-8" tabindex="-1"></a>  gene_a_summary,</span>
+<span id="cb114-9"><a href="r-package-biodatatools.html#cb114-9" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb114-10"><a href="r-package-biodatatools.html#cb114-10" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;Descriptive statistics for Gene_A per experimental group.&quot;</span></span>
+<span id="cb114-11"><a href="r-package-biodatatools.html#cb114-11" tabindex="-1"></a>)</span></code></pre></div>
+<table>
+<caption><span id="tab:biodatatools-summary">Table 17: </span>Descriptive statistics for Gene_A per experimental group.</caption>
+<thead>
+<tr class="header">
+<th align="left">group</th>
+<th align="right">n</th>
+<th align="right">mean</th>
+<th align="right">median</th>
+<th align="right">sd</th>
+<th align="right">min</th>
+<th align="right">max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Control</td>
+<td align="right">50</td>
+<td align="right">11.93</td>
+<td align="right">11.8</td>
+<td align="right">2.30</td>
+<td align="right">6.69</td>
+<td align="right">16.57</td>
+</tr>
+<tr class="even">
+<td align="left">Treatment</td>
+<td align="right">50</td>
+<td align="right">20.30</td>
+<td align="right">20.8</td>
+<td align="right">2.77</td>
+<td align="right">11.02</td>
+<td align="right">24.73</td>
+</tr>
+</tbody>
+</table>
+<p>The treatment group has a higher mean expression than the control group. This difference results from the selected simulation parameters.</p>
+<p>The function can also be applied to variables containing missing values.</p>
+<div class="sourceCode" id="cb115"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb115-1"><a href="r-package-biodatatools.html#cb115-1" tabindex="-1"></a>gene_d_summary <span class="ot">&lt;-</span> <span class="fu">summarize_groups</span>(</span>
+<span id="cb115-2"><a href="r-package-biodatatools.html#cb115-2" tabindex="-1"></a>  filtered_data,</span>
+<span id="cb115-3"><a href="r-package-biodatatools.html#cb115-3" tabindex="-1"></a>  <span class="at">group =</span> <span class="st">&quot;Group&quot;</span>,</span>
+<span id="cb115-4"><a href="r-package-biodatatools.html#cb115-4" tabindex="-1"></a>  <span class="at">variable =</span> <span class="st">&quot;Gene_D&quot;</span></span>
+<span id="cb115-5"><a href="r-package-biodatatools.html#cb115-5" tabindex="-1"></a>)</span>
+<span id="cb115-6"><a href="r-package-biodatatools.html#cb115-6" tabindex="-1"></a></span>
+<span id="cb115-7"><a href="r-package-biodatatools.html#cb115-7" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb115-8"><a href="r-package-biodatatools.html#cb115-8" tabindex="-1"></a>  gene_d_summary,</span>
+<span id="cb115-9"><a href="r-package-biodatatools.html#cb115-9" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb115-10"><a href="r-package-biodatatools.html#cb115-10" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;Descriptive statistics for Gene_D per experimental group.&quot;</span></span>
+<span id="cb115-11"><a href="r-package-biodatatools.html#cb115-11" tabindex="-1"></a>)</span></code></pre></div>
+<table>
+<caption><span id="tab:biodatatools-summary-missing">Table 18: </span>Descriptive statistics for Gene_D per experimental group.</caption>
+<thead>
+<tr class="header">
+<th align="left">group</th>
+<th align="right">n</th>
+<th align="right">mean</th>
+<th align="right">median</th>
+<th align="right">sd</th>
+<th align="right">min</th>
+<th align="right">max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Control</td>
+<td align="right">47</td>
+<td align="right">15.04</td>
+<td align="right">14.65</td>
+<td align="right">1.99</td>
+<td align="right">11.0</td>
+<td align="right">19.12</td>
+</tr>
+<tr class="even">
+<td align="left">Treatment</td>
+<td align="right">48</td>
+<td align="right">14.90</td>
+<td align="right">15.10</td>
+<td align="right">2.12</td>
+<td align="right">9.6</td>
+<td align="right">19.92</td>
+</tr>
+</tbody>
+</table>
+<p>Missing values are excluded from the calculations. Consequently, 47 and 48 observations are available for Gene_D in the control and treatment groups, respectively.</p>
+</div>
+<div id="data-visualization" class="section level3 unnumbered hasAnchor">
+<h3>Data visualization<a href="r-package-biodatatools.html#data-visualization" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The distribution of Gene_A can subsequently be visualized using <code>plot_distribution()</code>.</p>
+<div id="histogram" class="section level4 unnumbered hasAnchor">
+<h4>Histogram<a href="r-package-biodatatools.html#histogram" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div class="sourceCode" id="cb116"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb116-1"><a href="r-package-biodatatools.html#cb116-1" tabindex="-1"></a><span class="fu">plot_distribution</span>(</span>
+<span id="cb116-2"><a href="r-package-biodatatools.html#cb116-2" tabindex="-1"></a>  filtered_data,</span>
+<span id="cb116-3"><a href="r-package-biodatatools.html#cb116-3" tabindex="-1"></a>  <span class="at">variable =</span> <span class="st">&quot;Gene_A&quot;</span>,</span>
+<span id="cb116-4"><a href="r-package-biodatatools.html#cb116-4" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;histogram&quot;</span>,</span>
+<span id="cb116-5"><a href="r-package-biodatatools.html#cb116-5" tabindex="-1"></a>  <span class="at">bins =</span> <span class="dv">15</span></span>
+<span id="cb116-6"><a href="r-package-biodatatools.html#cb116-6" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:biodatatools-histogram"></span>
+<img src="Images/generated/biodatatools-histogram-1.png" alt="Histogram of simulated Gene_A expression." width="672" />
+<p class="caption">
+Figure 8: Histogram of simulated Gene_A expression.
+</p>
+</div>
+<p>The histogram provides insight into the frequency distribution of the simulated expression values across all samples.</p>
+</div>
+<div id="density-plot" class="section level4 unnumbered hasAnchor">
+<h4>Density plot<a href="r-package-biodatatools.html#density-plot" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div class="sourceCode" id="cb117"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb117-1"><a href="r-package-biodatatools.html#cb117-1" tabindex="-1"></a><span class="fu">plot_distribution</span>(</span>
+<span id="cb117-2"><a href="r-package-biodatatools.html#cb117-2" tabindex="-1"></a>  filtered_data,</span>
+<span id="cb117-3"><a href="r-package-biodatatools.html#cb117-3" tabindex="-1"></a>  <span class="at">variable =</span> <span class="st">&quot;Gene_A&quot;</span>,</span>
+<span id="cb117-4"><a href="r-package-biodatatools.html#cb117-4" tabindex="-1"></a>  <span class="at">group =</span> <span class="st">&quot;Group&quot;</span>,</span>
+<span id="cb117-5"><a href="r-package-biodatatools.html#cb117-5" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;density&quot;</span></span>
+<span id="cb117-6"><a href="r-package-biodatatools.html#cb117-6" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:biodatatools-density"></span>
+<img src="Images/generated/biodatatools-density-1.png" alt="Estimated Gene_A expression distributions per experimental group." width="672" />
+<p class="caption">
+Figure 9: Estimated Gene_A expression distributions per experimental group.
+</p>
+</div>
+<p>The density plot enables comparison of the estimated expression distributions of the two experimental groups.</p>
+<p>The distribution of the treatment group is shifted toward higher expression values compared with the control group.</p>
+</div>
+<div id="boxplot" class="section level4 unnumbered hasAnchor">
+<h4>Boxplot<a href="r-package-biodatatools.html#boxplot" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<div class="sourceCode" id="cb118"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb118-1"><a href="r-package-biodatatools.html#cb118-1" tabindex="-1"></a><span class="fu">plot_distribution</span>(</span>
+<span id="cb118-2"><a href="r-package-biodatatools.html#cb118-2" tabindex="-1"></a>  filtered_data,</span>
+<span id="cb118-3"><a href="r-package-biodatatools.html#cb118-3" tabindex="-1"></a>  <span class="at">variable =</span> <span class="st">&quot;Gene_A&quot;</span>,</span>
+<span id="cb118-4"><a href="r-package-biodatatools.html#cb118-4" tabindex="-1"></a>  <span class="at">group =</span> <span class="st">&quot;Group&quot;</span>,</span>
+<span id="cb118-5"><a href="r-package-biodatatools.html#cb118-5" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;boxplot&quot;</span></span>
+<span id="cb118-6"><a href="r-package-biodatatools.html#cb118-6" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:biodatatools-boxplot"></span>
+<img src="Images/generated/biodatatools-boxplot-1.png" alt="Boxplot of simulated Gene_A expression per experimental group." width="672" />
+<p class="caption">
+Figure 10: Boxplot of simulated Gene_A expression per experimental group.
+</p>
+</div>
+<p>The boxplot provides insight into the median, interquartile range and variability of the expression values within each experimental group.</p>
+<p>The visualizations demonstrate the differences introduced by the simulation parameters. No conclusions regarding actual biological effects or statistical significance can be drawn from these results.</p>
+</div>
+</div>
+</div>
+<div id="limitations-1" class="section level2 unnumbered hasAnchor">
+<h2>Limitations<a href="r-package-biodatatools.html#limitations-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>BioDataTools was developed as an accessible package for exploratory data analysis. The package therefore has several limitations.</p>
+<ul>
+<li><p>Missing values are identified but are not automatically imputed.</p></li>
+<li><p>Variance depends on the measurement scale of a variable.</p></li>
+<li><p>Numerical metadata may also be removed during variance filtering.</p></li>
+<li><p>Descriptive statistics do not establish statistical significance.</p></li>
+<li><p>The package is designed for conventional data frames rather than specifically for complex biological data objects, such as Seurat or SingleCellExperiment objects.</p></li>
+<li><p>BioDataTools does not perform normalization or differential gene expression analysis.</p></li>
+</ul>
+<p>The functions should therefore be considered supporting tools for preparatory and exploratory analytical steps rather than replacements for a complete biological analysis workflow.</p>
+</div>
+<div id="reflection-2" class="section level2 unnumbered hasAnchor">
+<h2>Reflection<a href="r-package-biodatatools.html#reflection-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>During this portfolio assignment, I learned how individual R functions can be combined into an independent software package.</p>
+<p>Whereas I previously wrote R code primarily for specific analyses, this assignment involved developing functions that can be applied to different datasets.</p>
+<p>It was important to account for different types of input, missing values, error messages and the structure of the returned results.</p>
+<p>Additionally, I learned how the different components of an R package work together. The DESCRIPTION file defines the metadata and dependencies, while the NAMESPACE file determines which functions are available to users.</p>
+<p>Using roxygen2, I learned how to integrate documentation directly into function code. This allows the code and associated documentation to be maintained in a structured manner.</p>
+<p>Developing the vignette provided insight into the importance of user documentation. A function must not only operate correctly from a technical perspective but must also be understandable and applicable to other users.</p>
+<p>By publishing the package through GitHub and subsequently reinstalling it, I gained experience in distributing reusable R code.</p>
+<p>These skills are relevant to my further development in bioinformatics and biological data science, where reproducibility, documentation and the reuse of analytical methods are important aspects.</p>
+</div>
+<div id="conclusion-5" class="section level2 unnumbered hasAnchor">
+<h2>Conclusion<a href="r-package-biodatatools.html#conclusion-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For this portfolio assignment, I developed BioDataTools version 0.1.0.</p>
+<p>The package contains four individually documented functions for identifying missing values, filtering low-variance variables, calculating descriptive statistics and visualizing numerical data distributions.</p>
+<p>The functions were manually verified. The complete package check of development version 0.0.0.9000 was completed without errors or warnings, with one NOTE concerning verification of the current time. The published version 0.1.0 was subsequently installed successfully and verified for the availability of its functions and vignette.</p>
+<p>Additionally, a comprehensive vignette was developed to demonstrate the functionality of the package using a simulated biological dataset.</p>
+<p>BioDataTools was published in a separate GitHub repository and successfully installed using <code>devtools::install_github()</code>.</p>
+<p>The development of BioDataTools demonstrates how common analytical steps can be combined into a documented, reusable and reproducible R package.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="reproducibility-of-a-scientific-article.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="references-projecticum.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

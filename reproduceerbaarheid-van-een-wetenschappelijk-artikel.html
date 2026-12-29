@@ -160,6 +160,12 @@ div.csl-indent {
 
 <ul class="summary">
 <li><a href="./">Mijn Portfolio</a></li>
+<li class="portfolio-language-switch">
+  <div class="language-switch">
+    <span class="language-option language-active" aria-current="true">🇳🇱 NL</span>
+    <a class="language-option" href="en/index.html" lang="en" title="English portfolio">🇬🇧 EN</a>
+  </div>
+</li>
 
 <li class="divider"></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introductie</a>
@@ -188,19 +194,8 @@ div.csl-indent {
 <li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#geautomatiseerde-covid-19-rapportage"><i class="fa fa-check"></i>Geautomatiseerde COVID-19-rapportage</a></li>
 <li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#wetenschappelijke-reproduceerbaarheid"><i class="fa fa-check"></i>Wetenschappelijke reproduceerbaarheid</a></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#opleidingen"><i class="fa fa-check"></i>Opleidingen</a>
-<ul>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bachelor-biologie-en-medisch-laboratoriumonderzoek"><i class="fa fa-check"></i>Bachelor Biologie en medisch laboratoriumonderzoek</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#propedeuse-optometrie"><i class="fa fa-check"></i>Propedeuse Optometrie</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#sportmassage-en-verzorging"><i class="fa fa-check"></i>Sportmassage en Verzorging</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#energy-therapist"><i class="fa fa-check"></i>Energy Therapist</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#vmbo-tl-economie"><i class="fa fa-check"></i>VMBO-TL – Economie</a></li>
-</ul></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#werkervaring"><i class="fa fa-check"></i>Werkervaring</a>
-<ul>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#laboratoriummedewerker"><i class="fa fa-check"></i>Laboratoriummedewerker</a></li>
-<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#zelfstandig-sportmasseur"><i class="fa fa-check"></i>Zelfstandig sportmasseur</a></li>
-</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#opleidingen"><i class="fa fa-check"></i>Opleidingen</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#werkervaring"><i class="fa fa-check"></i>Werkervaring</a></li>
 <li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bestuurservaring"><i class="fa fa-check"></i>Bestuurservaring</a>
 <ul>
 <li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#penningmeester"><i class="fa fa-check"></i>Penningmeester</a></li>
@@ -894,7 +889,7 @@ controleerbaar is.</p>
 </tbody>
 </table>
 <p>De exacte versie van de oorspronkelijke GitHub-repository is vastgelegd met het volgende Git-commando:</p>
-<div class="sourceCode" id="cb88"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb88-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb88-1" tabindex="-1"></a><span class="fu">git</span> rev-parse HEAD</span></code></pre></div>
+<div class="sourceCode" id="cb90"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb90-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-1" tabindex="-1"></a><span class="fu">git</span> rev-parse HEAD</span></code></pre></div>
 <p>Dit resulteerde in de volgende commit-hash:</p>
 <p><code>1255c4db3918b72af98f8bf8c1859f49585a4087</code></p>
 <p>Door de gebruikte commit-hash vast te leggen, kan dezelfde versie van de onderzoekscode later opnieuw worden geraadpleegd.</p>
@@ -904,50 +899,50 @@ controleerbaar is.</p>
 <h3>Reproductie van figuur 1<a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#reproductie-van-figuur-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>De oorspronkelijke R-scripts zijn achtereenvolgens uitgevoerd met behulp van de functie <code>source()</code>.</p>
 <p>Hierbij is bewust gekozen om de oorspronkelijke onderzoekscode niet aan te passen, zodat beoordeeld kon worden of de beschikbaar gestelde code zelfstandig functioneert.</p>
-<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-1" tabindex="-1"></a><span class="co"># Load the required packages</span></span>
-<span id="cb89-2"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb89-3"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-3" tabindex="-1"></a><span class="fu">library</span>(ggpubr)</span>
-<span id="cb89-4"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-4" tabindex="-1"></a><span class="fu">library</span>(khroma)</span>
-<span id="cb89-5"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-5" tabindex="-1"></a></span>
-<span id="cb89-6"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-6" tabindex="-1"></a><span class="co"># Execute the original H1N1 visualization script</span></span>
-<span id="cb89-7"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-7" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;H1N1.titers.R&quot;</span>)</span>
-<span id="cb89-8"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-8" tabindex="-1"></a></span>
-<span id="cb89-9"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-9" tabindex="-1"></a><span class="co"># Check whether the H1N1 plot object exists</span></span>
-<span id="cb89-10"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-10" tabindex="-1"></a><span class="fu">exists</span>(<span class="st">&quot;H1N1&quot;</span>)</span>
-<span id="cb89-11"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-11" tabindex="-1"></a></span>
-<span id="cb89-12"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-12" tabindex="-1"></a><span class="co"># Execute the original H3N2 visualization script</span></span>
-<span id="cb89-13"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-13" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;H3N2.titers.R&quot;</span>)</span>
-<span id="cb89-14"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-14" tabindex="-1"></a></span>
-<span id="cb89-15"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-15" tabindex="-1"></a><span class="co"># Check whether the H3N2 plot object exists</span></span>
-<span id="cb89-16"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-16" tabindex="-1"></a><span class="fu">exists</span>(<span class="st">&quot;H3N2&quot;</span>)</span>
-<span id="cb89-17"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-17" tabindex="-1"></a></span>
-<span id="cb89-18"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-18" tabindex="-1"></a><span class="co"># Combine the two plot objects</span></span>
-<span id="cb89-19"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-19" tabindex="-1"></a>figure_1 <span class="ot">&lt;-</span> ggpubr<span class="sc">::</span><span class="fu">ggarrange</span>(</span>
-<span id="cb89-20"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-20" tabindex="-1"></a>  H1N1,</span>
-<span id="cb89-21"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-21" tabindex="-1"></a>  H3N2,</span>
-<span id="cb89-22"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-22" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">2</span></span>
-<span id="cb89-23"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-23" tabindex="-1"></a>)</span>
-<span id="cb89-24"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-24" tabindex="-1"></a></span>
-<span id="cb89-25"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-25" tabindex="-1"></a><span class="co"># Display the reproduced figure</span></span>
-<span id="cb89-26"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb89-26" tabindex="-1"></a><span class="fu">print</span>(figure_1)</span></code></pre></div>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-1" tabindex="-1"></a><span class="co"># Load the required packages</span></span>
+<span id="cb91-2"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb91-3"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-3" tabindex="-1"></a><span class="fu">library</span>(ggpubr)</span>
+<span id="cb91-4"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-4" tabindex="-1"></a><span class="fu">library</span>(khroma)</span>
+<span id="cb91-5"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-5" tabindex="-1"></a></span>
+<span id="cb91-6"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-6" tabindex="-1"></a><span class="co"># Execute the original H1N1 visualization script</span></span>
+<span id="cb91-7"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-7" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;H1N1.titers.R&quot;</span>)</span>
+<span id="cb91-8"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-8" tabindex="-1"></a></span>
+<span id="cb91-9"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-9" tabindex="-1"></a><span class="co"># Check whether the H1N1 plot object exists</span></span>
+<span id="cb91-10"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-10" tabindex="-1"></a><span class="fu">exists</span>(<span class="st">&quot;H1N1&quot;</span>)</span>
+<span id="cb91-11"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-11" tabindex="-1"></a></span>
+<span id="cb91-12"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-12" tabindex="-1"></a><span class="co"># Execute the original H3N2 visualization script</span></span>
+<span id="cb91-13"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-13" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;H3N2.titers.R&quot;</span>)</span>
+<span id="cb91-14"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-14" tabindex="-1"></a></span>
+<span id="cb91-15"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-15" tabindex="-1"></a><span class="co"># Check whether the H3N2 plot object exists</span></span>
+<span id="cb91-16"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-16" tabindex="-1"></a><span class="fu">exists</span>(<span class="st">&quot;H3N2&quot;</span>)</span>
+<span id="cb91-17"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-17" tabindex="-1"></a></span>
+<span id="cb91-18"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-18" tabindex="-1"></a><span class="co"># Combine the two plot objects</span></span>
+<span id="cb91-19"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-19" tabindex="-1"></a>figure_1 <span class="ot">&lt;-</span> ggpubr<span class="sc">::</span><span class="fu">ggarrange</span>(</span>
+<span id="cb91-20"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-20" tabindex="-1"></a>  H1N1,</span>
+<span id="cb91-21"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-21" tabindex="-1"></a>  H3N2,</span>
+<span id="cb91-22"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-22" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">2</span></span>
+<span id="cb91-23"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-23" tabindex="-1"></a>)</span>
+<span id="cb91-24"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-24" tabindex="-1"></a></span>
+<span id="cb91-25"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-25" tabindex="-1"></a><span class="co"># Display the reproduced figure</span></span>
+<span id="cb91-26"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb91-26" tabindex="-1"></a><span class="fu">print</span>(figure_1)</span></code></pre></div>
 <p>Beide scripts zijn succesvol uitgevoerd en de samengestelde figuur kon worden gegenereerd zonder wijzigingen aan de oorspronkelijke onderzoekscode.</p>
 <p>De figuur is vervolgens geëxporteerd als PNG-bestand met een resolutie van 300 dpi.</p>
-<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-1" tabindex="-1"></a><span class="co"># Create an output directory</span></span>
-<span id="cb90-2"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-2" tabindex="-1"></a><span class="fu">dir.create</span>(</span>
-<span id="cb90-3"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-3" tabindex="-1"></a>  <span class="st">&quot;results&quot;</span>,</span>
-<span id="cb90-4"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-4" tabindex="-1"></a>  <span class="at">showWarnings =</span> <span class="cn">FALSE</span></span>
-<span id="cb90-5"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-5" tabindex="-1"></a>)</span>
-<span id="cb90-6"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-6" tabindex="-1"></a></span>
-<span id="cb90-7"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-7" tabindex="-1"></a><span class="co"># Export the reproduced figure</span></span>
-<span id="cb90-8"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-8" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggsave</span>(</span>
-<span id="cb90-9"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-9" tabindex="-1"></a>  <span class="at">filename =</span> <span class="st">&quot;results/figure_1_reproduced.png&quot;</span>,</span>
-<span id="cb90-10"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-10" tabindex="-1"></a>  <span class="at">plot =</span> figure_1,</span>
-<span id="cb90-11"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-11" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">8</span>,</span>
-<span id="cb90-12"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-12" tabindex="-1"></a>  <span class="at">height =</span> <span class="dv">10</span>,</span>
-<span id="cb90-13"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-13" tabindex="-1"></a>  <span class="at">units =</span> <span class="st">&quot;in&quot;</span>,</span>
-<span id="cb90-14"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-14" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">300</span>,</span>
-<span id="cb90-15"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-15" tabindex="-1"></a>  <span class="at">bg =</span> <span class="st">&quot;white&quot;</span></span>
-<span id="cb90-16"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb90-16" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-1" tabindex="-1"></a><span class="co"># Create an output directory</span></span>
+<span id="cb92-2"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-2" tabindex="-1"></a><span class="fu">dir.create</span>(</span>
+<span id="cb92-3"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-3" tabindex="-1"></a>  <span class="st">&quot;results&quot;</span>,</span>
+<span id="cb92-4"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-4" tabindex="-1"></a>  <span class="at">showWarnings =</span> <span class="cn">FALSE</span></span>
+<span id="cb92-5"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-5" tabindex="-1"></a>)</span>
+<span id="cb92-6"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-6" tabindex="-1"></a></span>
+<span id="cb92-7"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-7" tabindex="-1"></a><span class="co"># Export the reproduced figure</span></span>
+<span id="cb92-8"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-8" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggsave</span>(</span>
+<span id="cb92-9"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-9" tabindex="-1"></a>  <span class="at">filename =</span> <span class="st">&quot;results/figure_1_reproduced.png&quot;</span>,</span>
+<span id="cb92-10"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-10" tabindex="-1"></a>  <span class="at">plot =</span> figure_1,</span>
+<span id="cb92-11"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-11" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">8</span>,</span>
+<span id="cb92-12"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-12" tabindex="-1"></a>  <span class="at">height =</span> <span class="dv">10</span>,</span>
+<span id="cb92-13"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-13" tabindex="-1"></a>  <span class="at">units =</span> <span class="st">&quot;in&quot;</span>,</span>
+<span id="cb92-14"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-14" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">300</span>,</span>
+<span id="cb92-15"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-15" tabindex="-1"></a>  <span class="at">bg =</span> <span class="st">&quot;white&quot;</span></span>
+<span id="cb92-16"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb92-16" tabindex="-1"></a>)</span></code></pre></div>
 <p>De bovenstaande code wordt weergegeven ter documentatie van de uitgevoerde analyse. De code wordt niet opnieuw uitgevoerd tijdens het renderen van het portfolio, omdat de reproductie heeft plaatsgevonden binnen een afzonderlijk RStudio-project.</p>
 </div>
 <div id="logboek-reproduceerbaarheid" class="section level3 unnumbered hasAnchor">
@@ -963,22 +958,22 @@ controleerbaar is.</p>
 <pre class="text"><code>namespace &#39;rlang&#39; 1.1.5 is already loaded, but &gt;= 1.1.7 is required</code></pre>
 <p>Als gevolg hiervan konden ook de packages <code>ggplot2</code>, <code>rstatix</code>, <code>ggsci</code> en <code>ggpubr</code> niet succesvol worden geïnstalleerd.</p>
 <p>Om dit probleem op te lossen is de R-sessie opnieuw gestart en zijn vooraf gecompileerde binary-versies van de benodigde packages geïnstalleerd.</p>
-<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-1" tabindex="-1"></a><span class="co"># Install a compatible binary version of rlang</span></span>
-<span id="cb93-2"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-2" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
-<span id="cb93-3"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-3" tabindex="-1"></a>  <span class="st">&quot;rlang&quot;</span>,</span>
-<span id="cb93-4"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-4" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;binary&quot;</span></span>
-<span id="cb93-5"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-5" tabindex="-1"></a>)</span>
-<span id="cb93-6"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-6" tabindex="-1"></a></span>
-<span id="cb93-7"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-7" tabindex="-1"></a><span class="co"># Install ggpubr and its dependencies</span></span>
-<span id="cb93-8"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-8" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
-<span id="cb93-9"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-9" tabindex="-1"></a>  <span class="st">&quot;ggpubr&quot;</span>,</span>
-<span id="cb93-10"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-10" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;binary&quot;</span></span>
-<span id="cb93-11"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-11" tabindex="-1"></a>)</span>
-<span id="cb93-12"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-12" tabindex="-1"></a></span>
-<span id="cb93-13"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-13" tabindex="-1"></a><span class="co"># Verify that the required packages can be loaded</span></span>
-<span id="cb93-14"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-14" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb93-15"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-15" tabindex="-1"></a><span class="fu">library</span>(ggpubr)</span>
-<span id="cb93-16"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb93-16" tabindex="-1"></a><span class="fu">library</span>(khroma)</span></code></pre></div>
+<div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-1" tabindex="-1"></a><span class="co"># Install a compatible binary version of rlang</span></span>
+<span id="cb95-2"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-2" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
+<span id="cb95-3"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-3" tabindex="-1"></a>  <span class="st">&quot;rlang&quot;</span>,</span>
+<span id="cb95-4"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-4" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;binary&quot;</span></span>
+<span id="cb95-5"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-5" tabindex="-1"></a>)</span>
+<span id="cb95-6"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-6" tabindex="-1"></a></span>
+<span id="cb95-7"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-7" tabindex="-1"></a><span class="co"># Install ggpubr and its dependencies</span></span>
+<span id="cb95-8"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-8" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
+<span id="cb95-9"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-9" tabindex="-1"></a>  <span class="st">&quot;ggpubr&quot;</span>,</span>
+<span id="cb95-10"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-10" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;binary&quot;</span></span>
+<span id="cb95-11"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-11" tabindex="-1"></a>)</span>
+<span id="cb95-12"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-12" tabindex="-1"></a></span>
+<span id="cb95-13"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-13" tabindex="-1"></a><span class="co"># Verify that the required packages can be loaded</span></span>
+<span id="cb95-14"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-14" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb95-15"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-15" tabindex="-1"></a><span class="fu">library</span>(ggpubr)</span>
+<span id="cb95-16"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb95-16" tabindex="-1"></a><span class="fu">library</span>(khroma)</span></code></pre></div>
 <p>Na deze stappen waren alle benodigde packages beschikbaar. De geïnstalleerde versie van <code>rlang</code> was 1.2.0 en voldeed daarmee aan de minimale versievereisten.</p>
 <p>Het probleem is succesvol opgelost zonder wijzigingen aan de oorspronkelijke onderzoekscode.</p>
 <p>Deze fout had betrekking op de lokale softwareomgeving en was geen aangetoonde programmeerfout in de onderzoekscode.</p>
@@ -988,11 +983,11 @@ controleerbaar is.</p>
 <p>Tijdens het beoordelen van de oorspronkelijke R-code is in beide scripts een mogelijke copy-pastefout geïdentificeerd.</p>
 <p>Bij het verwerken van het object <code>all_10.0</code> wordt op meerdere plaatsen het aantal rijen van het object <code>all_10.1</code> gebruikt.</p>
 <p>De oorspronkelijke code bevat onder andere de volgende regels:</p>
-<div class="sourceCode" id="cb94"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb94-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb94-1" tabindex="-1"></a>all_10<span class="fl">.0</span><span class="sc">$</span>pair_shape <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">nrow</span>(all_10<span class="fl">.1</span>)))</span>
-<span id="cb94-2"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb94-2" tabindex="-1"></a></span>
-<span id="cb94-3"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb94-3" tabindex="-1"></a><span class="cf">for</span> (row <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(all_10<span class="fl">.1</span>)) {</span>
-<span id="cb94-4"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb94-4" tabindex="-1"></a>  <span class="co"># Original loop operations</span></span>
-<span id="cb94-5"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb94-5" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb96"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb96-1"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb96-1" tabindex="-1"></a>all_10<span class="fl">.0</span><span class="sc">$</span>pair_shape <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">nrow</span>(all_10<span class="fl">.1</span>)))</span>
+<span id="cb96-2"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb96-2" tabindex="-1"></a></span>
+<span id="cb96-3"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb96-3" tabindex="-1"></a><span class="cf">for</span> (row <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(all_10<span class="fl">.1</span>)) {</span>
+<span id="cb96-4"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb96-4" tabindex="-1"></a>  <span class="co"># Original loop operations</span></span>
+<span id="cb96-5"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#cb96-5" tabindex="-1"></a>}</span></code></pre></div>
 <p>Deze constructie kan problemen veroorzaken wanneer beide objecten een verschillend aantal rijen bevatten.</p>
 <p>Een robuustere aanpak zou zijn om bij het bepalen van het aantal rijen consequent gebruik te maken van het object dat daadwerkelijk wordt verwerkt.</p>
 <p>Tijdens de uitvoering van de oorspronkelijke scripts heeft deze mogelijke programmeerfout echter niet geleid tot een blokkerende error.</p>

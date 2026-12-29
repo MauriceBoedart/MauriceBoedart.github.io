@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Data Management | Portfolio – Data Science for Biology</title>
+  <meta name="description" content="Data Management | Portfolio – Data Science for Biology" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Data Management | Portfolio – Data Science for Biology" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Data Management | Portfolio – Data Science for Biology" />
+  
+  
+  
+
+<meta name="author" content="Maurice Boedart" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="reproducible-bioinformatics-with-docker.html"/>
+<link rel="next" href="reproducible-data-analysis.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">My Portfolio</a></li>
+<li class="portfolio-language-switch">
+  <div class="language-switch">
+    <a class="language-option" href="../index.html" lang="nl" title="Nederlandstalig portfolio">🇳🇱 NL</a>
+    <span class="language-option language-active" aria-current="true">🇬🇧 EN</span>
+  </div>
+</li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#about-this-portfolio"><i class="fa fa-check"></i>About this portfolio</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#knowledge-and-skills"><i class="fa fa-check"></i>Knowledge and skills</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#my-development"><i class="fa fa-check"></i>My development</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#portfolio-structure"><i class="fa fa-check"></i>Portfolio structure</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html"><i class="fa fa-check"></i>Curriculum Vitae</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#professional-profile"><i class="fa fa-check"></i>Professional profile</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#technical-skills"><i class="fa fa-check"></i>Technical skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#programming-and-software-development"><i class="fa fa-check"></i>Programming and software development</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#data-analysis-and-visualization"><i class="fa fa-check"></i>Data analysis and visualization</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bioinformatics"><i class="fa fa-check"></i>Bioinformatics</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#reproducible-research"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#skills-in-development"><i class="fa fa-check"></i>Skills in development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#selected-projects"><i class="fa fa-check"></i>Selected projects</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#als-variant-database-assistant"><i class="fa fa-check"></i>ALS Variant Database Assistant</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#biodatatools"><i class="fa fa-check"></i>BioDataTools</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#transcriptomic-data-analysis"><i class="fa fa-check"></i>Transcriptomic data analysis</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#automated-covid-19-reporting"><i class="fa fa-check"></i>Automated COVID-19 reporting</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#scientific-reproducibility"><i class="fa fa-check"></i>Scientific reproducibility</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#education"><i class="fa fa-check"></i>Education</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#work-experience"><i class="fa fa-check"></i>Work experience</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#board-experience"><i class="fa fa-check"></i>Board experience</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#treasurer"><i class="fa fa-check"></i>Treasurer</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#certifications"><i class="fa fa-check"></i>Certifications</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#personal-skills"><i class="fa fa-check"></i>Personal skills</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#languages"><i class="fa fa-check"></i>Languages</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html"><i class="fa fa-check"></i>Career Vision &amp; Professional Development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#professional-ambitions"><i class="fa fa-check"></i>Professional ambitions</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#my-ideal-job"><i class="fa fa-check"></i>My ideal job</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#international-and-location-independent-working-environment"><i class="fa fa-check"></i>International and location-independent working environment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#current-knowledge-and-skills"><i class="fa fa-check"></i>Current knowledge and skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#biological-and-analytical-knowledge"><i class="fa fa-check"></i>Biological and analytical knowledge</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#programming-skills"><i class="fa fa-check"></i>Programming skills</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reproducible-research-1"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#practical-experience-during-the-projecticum"><i class="fa fa-check"></i>Practical experience during the Projecticum</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#competency-assessment"><i class="fa fa-check"></i>Competency assessment</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#desired-professional-development"><i class="fa fa-check"></i>Desired professional development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#python"><i class="fa fa-check"></i>Python</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#sql-and-biological-databases"><i class="fa fa-check"></i>SQL and biological databases</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#linux-bash-and-workflow-automation"><i class="fa fa-check"></i>Linux, Bash and workflow automation</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#docker-and-containerization"><i class="fa fa-check"></i>Docker and containerization</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#software-development-and-data-engineering"><i class="fa fa-check"></i>Software development and data engineering</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#hpc-and-cloud-computing"><i class="fa fa-check"></i>HPC and cloud computing</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#artificial-intelligence-and-llm-integration"><i class="fa fa-check"></i>Artificial intelligence and LLM integration</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#personal-development-plan"><i class="fa fa-check"></i>Personal development plan</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#flexibility-of-my-development-plan"><i class="fa fa-check"></i>Flexibility of my development plan</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reflection"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#conclusion"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html"><i class="fa fa-check"></i>Reproducible Bioinformatics with Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#introduction-2"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#motivation-and-relevance-to-my-career-plans"><i class="fa fa-check"></i>Motivation and relevance to my career plans</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#learning-objectives"><i class="fa fa-check"></i>Learning objectives</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-planning"><i class="fa fa-check"></i>Original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#theoretical-background"><i class="fa fa-check"></i>Theoretical background</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#what-is-docker"><i class="fa fa-check"></i>What is Docker?</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#important-docker-concepts"><i class="fa fa-check"></i>Important Docker concepts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-in-bioinformatics"><i class="fa fa-check"></i>Docker in bioinformatics</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-bioinformatics-application"><i class="fa fa-check"></i>Selection of the bioinformatics application</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-bulk-rna-seq-project"><i class="fa fa-check"></i>Original bulk RNA-seq project</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#scope-of-the-assignment"><i class="fa fa-check"></i>Scope of the assignment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#installation-and-validation-of-docker"><i class="fa fa-check"></i>Installation and validation of Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-desktop"><i class="fa fa-check"></i>Docker Desktop</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#first-docker-container"><i class="fa fa-check"></i>First Docker container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-the-docker-image"><i class="fa fa-check"></i>Development of the Docker image</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#project-structure"><i class="fa fa-check"></i>Project structure</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-base-image"><i class="fa fa-check"></i>Selection of the base image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerfile"><i class="fa fa-check"></i>Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#explanation-of-the-dockerfile"><i class="fa fa-check"></i>Explanation of the Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerignore"><i class="fa fa-check"></i>Dockerignore</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#building-the-image"><i class="fa fa-check"></i>Building the image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#interactive-container"><i class="fa fa-check"></i>Interactive container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#validation-of-the-software-environment"><i class="fa fa-check"></i>Validation of the software environment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation"><i class="fa fa-check"></i>Package validation</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#bind-mounts"><i class="fa fa-check"></i>Bind mounts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation-results"><i class="fa fa-check"></i>Package validation results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-deseq2-validation"><i class="fa fa-check"></i>Functional DESeq2 validation</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#objective"><i class="fa fa-check"></i>Objective</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#simulation-design"><i class="fa fa-check"></i>Simulation design</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#generation-of-count-data"><i class="fa fa-check"></i>Generation of count data</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#differential-gene-expression"><i class="fa fa-check"></i>Differential Gene Expression</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#execution-within-docker"><i class="fa fa-check"></i>Execution within Docker</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-validation-results"><i class="fa fa-check"></i>Functional validation results</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#summary-of-the-analytical-results"><i class="fa fa-check"></i>Summary of the analytical results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#classification-results"><i class="fa fa-check"></i>Classification results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#volcano-plot"><i class="fa fa-check"></i>Volcano plot</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility"><i class="fa fa-check"></i>Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#method"><i class="fa fa-check"></i>Method</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility-test-results"><i class="fa fa-check"></i>Reproducibility test results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#publication-on-docker-hub"><i class="fa fa-check"></i>Publication on Docker Hub</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#distribution-of-the-docker-image"><i class="fa fa-check"></i>Distribution of the Docker image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-environment-for-bulk-rna-seq"><i class="fa fa-check"></i>Docker environment for bulk RNA-seq</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#using-the-published-image"><i class="fa fa-check"></i>Using the published image</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#problems-and-solutions"><i class="fa fa-check"></i>Problems and solutions</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#documentation-and-final-product"><i class="fa fa-check"></i>Documentation and final product</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#limitations"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-my-learning-process"><i class="fa fa-check"></i>Reflection on my learning process</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-technical-skills"><i class="fa fa-check"></i>Development of technical skills</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-the-original-planning"><i class="fa fa-check"></i>Reflection on the original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#further-professional-development"><i class="fa fa-check"></i>Further professional development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#conclusion-1"><i class="fa fa-check"></i>Conclusion</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#references"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i>Data Management</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-daur2"><i class="fa fa-check"></i>RNA-seq DAUR2</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#introduction-3"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#organization-of-project-files"><i class="fa fa-check"></i>Organization of project files</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-directory-structure"><i class="fa fa-check"></i>RNA-seq project directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-readme"><i class="fa fa-check"></i>RNA-seq project README</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository"><i class="fa fa-check"></i>Portfolio repository</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#file-organization"><i class="fa fa-check"></i>File organization</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics-1"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-directory-structure"><i class="fa fa-check"></i>Portfolio repository directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-readme"><i class="fa fa-check"></i>Portfolio repository README</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#reflection-1"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#conclusion-2"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html"><i class="fa fa-check"></i>Reproducible Data Analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#introduction-4"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#required-packages-and-data-import"><i class="fa fa-check"></i>Required packages and data import</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-inspection"><i class="fa fa-check"></i>Data inspection</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-type-correction"><i class="fa fa-check"></i>Data type correction</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#inspection-of-concentrations-and-missing-values"><i class="fa fa-check"></i>Inspection of concentrations and missing values</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-raw-measurements"><i class="fa fa-check"></i>Visualization of the raw measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#experimental-conditions-and-controls"><i class="fa fa-check"></i>Experimental conditions and controls</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#negative-control"><i class="fa fa-check"></i>Negative control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#positive-control"><i class="fa fa-check"></i>Positive control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#vehicle-control"><i class="fa fa-check"></i>Vehicle control</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#normalization-of-the-measurements"><i class="fa fa-check"></i>Normalization of the measurements</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#purpose-of-normalization"><i class="fa fa-check"></i>Purpose of normalization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-normalized-measurements"><i class="fa fa-check"></i>Visualization of the normalized measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#follow-up-research-dose-response-analysis"><i class="fa fa-check"></i>Follow-up research: dose-response analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#step-by-step-plan-for-dose-response-analysis-in-r"><i class="fa fa-check"></i>Step-by-step plan for dose-response analysis in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#conclusion-3"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html"><i class="fa fa-check"></i>Reproducibility of a Scientific Article</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-selection"><i class="fa fa-check"></i>Article selection</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-reference"><i class="fa fa-check"></i>Article reference</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#research-question"><i class="fa fa-check"></i>Research question</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#methods-and-results"><i class="fa fa-check"></i>Methods and results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-criteria"><i class="fa fa-check"></i>Transparency criteria</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-assessment"><i class="fa fa-check"></i>Transparency assessment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#interpretation-of-transparency"><i class="fa fa-check"></i>Interpretation of transparency</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#computational-reproducibility"><i class="fa fa-check"></i>Computational Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#availability-of-data-and-code"><i class="fa fa-check"></i>Availability of data and code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#description-of-the-r-code"><i class="fa fa-check"></i>Description of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#selection-of-the-figure-for-reproduction"><i class="fa fa-check"></i>Selection of the figure for reproduction</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#functionality-of-the-selected-r-scripts"><i class="fa fa-check"></i>Functionality of the selected R scripts</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#readability-of-the-r-code"><i class="fa fa-check"></i>Readability of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#software-environment"><i class="fa fa-check"></i>Software environment</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-of-figure-1"><i class="fa fa-check"></i>Reproduction of Figure 1</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproducibility-logbook"><i class="fa fa-check"></i>Reproducibility logbook</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-results"><i class="fa fa-check"></i>Reproduction results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#assessment-of-computational-reproducibility"><i class="fa fa-check"></i>Assessment of computational reproducibility</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#conclusion-4"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html"><i class="fa fa-check"></i>R package: BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#introduction-5"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-development"><i class="fa fa-check"></i>Package development</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-structure"><i class="fa fa-check"></i>Package structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#description"><i class="fa fa-check"></i>DESCRIPTION</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#namespace"><i class="fa fa-check"></i>NAMESPACE</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-functionality"><i class="fa fa-check"></i>Package functionality</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#check_missing"><i class="fa fa-check"></i>check_missing()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#remove_low_variance"><i class="fa fa-check"></i>remove_low_variance()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#summarize_groups"><i class="fa fa-check"></i>summarize_groups()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#plot_distribution"><i class="fa fa-check"></i>plot_distribution()</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#documentation"><i class="fa fa-check"></i>Documentation</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#roxygen2-documentation"><i class="fa fa-check"></i>Roxygen2 documentation</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#vignette"><i class="fa fa-check"></i>Vignette</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#quality-control"><i class="fa fa-check"></i>Quality control</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#manual-function-verification"><i class="fa fa-check"></i>Manual function verification</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#r-cmd-check"><i class="fa fa-check"></i>R CMD check</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#installation-from-github"><i class="fa fa-check"></i>Installation from GitHub</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#demonstration-of-biodatatools"><i class="fa fa-check"></i>Demonstration of BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#simulated-biological-dataset"><i class="fa fa-check"></i>Simulated biological dataset</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#missing-value-assessment"><i class="fa fa-check"></i>Missing value assessment</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#low-variance-filtering"><i class="fa fa-check"></i>Low-variance filtering</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#descriptive-statistics-per-group"><i class="fa fa-check"></i>Descriptive statistics per group</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#data-visualization"><i class="fa fa-check"></i>Data visualization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#limitations-1"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#reflection-2"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#conclusion-5"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html"><i class="fa fa-check"></i>References: Projecticum</a>
+<ul>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#introduction-6"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#references-1"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html"><i class="fa fa-check"></i>Parameterized R Markdown</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#introduction-7"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset"><i class="fa fa-check"></i>Dataset</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset-characteristics"><i class="fa fa-check"></i>Dataset characteristics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#relevant-variables"><i class="fa fa-check"></i>Relevant variables</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#exploratory-data-analysis-eda"><i class="fa fa-check"></i>Exploratory Data Analysis (EDA)</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-import"><i class="fa fa-check"></i>Data import</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#geographical-and-temporal-coverage"><i class="fa fa-check"></i>Geographical and temporal coverage</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#date-conversion"><i class="fa fa-check"></i>Date conversion</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-quality-assessment"><i class="fa fa-check"></i>Data quality assessment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#development-of-the-analysis"><i class="fa fa-check"></i>Development of the analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-data-filtering"><i class="fa fa-check"></i>Initial data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#descriptive-statistics"><i class="fa fa-check"></i>Descriptive statistics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-visualizations"><i class="fa fa-check"></i>Initial visualizations</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#parameterization"><i class="fa fa-check"></i>Parameterization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#yaml-configuration"><i class="fa fa-check"></i>YAML configuration</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-data-filtering"><i class="fa fa-check"></i>Dynamic data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation-of-empty-datasets"><i class="fa fa-check"></i>Validation of empty datasets</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-report-subtitles"><i class="fa fa-check"></i>Dynamic report subtitles</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#visualization"><i class="fa fa-check"></i>Visualization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#non-consecutive-reporting-periods"><i class="fa fa-check"></i>Non-consecutive reporting periods</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-cases"><i class="fa fa-check"></i>COVID-19 cases</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-deaths"><i class="fa fa-check"></i>COVID-19 deaths</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#automated-reporting"><i class="fa fa-check"></i>Automated reporting</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-january-through-march-2021"><i class="fa fa-check"></i>Netherlands – January through March 2021</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#germany-april-through-june-2020"><i class="fa fa-check"></i>Germany – April through June 2020</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#italy-july-through-september-2022"><i class="fa fa-check"></i>Italy – July through September 2022</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-non-consecutive-months"><i class="fa fa-check"></i>Netherlands – Non-consecutive months</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#report-gallery"><i class="fa fa-check"></i>Report gallery</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation"><i class="fa fa-check"></i>Validation</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#limitations-2"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#reflection-3"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#conclusion-6"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Portfolio – Data Science for Biology</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="data-management" class="section level1 unnumbered hasAnchor">
+<h1>Data Management<a href="data-management.html#data-management" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="rna-seq-daur2" class="section level2 unnumbered hasAnchor">
+<h2>RNA-seq DAUR2<a href="data-management.html#rna-seq-daur2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="introduction-3" class="section level3 unnumbered hasAnchor">
+<h3>Introduction<a href="data-management.html#introduction-3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>For the formative single-cell RNA sequencing assignment within the DAUR2 module, I applied the principles of Guerrilla Analytics to the organization of research data, analysis code and generated results.</p>
+<p>The objective of the original project was to investigate cellular heterogeneity and identify different immune cell types based on gene expression profiles.</p>
+<p>The analysis was conducted within the computational server environment of HU University of Applied Sciences.</p>
+<p>This portfolio assignment focuses on organizing and documenting the project files rather than rerunning the original biological analysis.</p>
+</div>
+<div id="organization-of-project-files" class="section level3 unnumbered hasAnchor">
+<h3>Organization of project files<a href="data-management.html#organization-of-project-files" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Within the RNA-seq project, a distinction is made between original input files, processed data, analysis code and generated results.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Directory or file</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>R/</code></td>
+<td align="left">R Markdown file containing the single-cell RNA-seq analysis</td>
+</tr>
+<tr class="even">
+<td align="left"><code>data-raw/</code></td>
+<td align="left">Original input files for the project</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>data-raw/Data010/</code></td>
+<td align="left">Raw paired-end FASTQ files</td>
+</tr>
+<tr class="even">
+<td align="left"><code>data-raw/Data020/</code></td>
+<td align="left">Cell Ranger output containing the count matrix, barcodes and features</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>data/</code></td>
+<td align="left">Processed data, including the filtered Seurat object</td>
+</tr>
+<tr class="even">
+<td align="left"><code>results/</code></td>
+<td align="left">Generated analytical results</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>results/fastqc_output/</code></td>
+<td align="left">FastQC quality control reports</td>
+</tr>
+<tr class="even">
+<td align="left"><code>results/figures/</code></td>
+<td align="left">Visualizations, including a UMAP and volcano plot</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>README.txt</code></td>
+<td align="left">Project documentation</td>
+</tr>
+<tr class="even">
+<td align="left"><code>daur2_rnaseq_project.Rproj</code></td>
+<td align="left">RStudio project file</td>
+</tr>
+</tbody>
+</table>
+<p>The Cell Ranger output consists of previously processed sequencing data. Within the project structure, these files are treated as the original input for subsequent analysis in R.</p>
+<p>By storing input files separately from processed data and results, it remains clear which files serve as the starting point for the analysis.</p>
+</div>
+<div id="application-of-guerrilla-analytics" class="section level3 unnumbered hasAnchor">
+<h3>Application of Guerrilla Analytics<a href="data-management.html#application-of-guerrilla-analytics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Several principles of Guerrilla Analytics were applied when organizing the RNA-seq project.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Principle</th>
+<th align="left">Application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Separation of original and processed data</td>
+<td align="left">Input files are stored in <code>data-raw/</code>, while processed data are stored in <code>data/</code>.</td>
+</tr>
+<tr class="even">
+<td align="left">Logical organization of datasets</td>
+<td align="left">Different datasets are organized into numbered subdirectories.</td>
+</tr>
+<tr class="odd">
+<td align="left">Dataset documentation</td>
+<td align="left">Data directories contain separate README files.</td>
+</tr>
+<tr class="even">
+<td align="left">Separation of code and results</td>
+<td align="left">Analysis code is stored in <code>R/</code>, and results are stored in <code>results/</code>.</td>
+</tr>
+<tr class="odd">
+<td align="left">Descriptive file names</td>
+<td align="left">File names indicate the content or purpose of each file.</td>
+</tr>
+<tr class="even">
+<td align="left">Relative file paths</td>
+<td align="left">The project uses <code>here::here()</code> to access the project structure.</td>
+</tr>
+<tr class="odd">
+<td align="left">Preservation of original data</td>
+<td align="left">Original input files are not manually modified.</td>
+</tr>
+</tbody>
+</table>
+<p>This organization supports the accessibility, maintainability and reproducibility of the project.</p>
+</div>
+<div id="rna-seq-project-directory-structure" class="section level3 unnumbered hasAnchor">
+<h3>RNA-seq project directory structure<a href="data-management.html#rna-seq-project-directory-structure" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The directory structure of the original project was visualized using the <code>dir_tree()</code> function from the <code>fs</code> R package.</p>
+<p>The <code>here()</code> function from the <code>here</code> R package is used to identify the root directory of the R project.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="data-management.html#cb27-1" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_tree</span>(</span>
+<span id="cb27-2"><a href="data-management.html#cb27-2" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>()</span>
+<span id="cb27-3"><a href="data-management.html#cb27-3" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:datamanagement-rnaseq-tree"></span>
+<img src="Images/dir_tree_rna-seq.png" alt="Directory structure of the single-cell RNA-seq project on the HU server." width="75%" />
+<p class="caption">
+Figure 2: Directory structure of the single-cell RNA-seq project on the HU server.
+</p>
+</div>
+<p>The directory structure demonstrates the separation of original input files, processed data, analysis code and results.</p>
+</div>
+<div id="rna-seq-project-readme" class="section level3 unnumbered hasAnchor">
+<h3>RNA-seq project README<a href="data-management.html#rna-seq-project-readme" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A README file was created for the RNA-seq project to describe the research objective, analytical methodology and organization of the project files.</p>
+<p>Additionally, the README contains information about the different datasets and the principles of reproducible research.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:datamanagement-rnaseq-readme"></span>
+<img src="Images/README_scRNA-seq.png" alt="README file of the single-cell RNA-seq project." width="100%" />
+<p class="caption">
+Figure 3: README file of the single-cell RNA-seq project.
+</p>
+</div>
+<p>The README supports the transferability of the project by helping other users understand the purpose of the different files and directories.</p>
+<p>The documentation describes the intended analytical workflow. The complete reproducibility of this original workflow was not retested as part of this portfolio assignment.</p>
+</div>
+</div>
+<div id="portfolio-repository" class="section level2 unnumbered hasAnchor">
+<h2>Portfolio repository<a href="data-management.html#portfolio-repository" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>I also applied the principles of Guerrilla Analytics to my own portfolio repository.</p>
+<p>My portfolio was developed using R Markdown and Bookdown. The individual portfolio assignments are stored in separate, numbered R Markdown files. This keeps the content organized and allows individual chapters to be maintained and extended independently.</p>
+<div id="file-organization" class="section level3 unnumbered hasAnchor">
+<h3>File organization<a href="data-management.html#file-organization" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Within the repository, a distinction is made between source files, research data, analysis code, documentation and generated results.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Directory or file</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>index.Rmd</code></td>
+<td align="left">Portfolio homepage</td>
+</tr>
+<tr class="even">
+<td align="left"><code>01-</code> through <code>09-</code></td>
+<td align="left">Individual portfolio chapters</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>Data/</code></td>
+<td align="left">Research data for the toxicological analysis</td>
+</tr>
+<tr class="even">
+<td align="left"><code>Images/</code></td>
+<td align="left">Images, screenshots and scientific figures</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>Images/generated/</code></td>
+<td align="left">Automatically generated figures from knitr</td>
+</tr>
+<tr class="even">
+<td align="left"><code>COVID-19/</code></td>
+<td align="left">Parameterized analysis and reports</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>Docker/</code></td>
+<td align="left">Containerization project containing separate scripts, documentation and results</td>
+</tr>
+<tr class="even">
+<td align="left"><code>_book/</code></td>
+<td align="left">Generated Bookdown website</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>_bookdown_files/</code></td>
+<td align="left">Supporting Bookdown working files</td>
+</tr>
+<tr class="even">
+<td align="left"><code>references.bib</code></td>
+<td align="left">Bibliographic information</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>en/</code></td>
+<td align="left">English Bookdown source files and configuration</td>
+</tr>
+<tr class="even">
+<td align="left"><code>render_portfolio.R</code></td>
+<td align="left">Automated bilingual rendering procedure</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>generate_repository_tree.R</code></td>
+<td align="left">Automated repository structure visualization</td>
+</tr>
+<tr class="even">
+<td align="left"><code>_book_bilingual/</code></td>
+<td align="left">Generated bilingual Bookdown website</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>_bookdown.yml</code></td>
+<td align="left">Bookdown configuration</td>
+</tr>
+<tr class="even">
+<td align="left"><code>_output.yml</code></td>
+<td align="left">Output format configuration</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>style.css</code></td>
+<td align="left">Portfolio styling</td>
+</tr>
+<tr class="even">
+<td align="left"><code>README.md</code></td>
+<td align="left">Repository documentation</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="application-of-guerrilla-analytics-1" class="section level3 unnumbered hasAnchor">
+<h3>Application of Guerrilla Analytics<a href="data-management.html#application-of-guerrilla-analytics-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Several principles of Guerrilla Analytics were applied when organizing my portfolio.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Principle</th>
+<th align="left">Application within the portfolio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Logical directory structure</td>
+<td align="left">Files are grouped according to their purpose and project component.</td>
+</tr>
+<tr class="even">
+<td align="left">Separation of data and results</td>
+<td align="left">Original data and generated results are stored separately.</td>
+</tr>
+<tr class="odd">
+<td align="left">Descriptive file names</td>
+<td align="left">Files have descriptive names that indicate their content.</td>
+</tr>
+<tr class="even">
+<td align="left">Relative file paths</td>
+<td align="left">Files are accessed through the project structure.</td>
+</tr>
+<tr class="odd">
+<td align="left">Documentation</td>
+<td align="left">README files describe the content, structure and execution of projects.</td>
+</tr>
+<tr class="even">
+<td align="left">Version control</td>
+<td align="left">Changes to source files are managed using Git and GitHub.</td>
+</tr>
+<tr class="odd">
+<td align="left">Reproducibility</td>
+<td align="left">Analysis code, configuration files and relevant research data are kept available.</td>
+</tr>
+</tbody>
+</table>
+<p>The application of these principles has expanded throughout the development of the portfolio. New project components, such as the Docker workflow and parameterized COVID-19 reports, have been organized into separate project directories.</p>
+<p>This allows these components to be maintained independently of the other portfolio chapters.</p>
+</div>
+<div id="portfolio-repository-directory-structure" class="section level3 unnumbered hasAnchor">
+<h3>Portfolio repository directory structure<a href="data-management.html#portfolio-repository-directory-structure" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The directory structure of my portfolio repository was visualized using the <code>dir_tree()</code> function from the <code>fs</code> R package.</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="data-management.html#cb28-1" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_tree</span>(</span>
+<span id="cb28-2"><a href="data-management.html#cb28-2" tabindex="-1"></a>  <span class="at">path =</span> <span class="st">&quot;.&quot;</span>,</span>
+<span id="cb28-3"><a href="data-management.html#cb28-3" tabindex="-1"></a>  <span class="at">recurse =</span> <span class="dv">2</span>,</span>
+<span id="cb28-4"><a href="data-management.html#cb28-4" tabindex="-1"></a>  <span class="at">all =</span> <span class="cn">FALSE</span></span>
+<span id="cb28-5"><a href="data-management.html#cb28-5" tabindex="-1"></a>)</span></code></pre></div>
+<div id="screenshot-of-the-directory-structure" class="section level4 unnumbered hasAnchor">
+<h4>Screenshot of the directory structure<a href="data-management.html#screenshot-of-the-directory-structure" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>The following image shows part of the output from <code>fs::dir_tree()</code> in the RStudio console as evidence of the application of Guerrilla Analytics within my portfolio.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:datamanagement-tree-screenshot"></span>
+<img src="Images/dir_tree_portfolio_screenshot.png" alt="Screenshot of the directory structure in the RStudio console." width="100%" />
+<p class="caption">
+Figure 4: Screenshot of the directory structure in the RStudio console.
+</p>
+</div>
+</div>
+<div id="automatically-generated-directory-structure" class="section level4 unnumbered hasAnchor">
+<h4>Automatically generated directory structure<a href="data-management.html#automatically-generated-directory-structure" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Throughout the development of my portfolio, the repository has expanded considerably. As a result, the output of <code>fs::dir_tree()</code> became too extensive to display clearly and completely in a single conventional screenshot.</p>
+<p>Using multiple screenshots would also reduce the coherence of the directory structure and make the documentation more difficult to maintain.</p>
+<p>Therefore, in addition to the original screenshot, I chose to automatically convert the output of <code>fs::dir_tree()</code> into a high-resolution image using the <code>ragg</code> R package. The depth of the directory structure is limited using <code>recurse = 2</code>, and hidden files are excluded.</p>
+<p>For this purpose, I developed the script <code>generate_repository_tree.R</code>.</p>
+<p>This script can be executed again whenever the repository structure changes:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="data-management.html#cb29-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;generate_repository_tree.R&quot;</span>)</span></code></pre></div>
+<p>This approach offers several advantages:</p>
+<ul>
+<li>The directory structure is displayed in a single image.</li>
+<li>The image resolution is independent of the available screen space in RStudio.</li>
+<li>The documentation can be updated automatically.</li>
+<li>The image is consistent with the visual design of the portfolio.</li>
+<li>The generation of the documentation is reproducible.</li>
+</ul>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:datamanagement-portfolio-tree"></span>
+<img src="Images/dir_tree_portfolio.png" alt="Directory structure of the portfolio repository, automatically generated using fs::dir_tree() and ragg." width="100%" />
+<p class="caption">
+Figure 5: Directory structure of the portfolio repository, automatically generated using fs::dir_tree() and ragg.
+</p>
+</div>
+</div>
+</div>
+<div id="portfolio-repository-readme" class="section level3 unnumbered hasAnchor">
+<h3>Portfolio repository README<a href="data-management.html#portfolio-repository-readme" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The README file documents the content, directory structure, technologies, separate software products and reproducibility of my portfolio.</p>
+<p>This helps other users and lecturers understand how the repository is organized and how the portfolio can be regenerated.</p>
+<div id="screenshot-of-the-readme" class="section level4 unnumbered hasAnchor">
+<h4>Screenshot of the README<a href="data-management.html#screenshot-of-the-readme" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>The following image shows part of the README file as evidence of the documentation of my portfolio repository.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:datamanagement-readme-screenshot"></span>
+<img src="Images/README_portfolio.png" alt="Screenshot of the README file of the portfolio repository." width="100%" />
+<p class="caption">
+Figure 6: Screenshot of the README file of the portfolio repository.
+</p>
+</div>
+</div>
+<div id="dynamic-display-of-the-complete-readme" class="section level4 unnumbered hasAnchor">
+<h4>Dynamic display of the complete README<a href="data-management.html#dynamic-display-of-the-complete-readme" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>As my portfolio expanded, the README file also became considerably longer. Consequently, its complete content could no longer be displayed clearly in a single conventional screenshot.</p>
+<p>Including multiple screenshots would make the portfolio unnecessarily long. Furthermore, these images would need to be manually replaced whenever the documentation changes.</p>
+<p>Therefore, in addition to the original screenshot, I chose to dynamically import and display the complete README within a collapsible section.</p>
+<p>This approach offers several advantages:</p>
+<ul>
+<li>The complete documentation remains available.</li>
+<li>Text and tables remain readable.</li>
+<li>Hyperlinks remain accessible.</li>
+<li>The content is automatically updated during rendering.</li>
+<li>The amount of visible information remains manageable.</li>
+<li>No separate copy of the README needs to be maintained manually.</li>
+</ul>
+<details class="readme-preview">
+<summary>View the complete README.md</summary>
+<div class="readme-content">
+<h1 id="data-science-for-biology--portfolio">Data Science for Biology –
+Portfolio</h1>
+<p><strong>Author:</strong> Maurice Boedart<br />
+<strong>Degree:</strong> Biology and Medical Laboratory Research<br />
+<strong>Specialization:</strong> Data Science for Biology<br />
+<strong>Institution:</strong> HU University of Applied Sciences<br />
+<strong>Academic year:</strong> 2026–2027</p>
+<h2 id="project-description">Project description</h2>
+<p>This repository contains my portfolio for the Workflows course within
+the Data Science for Biology specialization.</p>
+<p>The portfolio documents my development in biological data analysis,
+bioinformatics, data engineering, software development and reproducible
+scientific research.</p>
+<p>The portfolio is developed using R Markdown and Bookdown and is
+published through GitHub Pages.</p>
+<p>The portfolio is available in Dutch and English. Both language
+versions share the same research data, supporting resources,
+bibliography and visual styling.</p>
+<h2 id="online-portfolio">Online portfolio</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Language</th>
+<th align="left">Website</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Dutch</td>
+<td align="left"><a
+href="https://mauriceboedart.github.io/">Nederlandstalig
+portfolio</a></td>
+</tr>
+<tr>
+<td align="left">English</td>
+<td align="left"><a href="https://mauriceboedart.github.io/en/">English
+portfolio</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="portfolio-chapters">Portfolio chapters</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Chapter</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Introduction</td>
+<td align="left">Personal background, interests, skills and learning
+objectives</td>
+</tr>
+<tr>
+<td align="left">Curriculum Vitae</td>
+<td align="left">Education, professional experience, projects and
+technical skills</td>
+</tr>
+<tr>
+<td align="left">Career Development</td>
+<td align="left">Professional ambitions and personal development
+plan</td>
+</tr>
+<tr>
+<td align="left">Docker Workflow</td>
+<td align="left">Development and validation of a reproducible
+bioinformatics environment</td>
+</tr>
+<tr>
+<td align="left">Data Management</td>
+<td align="left">Application of Guerrilla Analytics principles</td>
+</tr>
+<tr>
+<td align="left">Reproducible Science</td>
+<td align="left">Reproducible analysis of toxicological C. elegans
+data</td>
+</tr>
+<tr>
+<td align="left">Article Reproducibility</td>
+<td align="left">Assessment and reproduction of published scientific
+research</td>
+</tr>
+<tr>
+<td align="left">R Package</td>
+<td align="left">Development and documentation of BioDataTools</td>
+</tr>
+<tr>
+<td align="left">References</td>
+<td align="left">Scientific background of the Projecticum</td>
+</tr>
+<tr>
+<td align="left">Parameterized R Markdown</td>
+<td align="left">Automated COVID-19 reporting</td>
+</tr>
+</tbody>
+</table>
+<h2 id="repository-structure">Repository structure</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Directory or file</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>index.Rmd</code></td>
+<td align="left">Dutch portfolio homepage</td>
+</tr>
+<tr>
+<td align="left"><code>01-*.Rmd</code> to <code>09-*.Rmd</code></td>
+<td align="left">Dutch portfolio chapters</td>
+</tr>
+<tr>
+<td align="left"><code>en/</code></td>
+<td align="left">English Bookdown source files and configuration</td>
+</tr>
+<tr>
+<td align="left"><code>COVID-19/</code></td>
+<td align="left">Parameterized COVID-19 analysis and reporting</td>
+</tr>
+<tr>
+<td align="left"><code>COVID-19/data/</code></td>
+<td align="left">Original COVID-19 dataset</td>
+</tr>
+<tr>
+<td align="left"><code>COVID-19/reports/</code></td>
+<td align="left">Analysis script, report source and generated
+reports</td>
+</tr>
+<tr>
+<td align="left"><code>Data/</code></td>
+<td align="left">Research data for the toxicological analysis</td>
+</tr>
+<tr>
+<td align="left"><code>Docker/</code></td>
+<td align="left">Containerization project for bulk RNA-seq</td>
+</tr>
+<tr>
+<td align="left"><code>Docker/analysis/</code></td>
+<td align="left">Original RNA-seq analysis used to identify software
+dependencies</td>
+</tr>
+<tr>
+<td align="left"><code>Docker/tests/</code></td>
+<td align="left">Package validation and functional DESeq2 validation
+scripts</td>
+</tr>
+<tr>
+<td align="left"><code>Docker/results/</code></td>
+<td align="left">Simulated data, validation results and
+visualizations</td>
+</tr>
+<tr>
+<td align="left"><code>Images/</code></td>
+<td align="left">Screenshots and supporting images</td>
+</tr>
+<tr>
+<td align="left"><code>Images/article-reproducibility/</code></td>
+<td align="left">Reproduced scientific figure</td>
+</tr>
+<tr>
+<td align="left"><code>Images/generated/</code></td>
+<td align="left">Figures generated during conventional R Markdown
+rendering</td>
+</tr>
+<tr>
+<td align="left"><code>_book/</code></td>
+<td align="left">Output of conventional Bookdown rendering</td>
+</tr>
+<tr>
+<td align="left"><code>_book_bilingual/</code></td>
+<td align="left">Generated bilingual Bookdown website</td>
+</tr>
+<tr>
+<td align="left"><code>_bookdown.yml</code></td>
+<td align="left">Dutch Bookdown configuration</td>
+</tr>
+<tr>
+<td align="left"><code>_output.yml</code></td>
+<td align="left">Dutch output format configuration</td>
+</tr>
+<tr>
+<td align="left"><code>en/_bookdown.yml</code></td>
+<td align="left">English Bookdown configuration</td>
+</tr>
+<tr>
+<td align="left"><code>en/_output.yml</code></td>
+<td align="left">English output format configuration</td>
+</tr>
+<tr>
+<td align="left"><code>references.bib</code></td>
+<td align="left">Shared scientific bibliography</td>
+</tr>
+<tr>
+<td align="left"><code>style.css</code></td>
+<td align="left">Shared portfolio styling</td>
+</tr>
+<tr>
+<td align="left"><code>render_portfolio.R</code></td>
+<td align="left">Automated bilingual rendering script</td>
+</tr>
+<tr>
+<td align="left"><code>generate_repository_tree.R</code></td>
+<td align="left">Script for visualizing the repository structure</td>
+</tr>
+<tr>
+<td align="left"><code>README.md</code></td>
+<td align="left">Repository documentation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bilingual-architecture">Bilingual architecture</h2>
+<p>The Dutch and English versions are maintained as separate sets of R
+Markdown source files.</p>
+<p>The Dutch chapters are stored in the repository root, while the
+English chapters are stored in the <code>en/</code> directory.</p>
+<p>Both language versions use shared resources:</p>
+<ul>
+<li>Research datasets</li>
+<li>Images and screenshots</li>
+<li>Docker documentation and validation results</li>
+<li>COVID-19 reports</li>
+<li>Bibliographic references</li>
+<li>CSS styling</li>
+<li>Repository documentation</li>
+</ul>
+<p>During rendering, the required resources are copied to isolated
+temporary build environments. Each language version is rendered
+independently to prevent generated figures and intermediate files from
+interfering with the other version.</p>
+<p>The resulting websites are subsequently combined into a single
+publication directory.</p>
+<h2 id="technologies">Technologies</h2>
+<h3 id="programming-and-data-analysis">Programming and data
+analysis</h3>
+<ul>
+<li>R</li>
+<li>RStudio</li>
+<li>tidyverse</li>
+<li>ggplot2</li>
+<li>readxl</li>
+<li>Bioconductor</li>
+<li>DESeq2</li>
+<li>Statistical analysis</li>
+</ul>
+<h3 id="reproducible-research">Reproducible research</h3>
+<ul>
+<li>R Markdown</li>
+<li>Bookdown</li>
+<li>knitr</li>
+<li>Parameterized reporting</li>
+<li>Pandoc</li>
+<li>Bibliographic references</li>
+</ul>
+<h3 id="software-development-and-data-engineering">Software development
+and data engineering</h3>
+<ul>
+<li>Git and GitHub</li>
+<li>GitHub Pages</li>
+<li>R package development</li>
+<li>Docker</li>
+<li>Docker Hub</li>
+<li>Linux and Bash</li>
+</ul>
+<h2 id="independent-software-products">Independent software
+products</h2>
+<h3 id="biodatatools">BioDataTools</h3>
+<p>BioDataTools is a custom R package for biological data analysis,
+quality control, descriptive statistics and data visualization.</p>
+<p>The package includes four documented functions and a vignette
+demonstrating its functionality using simulated biological data.</p>
+<p>The package is maintained in a separate GitHub repository:</p>
+<p><a
+href="https://github.com/MauriceBoedart/R-package-portfolio">https://github.com/MauriceBoedart/R-package-portfolio</a></p>
+<p>Installation:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="reproducible-bioinformatics-with-docker.html#cb1-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(</span>
+<span id="cb1-2"><a href="data-management.html#cb1-2" tabindex="-1"></a>  <span class="st">&quot;MauriceBoedart/R-package-portfolio&quot;</span>,</span>
+<span id="cb1-3"><a href="data-management.html#cb1-3" tabindex="-1"></a>  <span class="at">build_vignettes =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-4"><a href="data-management.html#cb1-4" tabindex="-1"></a>  <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span></span>
+<span id="cb1-5"><a href="data-management.html#cb1-5" tabindex="-1"></a>)</span></code></pre></div>
+<h3 id="dockerized-bulk-rna-seq-environment">Dockerized Bulk RNA-seq
+Environment</h3>
+<p>For the independent portfolio assignment, a Docker image was
+developed based on the software dependencies of a previously conducted
+bulk RNA-seq project.</p>
+<p>The environment was validated by loading all required R packages and
+performing a simulated DESeq2 analysis.</p>
+<p>The Docker image is publicly available at:</p>
+<p><a
+href="https://hub.docker.com/r/mauriceboedart/bulk-rnaseq">https://hub.docker.com/r/mauriceboedart/bulk-rnaseq</a></p>
+<p>The image can be retrieved using:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="reproducible-bioinformatics-with-docker.html#cb2-1" tabindex="-1"></a><span class="ex">docker</span> pull mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>The corresponding Dockerfile, validation scripts, results and
+documentation are available in the <code>Docker/</code> directory.</p>
+<h2 id="reproducibility">Reproducibility</h2>
+<h3 id="software-requirements">Software requirements</h3>
+<p>The portfolio was developed using R 4.4.3 and RStudio on Windows.</p>
+<p>Rendering requires a working R installation, Pandoc and the R
+packages used throughout the portfolio.</p>
+<p>The main rendering dependencies include:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="reproducible-bioinformatics-with-docker.html#cb3-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(</span>
+<span id="cb3-2"><a href="data-management.html#cb3-2" tabindex="-1"></a>  <span class="st">&quot;bookdown&quot;</span>,</span>
+<span id="cb3-3"><a href="data-management.html#cb3-3" tabindex="-1"></a>  <span class="st">&quot;rmarkdown&quot;</span>,</span>
+<span id="cb3-4"><a href="data-management.html#cb3-4" tabindex="-1"></a>  <span class="st">&quot;knitr&quot;</span>,</span>
+<span id="cb3-5"><a href="data-management.html#cb3-5" tabindex="-1"></a>  <span class="st">&quot;tidyverse&quot;</span>,</span>
+<span id="cb3-6"><a href="data-management.html#cb3-6" tabindex="-1"></a>  <span class="st">&quot;readxl&quot;</span>,</span>
+<span id="cb3-7"><a href="data-management.html#cb3-7" tabindex="-1"></a>  <span class="st">&quot;devtools&quot;</span></span>
+<span id="cb3-8"><a href="data-management.html#cb3-8" tabindex="-1"></a>))</span></code></pre></div>
+<p>BioDataTools must also be installed before rendering the package
+demonstration chapter.</p>
+<p>The <code>fs</code> and <code>ragg</code> packages are required when
+regenerating the repository structure visualization:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="data-management.html#cb4-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;fs&quot;</span>, <span class="st">&quot;ragg&quot;</span>))</span></code></pre></div>
+<h3 id="rendering-the-bilingual-portfolio">Rendering the bilingual
+portfolio</h3>
+<p>Open the repository as an RStudio project or set the working
+directory to the repository root.</p>
+<p>Execute:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="reproducible-bioinformatics-with-docker.html#cb5-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;render_portfolio.R&quot;</span>)</span></code></pre></div>
+<p>The script performs the following operations:</p>
+<ol style="list-style-type: decimal">
+<li>Creates isolated temporary build environments.</li>
+<li>Copies the required source files and shared resources.</li>
+<li>Excludes temporary Excel lock files.</li>
+<li>Renders the Dutch Bookdown website.</li>
+<li>Renders the English Bookdown website.</li>
+<li>Combines both websites into a single publication directory.</li>
+<li>Verifies the presence of both homepages and the
+<code>.nojekyll</code> file.</li>
+<li>Removes temporary build files.</li>
+</ol>
+<p>The generated website is stored in:</p>
+<pre class="text"><code>_book_bilingual/
+├── index.html
+├── Dutch portfolio chapters
+├── Shared publication resources
+├── en/
+│   ├── index.html
+│   ├── English portfolio chapters
+│   └── Publication resources
+└── .nojekyll</code></pre>
+<p>The Dutch portfolio can be opened locally using:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="reproducible-bioinformatics-with-docker.html#cb7-1" tabindex="-1"></a><span class="fu">browseURL</span>(<span class="st">&quot;_book_bilingual/index.html&quot;</span>)</span></code></pre></div>
+<p>The English portfolio can be opened using:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="reproducible-bioinformatics-with-docker.html#cb8-1" tabindex="-1"></a><span class="fu">browseURL</span>(<span class="st">&quot;_book_bilingual/en/index.html&quot;</span>)</span></code></pre></div>
+<p>The rendering script prevents accidental overwriting of an existing
+output directory. Before rendering again, the previous
+<code>_book_bilingual/</code> directory must be renamed or removed.</p>
+<h3 id="supporting-analyses">Supporting analyses</h3>
+<p>The Docker validation analyses, reproduction of the published
+scientific figure and parameterized COVID-19 reports are performed
+separately from the regular Bookdown rendering procedure.</p>
+<p>The corresponding source files, generated results and documentation
+are included in their respective project directories.</p>
+<h3 id="updating-the-repository-visualization">Updating the repository
+visualization</h3>
+<p>The repository structure visualization can be regenerated by
+executing:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="reproducible-bioinformatics-with-docker.html#cb9-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;generate_repository_tree.R&quot;</span>)</span></code></pre></div>
+<p>The generated image is stored at:</p>
+<p><code>Images/dir_tree_portfolio.png</code></p>
+<h2 id="data-management">Data management</h2>
+<p>The repository is organized according to the principles of Guerrilla
+Analytics.</p>
+<p>The following principles are applied:</p>
+<ul>
+<li>Files are grouped logically according to their purpose.</li>
+<li>Original research data are separated from generated results.</li>
+<li>Analysis code, research data and outputs are organized separately
+where possible.</li>
+<li>Files and directories have descriptive names.</li>
+<li>Relative file paths are used where appropriate.</li>
+<li>Individual project components are documented.</li>
+<li>Source files and modifications are managed using version
+control.</li>
+<li>Generated websites are stored separately from source files.</li>
+<li>Shared resources are maintained centrally to reduce unnecessary
+duplication.</li>
+</ul>
+<p>This approach supports the accessibility, maintainability and
+reproducibility of the portfolio.</p>
+<h2 id="publication">Publication</h2>
+<p>The portfolio is developed using Bookdown and published through
+GitHub Pages.</p>
+<p>The source repository and the repository containing the generated
+website are maintained separately.</p>
+<p>The bilingual publication directory is generated using
+<code>render_portfolio.R</code>.</p>
+<p>Its contents form the deployable GitHub Pages website.</p>
+<p>The <code>.nojekyll</code> file is included to prevent Jekyll from
+processing the generated Bookdown website.</p>
+<h2 id="author">Author</h2>
+<p>Maurice Boedart</p>
+<p>Life Sciences student at HU University of Applied Sciences,
+specializing in Data Science for Biology, with professional interests in
+bioinformatics and data engineering.</p>
+</div>
+</details>
+<p>By importing the README directly from its original source file, inconsistencies between the portfolio documentation and the README file in the repository are prevented.</p>
+</div>
+</div>
+<div id="reflection-1" class="section level3 unnumbered hasAnchor">
+<h3>Reflection<a href="data-management.html#reflection-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>During the development of my portfolio, I experienced how a well-organized directory structure becomes increasingly important as a project grows.</p>
+<p>By organizing files logically and documenting individual project components, analyses and software can be more easily located, maintained and reused.</p>
+<p>The application of Guerrilla Analytics therefore supports not only the data management of my portfolio but also my further development in reproducible research, bioinformatics and data engineering.</p>
+<p>However, while documenting my portfolio, I noticed that conventional screenshots became less suitable as the repository and README file increased in size. Using multiple screenshots reduced readability and made maintaining the documentation more time-consuming.</p>
+<p>Although screenshots are part of the original assignment, I therefore explored additional solutions that better align with the principles of reproducible research and Guerrilla Analytics.</p>
+<p>By automatically visualizing the directory structure and dynamically importing the README, I developed a documentation method that retains the original source files as the central reference. This reduces unnecessary duplication of information and allows the documentation to be kept up to date more easily.</p>
+<p>The original screenshots have been retained as evidence for the assignment. The additional methods improve the readability, maintainability and reproducibility of my portfolio.</p>
+</div>
+<div id="conclusion-2" class="section level3 unnumbered hasAnchor">
+<h3>Conclusion<a href="data-management.html#conclusion-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The principles of Guerrilla Analytics were applied to both the organization of the RNA-seq project and the structure of my portfolio repository.</p>
+<p>By using descriptive file names, separate project directories, documentation and version control, a well-organized foundation is established for reproducible and maintainable data analysis.</p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="reproducible-bioinformatics-with-docker.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="reproducible-data-analysis.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

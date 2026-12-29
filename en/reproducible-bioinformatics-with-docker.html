@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Reproducible Bioinformatics with Docker | Portfolio – Data Science for Biology</title>
+  <meta name="description" content="Reproducible Bioinformatics with Docker | Portfolio – Data Science for Biology" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Reproducible Bioinformatics with Docker | Portfolio – Data Science for Biology" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reproducible Bioinformatics with Docker | Portfolio – Data Science for Biology" />
+  
+  
+  
+
+<meta name="author" content="Maurice Boedart" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="career-vision-professional-development.html"/>
+<link rel="next" href="data-management.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">My Portfolio</a></li>
+<li class="portfolio-language-switch">
+  <div class="language-switch">
+    <a class="language-option" href="../index.html" lang="nl" title="Nederlandstalig portfolio">🇳🇱 NL</a>
+    <span class="language-option language-active" aria-current="true">🇬🇧 EN</span>
+  </div>
+</li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#about-this-portfolio"><i class="fa fa-check"></i>About this portfolio</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#knowledge-and-skills"><i class="fa fa-check"></i>Knowledge and skills</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#my-development"><i class="fa fa-check"></i>My development</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#portfolio-structure"><i class="fa fa-check"></i>Portfolio structure</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html"><i class="fa fa-check"></i>Curriculum Vitae</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#professional-profile"><i class="fa fa-check"></i>Professional profile</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#technical-skills"><i class="fa fa-check"></i>Technical skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#programming-and-software-development"><i class="fa fa-check"></i>Programming and software development</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#data-analysis-and-visualization"><i class="fa fa-check"></i>Data analysis and visualization</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bioinformatics"><i class="fa fa-check"></i>Bioinformatics</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#reproducible-research"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#skills-in-development"><i class="fa fa-check"></i>Skills in development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#selected-projects"><i class="fa fa-check"></i>Selected projects</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#als-variant-database-assistant"><i class="fa fa-check"></i>ALS Variant Database Assistant</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#biodatatools"><i class="fa fa-check"></i>BioDataTools</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#transcriptomic-data-analysis"><i class="fa fa-check"></i>Transcriptomic data analysis</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#automated-covid-19-reporting"><i class="fa fa-check"></i>Automated COVID-19 reporting</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#scientific-reproducibility"><i class="fa fa-check"></i>Scientific reproducibility</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#education"><i class="fa fa-check"></i>Education</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#work-experience"><i class="fa fa-check"></i>Work experience</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#board-experience"><i class="fa fa-check"></i>Board experience</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#treasurer"><i class="fa fa-check"></i>Treasurer</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#certifications"><i class="fa fa-check"></i>Certifications</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#personal-skills"><i class="fa fa-check"></i>Personal skills</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#languages"><i class="fa fa-check"></i>Languages</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html"><i class="fa fa-check"></i>Career Vision &amp; Professional Development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#introduction-1"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#professional-ambitions"><i class="fa fa-check"></i>Professional ambitions</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#my-ideal-job"><i class="fa fa-check"></i>My ideal job</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#international-and-location-independent-working-environment"><i class="fa fa-check"></i>International and location-independent working environment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#current-knowledge-and-skills"><i class="fa fa-check"></i>Current knowledge and skills</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#biological-and-analytical-knowledge"><i class="fa fa-check"></i>Biological and analytical knowledge</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#programming-skills"><i class="fa fa-check"></i>Programming skills</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reproducible-research-1"><i class="fa fa-check"></i>Reproducible research</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#practical-experience-during-the-projecticum"><i class="fa fa-check"></i>Practical experience during the Projecticum</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#competency-assessment"><i class="fa fa-check"></i>Competency assessment</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#desired-professional-development"><i class="fa fa-check"></i>Desired professional development</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#python"><i class="fa fa-check"></i>Python</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#sql-and-biological-databases"><i class="fa fa-check"></i>SQL and biological databases</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#linux-bash-and-workflow-automation"><i class="fa fa-check"></i>Linux, Bash and workflow automation</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#docker-and-containerization"><i class="fa fa-check"></i>Docker and containerization</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#software-development-and-data-engineering"><i class="fa fa-check"></i>Software development and data engineering</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#hpc-and-cloud-computing"><i class="fa fa-check"></i>HPC and cloud computing</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#artificial-intelligence-and-llm-integration"><i class="fa fa-check"></i>Artificial intelligence and LLM integration</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#personal-development-plan"><i class="fa fa-check"></i>Personal development plan</a>
+<ul>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#flexibility-of-my-development-plan"><i class="fa fa-check"></i>Flexibility of my development plan</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#reflection"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="career-vision-professional-development.html"><a href="career-vision-professional-development.html#conclusion"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html"><i class="fa fa-check"></i>Reproducible Bioinformatics with Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#introduction-2"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#motivation-and-relevance-to-my-career-plans"><i class="fa fa-check"></i>Motivation and relevance to my career plans</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#learning-objectives"><i class="fa fa-check"></i>Learning objectives</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-planning"><i class="fa fa-check"></i>Original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#theoretical-background"><i class="fa fa-check"></i>Theoretical background</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#what-is-docker"><i class="fa fa-check"></i>What is Docker?</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#important-docker-concepts"><i class="fa fa-check"></i>Important Docker concepts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-in-bioinformatics"><i class="fa fa-check"></i>Docker in bioinformatics</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-bioinformatics-application"><i class="fa fa-check"></i>Selection of the bioinformatics application</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#original-bulk-rna-seq-project"><i class="fa fa-check"></i>Original bulk RNA-seq project</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#scope-of-the-assignment"><i class="fa fa-check"></i>Scope of the assignment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#installation-and-validation-of-docker"><i class="fa fa-check"></i>Installation and validation of Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-desktop"><i class="fa fa-check"></i>Docker Desktop</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#first-docker-container"><i class="fa fa-check"></i>First Docker container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-the-docker-image"><i class="fa fa-check"></i>Development of the Docker image</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#project-structure"><i class="fa fa-check"></i>Project structure</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#selection-of-the-base-image"><i class="fa fa-check"></i>Selection of the base image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerfile"><i class="fa fa-check"></i>Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#explanation-of-the-dockerfile"><i class="fa fa-check"></i>Explanation of the Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#dockerignore"><i class="fa fa-check"></i>Dockerignore</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#building-the-image"><i class="fa fa-check"></i>Building the image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#interactive-container"><i class="fa fa-check"></i>Interactive container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#validation-of-the-software-environment"><i class="fa fa-check"></i>Validation of the software environment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation"><i class="fa fa-check"></i>Package validation</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#bind-mounts"><i class="fa fa-check"></i>Bind mounts</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#package-validation-results"><i class="fa fa-check"></i>Package validation results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-deseq2-validation"><i class="fa fa-check"></i>Functional DESeq2 validation</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#objective"><i class="fa fa-check"></i>Objective</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#simulation-design"><i class="fa fa-check"></i>Simulation design</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#generation-of-count-data"><i class="fa fa-check"></i>Generation of count data</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#differential-gene-expression"><i class="fa fa-check"></i>Differential Gene Expression</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#execution-within-docker"><i class="fa fa-check"></i>Execution within Docker</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#functional-validation-results"><i class="fa fa-check"></i>Functional validation results</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#summary-of-the-analytical-results"><i class="fa fa-check"></i>Summary of the analytical results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#classification-results"><i class="fa fa-check"></i>Classification results</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#volcano-plot"><i class="fa fa-check"></i>Volcano plot</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility"><i class="fa fa-check"></i>Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#method"><i class="fa fa-check"></i>Method</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reproducibility-test-results"><i class="fa fa-check"></i>Reproducibility test results</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#publication-on-docker-hub"><i class="fa fa-check"></i>Publication on Docker Hub</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#distribution-of-the-docker-image"><i class="fa fa-check"></i>Distribution of the Docker image</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#docker-environment-for-bulk-rna-seq"><i class="fa fa-check"></i>Docker environment for bulk RNA-seq</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#using-the-published-image"><i class="fa fa-check"></i>Using the published image</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#problems-and-solutions"><i class="fa fa-check"></i>Problems and solutions</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#documentation-and-final-product"><i class="fa fa-check"></i>Documentation and final product</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#limitations"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-my-learning-process"><i class="fa fa-check"></i>Reflection on my learning process</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#development-of-technical-skills"><i class="fa fa-check"></i>Development of technical skills</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#reflection-on-the-original-planning"><i class="fa fa-check"></i>Reflection on the original planning</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#further-professional-development"><i class="fa fa-check"></i>Further professional development</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#conclusion-1"><i class="fa fa-check"></i>Conclusion</a></li>
+<li class="chapter" data-level="" data-path="reproducible-bioinformatics-with-docker.html"><a href="reproducible-bioinformatics-with-docker.html#references"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i>Data Management</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-daur2"><i class="fa fa-check"></i>RNA-seq DAUR2</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#introduction-3"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#organization-of-project-files"><i class="fa fa-check"></i>Organization of project files</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-directory-structure"><i class="fa fa-check"></i>RNA-seq project directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-project-readme"><i class="fa fa-check"></i>RNA-seq project README</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository"><i class="fa fa-check"></i>Portfolio repository</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#file-organization"><i class="fa fa-check"></i>File organization</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#application-of-guerrilla-analytics-1"><i class="fa fa-check"></i>Application of Guerrilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-directory-structure"><i class="fa fa-check"></i>Portfolio repository directory structure</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository-readme"><i class="fa fa-check"></i>Portfolio repository README</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#reflection-1"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#conclusion-2"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html"><i class="fa fa-check"></i>Reproducible Data Analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#introduction-4"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#required-packages-and-data-import"><i class="fa fa-check"></i>Required packages and data import</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-inspection"><i class="fa fa-check"></i>Data inspection</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#data-type-correction"><i class="fa fa-check"></i>Data type correction</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#inspection-of-concentrations-and-missing-values"><i class="fa fa-check"></i>Inspection of concentrations and missing values</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-raw-measurements"><i class="fa fa-check"></i>Visualization of the raw measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#experimental-conditions-and-controls"><i class="fa fa-check"></i>Experimental conditions and controls</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#negative-control"><i class="fa fa-check"></i>Negative control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#positive-control"><i class="fa fa-check"></i>Positive control</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#vehicle-control"><i class="fa fa-check"></i>Vehicle control</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#normalization-of-the-measurements"><i class="fa fa-check"></i>Normalization of the measurements</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#purpose-of-normalization"><i class="fa fa-check"></i>Purpose of normalization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#visualization-of-the-normalized-measurements"><i class="fa fa-check"></i>Visualization of the normalized measurements</a></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#follow-up-research-dose-response-analysis"><i class="fa fa-check"></i>Follow-up research: dose-response analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#step-by-step-plan-for-dose-response-analysis-in-r"><i class="fa fa-check"></i>Step-by-step plan for dose-response analysis in R</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducible-data-analysis.html"><a href="reproducible-data-analysis.html#conclusion-3"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html"><i class="fa fa-check"></i>Reproducibility of a Scientific Article</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-selection"><i class="fa fa-check"></i>Article selection</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#article-reference"><i class="fa fa-check"></i>Article reference</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#research-question"><i class="fa fa-check"></i>Research question</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#methods-and-results"><i class="fa fa-check"></i>Methods and results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-criteria"><i class="fa fa-check"></i>Transparency criteria</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#transparency-assessment"><i class="fa fa-check"></i>Transparency assessment</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#interpretation-of-transparency"><i class="fa fa-check"></i>Interpretation of transparency</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#computational-reproducibility"><i class="fa fa-check"></i>Computational Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#availability-of-data-and-code"><i class="fa fa-check"></i>Availability of data and code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#description-of-the-r-code"><i class="fa fa-check"></i>Description of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#selection-of-the-figure-for-reproduction"><i class="fa fa-check"></i>Selection of the figure for reproduction</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#functionality-of-the-selected-r-scripts"><i class="fa fa-check"></i>Functionality of the selected R scripts</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#readability-of-the-r-code"><i class="fa fa-check"></i>Readability of the R code</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#software-environment"><i class="fa fa-check"></i>Software environment</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-of-figure-1"><i class="fa fa-check"></i>Reproduction of Figure 1</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproducibility-logbook"><i class="fa fa-check"></i>Reproducibility logbook</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#reproduction-results"><i class="fa fa-check"></i>Reproduction results</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#assessment-of-computational-reproducibility"><i class="fa fa-check"></i>Assessment of computational reproducibility</a></li>
+<li class="chapter" data-level="" data-path="reproducibility-of-a-scientific-article.html"><a href="reproducibility-of-a-scientific-article.html#conclusion-4"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html"><i class="fa fa-check"></i>R package: BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#introduction-5"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-development"><i class="fa fa-check"></i>Package development</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-structure"><i class="fa fa-check"></i>Package structure</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#description"><i class="fa fa-check"></i>DESCRIPTION</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#namespace"><i class="fa fa-check"></i>NAMESPACE</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#package-functionality"><i class="fa fa-check"></i>Package functionality</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#check_missing"><i class="fa fa-check"></i>check_missing()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#remove_low_variance"><i class="fa fa-check"></i>remove_low_variance()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#summarize_groups"><i class="fa fa-check"></i>summarize_groups()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#plot_distribution"><i class="fa fa-check"></i>plot_distribution()</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#documentation"><i class="fa fa-check"></i>Documentation</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#roxygen2-documentation"><i class="fa fa-check"></i>Roxygen2 documentation</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#vignette"><i class="fa fa-check"></i>Vignette</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#quality-control"><i class="fa fa-check"></i>Quality control</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#manual-function-verification"><i class="fa fa-check"></i>Manual function verification</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#r-cmd-check"><i class="fa fa-check"></i>R CMD check</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#installation-from-github"><i class="fa fa-check"></i>Installation from GitHub</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#demonstration-of-biodatatools"><i class="fa fa-check"></i>Demonstration of BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#simulated-biological-dataset"><i class="fa fa-check"></i>Simulated biological dataset</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#missing-value-assessment"><i class="fa fa-check"></i>Missing value assessment</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#low-variance-filtering"><i class="fa fa-check"></i>Low-variance filtering</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#descriptive-statistics-per-group"><i class="fa fa-check"></i>Descriptive statistics per group</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#data-visualization"><i class="fa fa-check"></i>Data visualization</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#limitations-1"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#reflection-2"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#conclusion-5"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html"><i class="fa fa-check"></i>References: Projecticum</a>
+<ul>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#introduction-6"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="references-projecticum.html"><a href="references-projecticum.html#references-1"><i class="fa fa-check"></i>References</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html"><i class="fa fa-check"></i>Parameterized R Markdown</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#introduction-7"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset"><i class="fa fa-check"></i>Dataset</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dataset-characteristics"><i class="fa fa-check"></i>Dataset characteristics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#relevant-variables"><i class="fa fa-check"></i>Relevant variables</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#exploratory-data-analysis-eda"><i class="fa fa-check"></i>Exploratory Data Analysis (EDA)</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-import"><i class="fa fa-check"></i>Data import</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#geographical-and-temporal-coverage"><i class="fa fa-check"></i>Geographical and temporal coverage</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#date-conversion"><i class="fa fa-check"></i>Date conversion</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#data-quality-assessment"><i class="fa fa-check"></i>Data quality assessment</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#development-of-the-analysis"><i class="fa fa-check"></i>Development of the analysis</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-data-filtering"><i class="fa fa-check"></i>Initial data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#descriptive-statistics"><i class="fa fa-check"></i>Descriptive statistics</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#initial-visualizations"><i class="fa fa-check"></i>Initial visualizations</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#parameterization"><i class="fa fa-check"></i>Parameterization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#yaml-configuration"><i class="fa fa-check"></i>YAML configuration</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-data-filtering"><i class="fa fa-check"></i>Dynamic data filtering</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation-of-empty-datasets"><i class="fa fa-check"></i>Validation of empty datasets</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#dynamic-report-subtitles"><i class="fa fa-check"></i>Dynamic report subtitles</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#visualization"><i class="fa fa-check"></i>Visualization</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#non-consecutive-reporting-periods"><i class="fa fa-check"></i>Non-consecutive reporting periods</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-cases"><i class="fa fa-check"></i>COVID-19 cases</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#covid-19-deaths"><i class="fa fa-check"></i>COVID-19 deaths</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#automated-reporting"><i class="fa fa-check"></i>Automated reporting</a>
+<ul>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-january-through-march-2021"><i class="fa fa-check"></i>Netherlands – January through March 2021</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#germany-april-through-june-2020"><i class="fa fa-check"></i>Germany – April through June 2020</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#italy-july-through-september-2022"><i class="fa fa-check"></i>Italy – July through September 2022</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#netherlands-non-consecutive-months"><i class="fa fa-check"></i>Netherlands – Non-consecutive months</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#report-gallery"><i class="fa fa-check"></i>Report gallery</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#validation"><i class="fa fa-check"></i>Validation</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#limitations-2"><i class="fa fa-check"></i>Limitations</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#reflection-3"><i class="fa fa-check"></i>Reflection</a></li>
+<li class="chapter" data-level="" data-path="parameterized-r-markdown.html"><a href="parameterized-r-markdown.html#conclusion-6"><i class="fa fa-check"></i>Conclusion</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Portfolio – Data Science for Biology</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="reproducible-bioinformatics-with-docker" class="section level1 unnumbered hasAnchor">
+<h1>Reproducible Bioinformatics with Docker<a href="reproducible-bioinformatics-with-docker.html#reproducible-bioinformatics-with-docker" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="introduction-2" class="section level2 unnumbered hasAnchor">
+<h2>Introduction<a href="reproducible-bioinformatics-with-docker.html#introduction-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In bioinformatics and data engineering, reproducibility is an important aspect of scientific research. Computational analyses often depend on specific programming languages, software versions, R packages and underlying operating systems.</p>
+<p>When an analysis is transferred to another computer or research environment, differences in software dependencies can lead to installation problems, version conflicts or differences in analytical results.</p>
+<p>For my independent portfolio assignment, I therefore chose to develop a reproducible bioinformatics software environment using Docker.</p>
+<p>The final product is a Docker image in which the software dependencies of a previously conducted bulk RNA-seq project have been installed and validated. Additionally, a functional DESeq2 analysis was performed using simulated gene expression data to demonstrate the functionality and reproducibility of the environment.</p>
+</div>
+<div id="motivation-and-relevance-to-my-career-plans" class="section level2 unnumbered hasAnchor">
+<h2>Motivation and relevance to my career plans<a href="reproducible-bioinformatics-with-docker.html#motivation-and-relevance-to-my-career-plans" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>My professional ambitions lie at the intersection of bioinformatics and data engineering. I aim to become a professional capable of not only analyzing biological datasets but also developing the software, data pipelines and computational infrastructure that support these analyses.</p>
+<p>Although I already have experience with version control through Git and GitHub, these tools do not automatically capture the complete computational environment.</p>
+<p>Docker makes it possible to distribute software and its associated dependencies within a standardized environment.</p>
+<p>This skill aligns with my future plans in:</p>
+<ul>
+<li>Reproducible scientific research.</li>
+<li>Bioinformatics analysis pipelines.</li>
+<li>Software development.</li>
+<li>Data engineering.</li>
+<li>Software dependency management.</li>
+<li>International and location-independent collaboration.</li>
+</ul>
+<p>Additionally, I expect knowledge of containerization to be relevant during my future graduation internship in the 2027–2028 academic year.</p>
+</div>
+<div id="learning-objectives" class="section level2 unnumbered hasAnchor">
+<h2>Learning objectives<a href="reproducible-bioinformatics-with-docker.html#learning-objectives" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Before starting this assignment, I had no practical experience with Docker.</p>
+<p>My main learning objective was to independently develop, run, validate and distribute a Docker image to other users.</p>
+<p>To achieve this objective, I established the following sub-objectives:</p>
+<ol style="list-style-type: decimal">
+<li>Understand the basic principles of Docker.</li>
+<li>Install and configure Docker Desktop.</li>
+<li>Download and run existing Docker images.</li>
+<li>Develop a custom Dockerfile.</li>
+<li>Make R and Bioconductor packages available within a container environment.</li>
+<li>Access local files using bind mounts.</li>
+<li>Perform a bioinformatics analysis within Docker.</li>
+<li>Assess the reproducibility of analytical results.</li>
+<li>Publish a custom Docker image on Docker Hub.</li>
+<li>Document the developed software environment.</li>
+</ol>
+</div>
+<div id="original-planning" class="section level2 unnumbered hasAnchor">
+<h2>Original planning<a href="reproducible-bioinformatics-with-docker.html#original-planning" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A time investment of 32 hours was originally planned for this independent portfolio assignment.</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Phase</th>
+<th align="left">Activity</th>
+<th align="left">Planned period</th>
+<th align="right">Planned hours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">1</td>
+<td align="left">Orientation, installation and basic Docker concepts</td>
+<td align="left">Weeks 47–48</td>
+<td align="right">6</td>
+</tr>
+<tr class="even">
+<td align="left">2</td>
+<td align="left">Dockerfiles and software dependencies</td>
+<td align="left">Week 49</td>
+<td align="right">6</td>
+</tr>
+<tr class="odd">
+<td align="left">3</td>
+<td align="left">Development of a bioinformatics application</td>
+<td align="left">Weeks 50–51</td>
+<td align="right">10</td>
+</tr>
+<tr class="even">
+<td align="left">4</td>
+<td align="left">Testing and publication</td>
+<td align="left">Week 52</td>
+<td align="right">4</td>
+</tr>
+<tr class="odd">
+<td align="left">5</td>
+<td align="left">Documentation and reflection</td>
+<td align="left">End of December</td>
+<td align="right">6</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Total</strong></td>
+<td align="left"></td>
+<td align="left"></td>
+<td align="right"><strong>32</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Due to other academic commitments and my board responsibilities as treasurer, the practical implementation started later than originally planned.</p>
+<p>To complete the assignment within the available time, I chose to build on a previously conducted bulk RNA-seq project. This allowed me to focus primarily on learning and applying Docker rather than developing and rerunning a complete biological analysis.</p>
+<p>The planned hours represent the original time allocation rather than the actual recorded time investment.</p>
+</div>
+<div id="theoretical-background" class="section level2 unnumbered hasAnchor">
+<h2>Theoretical background<a href="reproducible-bioinformatics-with-docker.html#theoretical-background" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="what-is-docker" class="section level3 unnumbered hasAnchor">
+<h3>What is Docker?<a href="reproducible-bioinformatics-with-docker.html#what-is-docker" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Docker is a platform that enables applications and software dependencies to run within isolated computational environments.</p>
+<p>These environments are called containers. By distributing software and dependencies together, the portability of computational workflows can be improved.</p>
+<p>Docker makes it possible to use an analysis environment without requiring all necessary software to be installed individually on the user’s computer.</p>
+</div>
+<div id="important-docker-concepts" class="section level3 unnumbered hasAnchor">
+<h3>Important Docker concepts<a href="reproducible-bioinformatics-with-docker.html#important-docker-concepts" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Concept</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Docker Engine</td>
+<td align="left">Software that manages Docker images and containers.</td>
+</tr>
+<tr class="even">
+<td align="left">Dockerfile</td>
+<td align="left">A text file containing instructions for building an image.</td>
+</tr>
+<tr class="odd">
+<td align="left">Base image</td>
+<td align="left">An existing image used as the foundation for a new software environment.</td>
+</tr>
+<tr class="even">
+<td align="left">Image</td>
+<td align="left">A software package containing a defined computational environment.</td>
+</tr>
+<tr class="odd">
+<td align="left">Container</td>
+<td align="left">A runnable instance of a Docker image.</td>
+</tr>
+<tr class="even">
+<td align="left">Bind mount</td>
+<td align="left">A connection between a local directory and a directory inside the container.</td>
+</tr>
+<tr class="odd">
+<td align="left">Volume</td>
+<td align="left">Docker-managed storage that can persist independently of a container’s lifetime.</td>
+</tr>
+<tr class="even">
+<td align="left">Docker Hub</td>
+<td align="left">An online platform for distributing Docker images.</td>
+</tr>
+<tr class="odd">
+<td align="left">Tag</td>
+<td align="left">A name or version identifier used to identify an image.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="docker-in-bioinformatics" class="section level3 unnumbered hasAnchor">
+<h3>Docker in bioinformatics<a href="reproducible-bioinformatics-with-docker.html#docker-in-bioinformatics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Bioinformatics analyses frequently use multiple programming languages, annotation databases and software libraries.</p>
+<p>Particularly when using R and Bioconductor, differences between software versions can affect whether analyses can be executed successfully.</p>
+<p>Docker provides a way to distribute these computational dependencies together. Consequently, the same built software environment can be used on different compatible systems.</p>
+<p>However, containerization does not automatically guarantee complete scientific reproducibility. Input data, analysis code, parameters, random seeds and external reference files must also be documented.</p>
+</div>
+</div>
+<div id="selection-of-the-bioinformatics-application" class="section level2 unnumbered hasAnchor">
+<h2>Selection of the bioinformatics application<a href="reproducible-bioinformatics-with-docker.html#selection-of-the-bioinformatics-application" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="original-bulk-rna-seq-project" class="section level3 unnumbered hasAnchor">
+<h3>Original bulk RNA-seq project<a href="reproducible-bioinformatics-with-docker.html#original-bulk-rna-seq-project" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>As the starting point for this assignment, I used a previously conducted bulk RNA-seq group project.</p>
+<p>In this project, gene expression profiles from human kidney and brain tissue were compared.</p>
+<p>The original workflow included:</p>
+<ul>
+<li>Sequencing read alignment.</li>
+<li>Read counting using featureCounts.</li>
+<li>Exploratory Data Analysis.</li>
+<li>Principal Component Analysis (PCA).</li>
+<li>Differential Gene Expression (DGE).</li>
+<li>Gene Ontology (GO) enrichment.</li>
+<li>Biological interpretation of the results.</li>
+</ul>
+<p>The original analysis was performed on the Daur server at HU University of Applied Sciences.</p>
+<p>The corresponding R Markdown file was used to identify the software dependencies required for the Docker environment.</p>
+</div>
+<div id="scope-of-the-assignment" class="section level3 unnumbered hasAnchor">
+<h3>Scope of the assignment<a href="reproducible-bioinformatics-with-docker.html#scope-of-the-assignment" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Rerunning the original RNA-seq analysis would require access to the sequencing files, reference genome and additional computational resources.</p>
+<p>Because the primary learning objective of this assignment was containerization, I chose not to rerun the original analysis.</p>
+<p>Instead, I:</p>
+<ol style="list-style-type: decimal">
+<li>Identified the required R packages.</li>
+<li>Selected a suitable Bioconductor base image.</li>
+<li>Developed a custom Docker image.</li>
+<li>Validated all required R packages.</li>
+<li>Performed a separate DESeq2 analysis using simulated data.</li>
+<li>Investigated the reproducibility of this demonstration analysis.</li>
+</ol>
+<p>The original analysis code originates from a group project. The Docker implementation, validation and documentation constitute my individual contribution to this portfolio assignment.</p>
+</div>
+</div>
+<div id="installation-and-validation-of-docker" class="section level2 unnumbered hasAnchor">
+<h2>Installation and validation of Docker<a href="reproducible-bioinformatics-with-docker.html#installation-and-validation-of-docker" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="docker-desktop" class="section level3 unnumbered hasAnchor">
+<h3>Docker Desktop<a href="reproducible-bioinformatics-with-docker.html#docker-desktop" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Docker Desktop was installed on my Windows computer using Windows Subsystem for Linux 2 (WSL 2) as the backend.</p>
+<p>The installation was verified using the following terminal commands:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="reproducible-bioinformatics-with-docker.html#cb1-1" tabindex="-1"></a><span class="ex">docker</span> <span class="at">--version</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="reproducible-bioinformatics-with-docker.html#cb2-1" tabindex="-1"></a><span class="ex">docker</span> info</span></code></pre></div>
+<p>The following configuration was identified:</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Component</th>
+<th align="left">Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Docker Engine</td>
+<td align="left">29.10.2</td>
+</tr>
+<tr class="even">
+<td align="left">Docker Desktop</td>
+<td align="left">4.103.0</td>
+</tr>
+<tr class="odd">
+<td align="left">Backend</td>
+<td align="left">WSL 2</td>
+</tr>
+<tr class="even">
+<td align="left">Container operating system</td>
+<td align="left">Linux</td>
+</tr>
+<tr class="odd">
+<td align="left">Architecture</td>
+<td align="left">x86_64</td>
+</tr>
+<tr class="even">
+<td align="left">Available CPUs</td>
+<td align="left">6</td>
+</tr>
+<tr class="odd">
+<td align="left">Available memory</td>
+<td align="left">3.512 GiB</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="first-docker-container" class="section level3 unnumbered hasAnchor">
+<h3>First Docker container<a href="reproducible-bioinformatics-with-docker.html#first-docker-container" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>To verify that Docker was functioning correctly, the official hello-world image was executed.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="reproducible-bioinformatics-with-docker.html#cb3-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> hello-world</span></code></pre></div>
+<p>The output contained the following confirmation:</p>
+<pre class="text"><code>Hello from Docker!
+This message shows that your installation appears
+to be working correctly.</code></pre>
+<p>This demonstrated that Docker could connect to Docker Hub, download an image and run a container.</p>
+<p>The following commands were subsequently used to inspect the available images and containers:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="reproducible-bioinformatics-with-docker.html#cb5-1" tabindex="-1"></a><span class="ex">docker</span> images</span>
+<span id="cb5-2"><a href="reproducible-bioinformatics-with-docker.html#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="reproducible-bioinformatics-with-docker.html#cb5-3" tabindex="-1"></a><span class="ex">docker</span> ps <span class="at">-a</span></span></code></pre></div>
+<p>The <code>--rm</code> argument automatically removed the test container after execution.</p>
+<p>The downloaded image remained available locally.</p>
+</div>
+</div>
+<div id="development-of-the-docker-image" class="section level2 unnumbered hasAnchor">
+<h2>Development of the Docker image<a href="reproducible-bioinformatics-with-docker.html#development-of-the-docker-image" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="project-structure" class="section level3 unnumbered hasAnchor">
+<h3>Project structure<a href="reproducible-bioinformatics-with-docker.html#project-structure" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A separate project directory was created within my portfolio for the Docker assignment.</p>
+<pre class="text"><code>Docker/
+├── Dockerfile
+├── .dockerignore
+├── README.md
+│
+├── analysis/
+│   └── RNAseq_GO_term_groep_2.Rmd
+│
+├── tests/
+│   ├── validate_environment.R
+│   └── test_deseq2.R
+│
+└── results/
+    ├── package_validation.csv
+    ├── sessionInfo.txt
+    ├── simulated_counts.csv
+    ├── sample_metadata.csv
+    ├── deseq2_results.csv
+    ├── test_results.csv
+    ├── volcano_plot.png
+    └── reproducibility_test.csv</code></pre>
+<p>By organizing analysis code, configuration files, tests and results separately, the project remains structured and maintainable.</p>
+</div>
+<div id="selection-of-the-base-image" class="section level3 unnumbered hasAnchor">
+<h3>Selection of the base image<a href="reproducible-bioinformatics-with-docker.html#selection-of-the-base-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The official Bioconductor Docker image with release 3.20 was selected as the computational environment.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="reproducible-bioinformatics-with-docker.html#cb7-1" tabindex="-1"></a><span class="ex">docker</span> pull bioconductor/bioconductor_docker:RELEASE_3_20</span></code></pre></div>
+<p>Bioconductor 3.20 is compatible with the R 4.4 release series. This release therefore aligns with my locally installed R version 4.4.3.</p>
+<p>The software versions inside the container were verified using:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="reproducible-bioinformatics-with-docker.html#cb8-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> bioconductor/bioconductor_docker:RELEASE_3_20 Rscript <span class="at">--version</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="reproducible-bioinformatics-with-docker.html#cb9-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> bioconductor/bioconductor_docker:RELEASE_3_20 Rscript <span class="at">-e</span> <span class="st">&quot;BiocManager::version()&quot;</span></span></code></pre></div>
+<p>These commands showed that the base image contains R 4.4.2 and Bioconductor 3.20.</p>
+<p>This demonstrates that the R installation inside Docker is independent of my local R installation.</p>
+<p>A specific release tag was deliberately selected instead of the <code>latest</code> tag because the latter may refer to a different software version in the future.</p>
+</div>
+<div id="dockerfile" class="section level3 unnumbered hasAnchor">
+<h3>Dockerfile<a href="reproducible-bioinformatics-with-docker.html#dockerfile" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The Dockerfile defines my custom computational environment.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="cb10-1"><a href="reproducible-bioinformatics-with-docker.html#cb10-1" tabindex="-1"></a><span class="co"># Use an official Bioconductor base image</span></span>
+<span id="cb10-2"><a href="reproducible-bioinformatics-with-docker.html#cb10-2" tabindex="-1"></a><span class="kw">FROM</span> bioconductor/bioconductor_docker:RELEASE_3_20</span>
+<span id="cb10-3"><a href="reproducible-bioinformatics-with-docker.html#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="reproducible-bioinformatics-with-docker.html#cb10-4" tabindex="-1"></a><span class="co"># Add image metadata</span></span>
+<span id="cb10-5"><a href="reproducible-bioinformatics-with-docker.html#cb10-5" tabindex="-1"></a><span class="kw">LABEL</span> maintainer=<span class="st">&quot;Maurice Boedart&quot;</span></span>
+<span id="cb10-6"><a href="reproducible-bioinformatics-with-docker.html#cb10-6" tabindex="-1"></a><span class="kw">LABEL</span> description=<span class="st">&quot;Containerized bulk RNA-seq analysis environment&quot;</span></span>
+<span id="cb10-7"><a href="reproducible-bioinformatics-with-docker.html#cb10-7" tabindex="-1"></a><span class="kw">LABEL</span> version=<span class="st">&quot;1.0.0&quot;</span></span>
+<span id="cb10-8"><a href="reproducible-bioinformatics-with-docker.html#cb10-8" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="reproducible-bioinformatics-with-docker.html#cb10-9" tabindex="-1"></a><span class="co"># Set the working directory inside the container</span></span>
+<span id="cb10-10"><a href="reproducible-bioinformatics-with-docker.html#cb10-10" tabindex="-1"></a><span class="kw">WORKDIR</span> /workspace</span>
+<span id="cb10-11"><a href="reproducible-bioinformatics-with-docker.html#cb10-11" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="reproducible-bioinformatics-with-docker.html#cb10-12" tabindex="-1"></a><span class="co"># Limit parallel compilation to reduce memory usage</span></span>
+<span id="cb10-13"><a href="reproducible-bioinformatics-with-docker.html#cb10-13" tabindex="-1"></a><span class="kw">ENV</span> MAKEFLAGS=<span class="st">&quot;-j1&quot;</span></span>
+<span id="cb10-14"><a href="reproducible-bioinformatics-with-docker.html#cb10-14" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="reproducible-bioinformatics-with-docker.html#cb10-15" tabindex="-1"></a><span class="co"># Install the required R packages</span></span>
+<span id="cb10-16"><a href="reproducible-bioinformatics-with-docker.html#cb10-16" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&quot;BiocManager::install(c( </span><span class="dt">\</span></span>
+<span id="cb10-17"><a href="reproducible-bioinformatics-with-docker.html#cb10-17" tabindex="-1"></a><span class="st">    &#39;tidyverse&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-18"><a href="reproducible-bioinformatics-with-docker.html#cb10-18" tabindex="-1"></a><span class="st">    &#39;Rsubread&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-19"><a href="reproducible-bioinformatics-with-docker.html#cb10-19" tabindex="-1"></a><span class="st">    &#39;DESeq2&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-20"><a href="reproducible-bioinformatics-with-docker.html#cb10-20" tabindex="-1"></a><span class="st">    &#39;GOstats&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-21"><a href="reproducible-bioinformatics-with-docker.html#cb10-21" tabindex="-1"></a><span class="st">    &#39;pheatmap&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-22"><a href="reproducible-bioinformatics-with-docker.html#cb10-22" tabindex="-1"></a><span class="st">    &#39;AnnotationDbi&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-23"><a href="reproducible-bioinformatics-with-docker.html#cb10-23" tabindex="-1"></a><span class="st">    &#39;org.Hs.eg.db&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-24"><a href="reproducible-bioinformatics-with-docker.html#cb10-24" tabindex="-1"></a><span class="st">    &#39;rmarkdown&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-25"><a href="reproducible-bioinformatics-with-docker.html#cb10-25" tabindex="-1"></a><span class="st">    &#39;knitr&#39; </span><span class="dt">\</span></span>
+<span id="cb10-26"><a href="reproducible-bioinformatics-with-docker.html#cb10-26" tabindex="-1"></a><span class="st">    ), ask = FALSE, update = FALSE, Ncpus = 1)&quot;</span></span>
+<span id="cb10-27"><a href="reproducible-bioinformatics-with-docker.html#cb10-27" tabindex="-1"></a></span>
+<span id="cb10-28"><a href="reproducible-bioinformatics-with-docker.html#cb10-28" tabindex="-1"></a><span class="co"># Start an interactive R session by default</span></span>
+<span id="cb10-29"><a href="reproducible-bioinformatics-with-docker.html#cb10-29" tabindex="-1"></a><span class="kw">CMD</span> [<span class="st">&quot;R&quot;</span>, <span class="st">&quot;--vanilla&quot;</span>]</span></code></pre></div>
+<p>The Dockerfile builds on the official Bioconductor image and installs the additional R packages required for the selected bioinformatics application.</p>
+<p>Due to the available memory, package installation and compilation were deliberately configured to run without parallel processing.</p>
+</div>
+<div id="explanation-of-the-dockerfile" class="section level3 unnumbered hasAnchor">
+<h3>Explanation of the Dockerfile<a href="reproducible-bioinformatics-with-docker.html#explanation-of-the-dockerfile" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Instruction</th>
+<th align="left">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>FROM</code></td>
+<td align="left">Selects the Bioconductor base image.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>LABEL</code></td>
+<td align="left">Adds information about the author, description and version.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>WORKDIR</code></td>
+<td align="left">Defines the working directory inside the container.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>ENV</code></td>
+<td align="left">Configures an environment variable.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>RUN</code></td>
+<td align="left">Performs software installation during the build.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>CMD</code></td>
+<td align="left">Starts an interactive R session by default.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="dockerignore" class="section level3 unnumbered hasAnchor">
+<h3>Dockerignore<a href="reproducible-bioinformatics-with-docker.html#dockerignore" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The <code>.dockerignore</code> file was used to exclude unnecessary files from the Docker build context.</p>
+<pre class="text"><code>.Rhistory
+.RData
+.Rproj.user/
+.git/
+results/
+*.html
+*.fastq
+*.fastq.gz
+*.bam
+*.sam</code></pre>
+<p>This excludes temporary files, analytical results and large sequencing files, among other files.</p>
+<p>The original research data are not included in the Docker image.</p>
+</div>
+<div id="building-the-image" class="section level3 unnumbered hasAnchor">
+<h3>Building the image<a href="reproducible-bioinformatics-with-docker.html#building-the-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The custom Docker image was built using:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="reproducible-bioinformatics-with-docker.html#cb12-1" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> bulk-rnaseq:1.0.0 Docker/</span></code></pre></div>
+<p>The <code>-t</code> argument assigned the name <code>bulk-rnaseq</code> and version tag <code>1.0.0</code> to the image.</p>
+<p>The build was completed successfully.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Property</th>
+<th align="left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Image</td>
+<td align="left">bulk-rnaseq:1.0.0</td>
+</tr>
+<tr class="even">
+<td align="left">Build status</td>
+<td align="left">Successful</td>
+</tr>
+<tr class="odd">
+<td align="left">Total build time</td>
+<td align="left">396.4 seconds</td>
+</tr>
+<tr class="even">
+<td align="left">Package installation</td>
+<td align="left">283.6 seconds</td>
+</tr>
+<tr class="odd">
+<td align="left">Disk usage</td>
+<td align="left">7.81 GB</td>
+</tr>
+<tr class="even">
+<td align="left">Content size</td>
+<td align="left">1.91 GB</td>
+</tr>
+</tbody>
+</table>
+<p>The original Bioconductor image had a reported disk usage of 6.56 GB.</p>
+<p>After adding the required software dependencies, the reported size of the custom image increased by 1.25 GB.</p>
+<p>Docker can reuse shared image layers. Therefore, the individually reported image sizes do not necessarily correspond to the total physical storage occupied by both images together.</p>
+</div>
+<div id="interactive-container" class="section level3 unnumbered hasAnchor">
+<h3>Interactive container<a href="reproducible-bioinformatics-with-docker.html#interactive-container" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>After building the image, an interactive R session was started.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="reproducible-bioinformatics-with-docker.html#cb13-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>Within this container, the ability to load DESeq2 was verified.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="reproducible-bioinformatics-with-docker.html#cb14-1" tabindex="-1"></a><span class="fu">library</span>(DESeq2)</span>
+<span id="cb14-2"><a href="reproducible-bioinformatics-with-docker.html#cb14-2" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="reproducible-bioinformatics-with-docker.html#cb14-3" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<p>This test was completed successfully.</p>
+<p>The container used Ubuntu 24.04.1 LTS, R 4.4.2 and DESeq2 1.46.0.</p>
+</div>
+</div>
+<div id="validation-of-the-software-environment" class="section level2 unnumbered hasAnchor">
+<h2>Validation of the software environment<a href="reproducible-bioinformatics-with-docker.html#validation-of-the-software-environment" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="package-validation" class="section level3 unnumbered hasAnchor">
+<h3>Package validation<a href="reproducible-bioinformatics-with-docker.html#package-validation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A successful Docker build does not automatically guarantee that all required R packages can be loaded correctly.</p>
+<p>Therefore, a separate validation script was developed to verify each required package.</p>
+<p>The complete script is available at:</p>
+<p><code>Docker/tests/validate_environment.R</code></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="reproducible-bioinformatics-with-docker.html#cb15-1" tabindex="-1"></a>packages <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb15-2"><a href="reproducible-bioinformatics-with-docker.html#cb15-2" tabindex="-1"></a>  <span class="st">&quot;tidyverse&quot;</span>,</span>
+<span id="cb15-3"><a href="reproducible-bioinformatics-with-docker.html#cb15-3" tabindex="-1"></a>  <span class="st">&quot;Rsubread&quot;</span>,</span>
+<span id="cb15-4"><a href="reproducible-bioinformatics-with-docker.html#cb15-4" tabindex="-1"></a>  <span class="st">&quot;DESeq2&quot;</span>,</span>
+<span id="cb15-5"><a href="reproducible-bioinformatics-with-docker.html#cb15-5" tabindex="-1"></a>  <span class="st">&quot;GOstats&quot;</span>,</span>
+<span id="cb15-6"><a href="reproducible-bioinformatics-with-docker.html#cb15-6" tabindex="-1"></a>  <span class="st">&quot;pheatmap&quot;</span>,</span>
+<span id="cb15-7"><a href="reproducible-bioinformatics-with-docker.html#cb15-7" tabindex="-1"></a>  <span class="st">&quot;AnnotationDbi&quot;</span>,</span>
+<span id="cb15-8"><a href="reproducible-bioinformatics-with-docker.html#cb15-8" tabindex="-1"></a>  <span class="st">&quot;org.Hs.eg.db&quot;</span>,</span>
+<span id="cb15-9"><a href="reproducible-bioinformatics-with-docker.html#cb15-9" tabindex="-1"></a>  <span class="st">&quot;rmarkdown&quot;</span>,</span>
+<span id="cb15-10"><a href="reproducible-bioinformatics-with-docker.html#cb15-10" tabindex="-1"></a>  <span class="st">&quot;knitr&quot;</span></span>
+<span id="cb15-11"><a href="reproducible-bioinformatics-with-docker.html#cb15-11" tabindex="-1"></a>)</span>
+<span id="cb15-12"><a href="reproducible-bioinformatics-with-docker.html#cb15-12" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="reproducible-bioinformatics-with-docker.html#cb15-13" tabindex="-1"></a><span class="cf">for</span> (package <span class="cf">in</span> packages) {</span>
+<span id="cb15-14"><a href="reproducible-bioinformatics-with-docker.html#cb15-14" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="reproducible-bioinformatics-with-docker.html#cb15-15" tabindex="-1"></a>  available <span class="ot">&lt;-</span> <span class="fu">requireNamespace</span>(</span>
+<span id="cb15-16"><a href="reproducible-bioinformatics-with-docker.html#cb15-16" tabindex="-1"></a>    package,</span>
+<span id="cb15-17"><a href="reproducible-bioinformatics-with-docker.html#cb15-17" tabindex="-1"></a>    <span class="at">quietly =</span> <span class="cn">TRUE</span></span>
+<span id="cb15-18"><a href="reproducible-bioinformatics-with-docker.html#cb15-18" tabindex="-1"></a>  )</span>
+<span id="cb15-19"><a href="reproducible-bioinformatics-with-docker.html#cb15-19" tabindex="-1"></a></span>
+<span id="cb15-20"><a href="reproducible-bioinformatics-with-docker.html#cb15-20" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>available) {</span>
+<span id="cb15-21"><a href="reproducible-bioinformatics-with-docker.html#cb15-21" tabindex="-1"></a></span>
+<span id="cb15-22"><a href="reproducible-bioinformatics-with-docker.html#cb15-22" tabindex="-1"></a>    <span class="fu">stop</span>(</span>
+<span id="cb15-23"><a href="reproducible-bioinformatics-with-docker.html#cb15-23" tabindex="-1"></a>      <span class="fu">paste</span>(package, <span class="st">&quot;could not be loaded&quot;</span>)</span>
+<span id="cb15-24"><a href="reproducible-bioinformatics-with-docker.html#cb15-24" tabindex="-1"></a>    )</span>
+<span id="cb15-25"><a href="reproducible-bioinformatics-with-docker.html#cb15-25" tabindex="-1"></a></span>
+<span id="cb15-26"><a href="reproducible-bioinformatics-with-docker.html#cb15-26" tabindex="-1"></a>  }</span>
+<span id="cb15-27"><a href="reproducible-bioinformatics-with-docker.html#cb15-27" tabindex="-1"></a></span>
+<span id="cb15-28"><a href="reproducible-bioinformatics-with-docker.html#cb15-28" tabindex="-1"></a>  <span class="fu">message</span>(</span>
+<span id="cb15-29"><a href="reproducible-bioinformatics-with-docker.html#cb15-29" tabindex="-1"></a>    package,</span>
+<span id="cb15-30"><a href="reproducible-bioinformatics-with-docker.html#cb15-30" tabindex="-1"></a>    <span class="st">&quot;: &quot;</span>,</span>
+<span id="cb15-31"><a href="reproducible-bioinformatics-with-docker.html#cb15-31" tabindex="-1"></a>    <span class="fu">packageVersion</span>(package)</span>
+<span id="cb15-32"><a href="reproducible-bioinformatics-with-docker.html#cb15-32" tabindex="-1"></a>  )</span>
+<span id="cb15-33"><a href="reproducible-bioinformatics-with-docker.html#cb15-33" tabindex="-1"></a></span>
+<span id="cb15-34"><a href="reproducible-bioinformatics-with-docker.html#cb15-34" tabindex="-1"></a>}</span></code></pre></div>
+<p>The code above demonstrates the main validation principle. The complete validation script also exports an overview of the package versions and information about the R environment.</p>
+</div>
+<div id="bind-mounts" class="section level3 unnumbered hasAnchor">
+<h3>Bind mounts<a href="reproducible-bioinformatics-with-docker.html#bind-mounts" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>A bind mount was used to execute local scripts within the Docker container. The following Docker commands were executed from the Windows Command Prompt (CMD), with the portfolio root directory set as the current working directory.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode cmd"><code class="sourceCode dosbat"><span id="cb16-1"><a href="reproducible-bioinformatics-with-docker.html#cb16-1" tabindex="-1"></a>docker run -<span class="at">-rm</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="pp">%</span><span class="va">cd</span><span class="pp">%</span><span class="st">/Docker:/workspace&quot;</span> bulk<span class="at">-rnaseq:</span>1.0.0 Rscript tests<span class="at">/validate_environment</span>.R</span></code></pre></div>
+<p>The local project directory <code>Docker/</code> is thereby connected to the <code>/workspace</code> directory inside the container.</p>
+<p>This enables the container to read scripts and write results directly to my local computer.</p>
+<p>This is important because files stored exclusively within a temporary container may be lost when the container is removed.</p>
+</div>
+<div id="package-validation-results" class="section level3 unnumbered hasAnchor">
+<h3>Package validation results<a href="reproducible-bioinformatics-with-docker.html#package-validation-results" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<caption><span id="tab:docker-package-results">Table 1: </span>Package validation results.</caption>
+<thead>
+<tr class="header">
+<th align="left">Package</th>
+<th align="left">Version</th>
+<th align="left">Available</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">tidyverse</td>
+<td align="left">2.0.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">Rsubread</td>
+<td align="left">2.20.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">DESeq2</td>
+<td align="left">1.46.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">GOstats</td>
+<td align="left">2.72.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">pheatmap</td>
+<td align="left">1.0.13</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">AnnotationDbi</td>
+<td align="left">1.68.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">org.Hs.eg.db</td>
+<td align="left">3.20.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">rmarkdown</td>
+<td align="left">2.33</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">knitr</td>
+<td align="left">1.53</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>All nine required R packages were loaded successfully.</p>
+<p>The validated software versions were exported to <code>package_validation.csv</code>. Additionally, information about the computational environment was saved to <code>sessionInfo.txt</code> using <code>sessionInfo()</code>.</p>
+</div>
+</div>
+<div id="functional-deseq2-validation" class="section level2 unnumbered hasAnchor">
+<h2>Functional DESeq2 validation<a href="reproducible-bioinformatics-with-docker.html#functional-deseq2-validation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="objective" class="section level3 unnumbered hasAnchor">
+<h3>Objective<a href="reproducible-bioinformatics-with-docker.html#objective" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>In addition to verifying the installed packages, I wanted to demonstrate that the Docker image could be used to perform a bioinformatics analysis.</p>
+<p>For this purpose, a separate demonstration analysis was developed using DESeq2 and simulated gene expression data.</p>
+<p>The demonstration is based on the general experimental design of the original bulk RNA-seq project but does not contain any original biological sequencing data.</p>
+</div>
+<div id="simulation-design" class="section level3 unnumbered hasAnchor">
+<h3>Simulation design<a href="reproducible-bioinformatics-with-docker.html#simulation-design" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Property</th>
+<th align="left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Number of genes</td>
+<td align="left">1000</td>
+</tr>
+<tr class="even">
+<td align="left">Number of samples</td>
+<td align="left">6</td>
+</tr>
+<tr class="odd">
+<td align="left">Conditions</td>
+<td align="left">Kidney and Brain</td>
+</tr>
+<tr class="even">
+<td align="left">Samples per condition</td>
+<td align="left">3</td>
+</tr>
+<tr class="odd">
+<td align="left">Simulated DE genes</td>
+<td align="left">100</td>
+</tr>
+<tr class="even">
+<td align="left">Random seed</td>
+<td align="left">42</td>
+</tr>
+<tr class="odd">
+<td align="left">Significance threshold</td>
+<td align="left">0.05</td>
+</tr>
+</tbody>
+</table>
+<p>The count data were generated using a negative binomial distribution.</p>
+<p>For the first 100 genes, the counts in the Brain condition were multiplied by four to simulate a difference in expression.</p>
+<p>Consequently, the genes assigned simulated expression differences are known in advance.</p>
+</div>
+<div id="generation-of-count-data" class="section level3 unnumbered hasAnchor">
+<h3>Generation of count data<a href="reproducible-bioinformatics-with-docker.html#generation-of-count-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="reproducible-bioinformatics-with-docker.html#cb17-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb17-2"><a href="reproducible-bioinformatics-with-docker.html#cb17-2" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="reproducible-bioinformatics-with-docker.html#cb17-3" tabindex="-1"></a>n_genes <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb17-4"><a href="reproducible-bioinformatics-with-docker.html#cb17-4" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="reproducible-bioinformatics-with-docker.html#cb17-5" tabindex="-1"></a>n_samples <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb17-6"><a href="reproducible-bioinformatics-with-docker.html#cb17-6" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="reproducible-bioinformatics-with-docker.html#cb17-7" tabindex="-1"></a>condition <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb17-8"><a href="reproducible-bioinformatics-with-docker.html#cb17-8" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Kidney&quot;</span>, <span class="st">&quot;Brain&quot;</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb17-9"><a href="reproducible-bioinformatics-with-docker.html#cb17-9" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Kidney&quot;</span>, <span class="st">&quot;Brain&quot;</span>)</span>
+<span id="cb17-10"><a href="reproducible-bioinformatics-with-docker.html#cb17-10" tabindex="-1"></a>)</span>
+<span id="cb17-11"><a href="reproducible-bioinformatics-with-docker.html#cb17-11" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="reproducible-bioinformatics-with-docker.html#cb17-12" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
+<span id="cb17-13"><a href="reproducible-bioinformatics-with-docker.html#cb17-13" tabindex="-1"></a>  <span class="fu">rnbinom</span>(</span>
+<span id="cb17-14"><a href="reproducible-bioinformatics-with-docker.html#cb17-14" tabindex="-1"></a>    n_genes <span class="sc">*</span> n_samples,</span>
+<span id="cb17-15"><a href="reproducible-bioinformatics-with-docker.html#cb17-15" tabindex="-1"></a>    <span class="at">mu =</span> <span class="dv">100</span>,</span>
+<span id="cb17-16"><a href="reproducible-bioinformatics-with-docker.html#cb17-16" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">10</span></span>
+<span id="cb17-17"><a href="reproducible-bioinformatics-with-docker.html#cb17-17" tabindex="-1"></a>  ),</span>
+<span id="cb17-18"><a href="reproducible-bioinformatics-with-docker.html#cb17-18" tabindex="-1"></a>  <span class="at">nrow =</span> n_genes,</span>
+<span id="cb17-19"><a href="reproducible-bioinformatics-with-docker.html#cb17-19" tabindex="-1"></a>  <span class="at">ncol =</span> n_samples</span>
+<span id="cb17-20"><a href="reproducible-bioinformatics-with-docker.html#cb17-20" tabindex="-1"></a>)</span>
+<span id="cb17-21"><a href="reproducible-bioinformatics-with-docker.html#cb17-21" tabindex="-1"></a></span>
+<span id="cb17-22"><a href="reproducible-bioinformatics-with-docker.html#cb17-22" tabindex="-1"></a><span class="fu">rownames</span>(counts) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
+<span id="cb17-23"><a href="reproducible-bioinformatics-with-docker.html#cb17-23" tabindex="-1"></a>  <span class="st">&quot;Gene_&quot;</span>, <span class="fu">seq_len</span>(n_genes)</span>
+<span id="cb17-24"><a href="reproducible-bioinformatics-with-docker.html#cb17-24" tabindex="-1"></a>)</span>
+<span id="cb17-25"><a href="reproducible-bioinformatics-with-docker.html#cb17-25" tabindex="-1"></a></span>
+<span id="cb17-26"><a href="reproducible-bioinformatics-with-docker.html#cb17-26" tabindex="-1"></a><span class="fu">colnames</span>(counts) <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb17-27"><a href="reproducible-bioinformatics-with-docker.html#cb17-27" tabindex="-1"></a>  <span class="st">&quot;Kidney_1&quot;</span>,</span>
+<span id="cb17-28"><a href="reproducible-bioinformatics-with-docker.html#cb17-28" tabindex="-1"></a>  <span class="st">&quot;Kidney_2&quot;</span>,</span>
+<span id="cb17-29"><a href="reproducible-bioinformatics-with-docker.html#cb17-29" tabindex="-1"></a>  <span class="st">&quot;Kidney_3&quot;</span>,</span>
+<span id="cb17-30"><a href="reproducible-bioinformatics-with-docker.html#cb17-30" tabindex="-1"></a>  <span class="st">&quot;Brain_1&quot;</span>,</span>
+<span id="cb17-31"><a href="reproducible-bioinformatics-with-docker.html#cb17-31" tabindex="-1"></a>  <span class="st">&quot;Brain_2&quot;</span>,</span>
+<span id="cb17-32"><a href="reproducible-bioinformatics-with-docker.html#cb17-32" tabindex="-1"></a>  <span class="st">&quot;Brain_3&quot;</span></span>
+<span id="cb17-33"><a href="reproducible-bioinformatics-with-docker.html#cb17-33" tabindex="-1"></a>)</span>
+<span id="cb17-34"><a href="reproducible-bioinformatics-with-docker.html#cb17-34" tabindex="-1"></a></span>
+<span id="cb17-35"><a href="reproducible-bioinformatics-with-docker.html#cb17-35" tabindex="-1"></a>counts[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">4</span><span class="sc">:</span><span class="dv">6</span>] <span class="ot">&lt;-</span> counts[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">4</span><span class="sc">:</span><span class="dv">6</span>] <span class="sc">*</span> <span class="dv">4</span></span>
+<span id="cb17-36"><a href="reproducible-bioinformatics-with-docker.html#cb17-36" tabindex="-1"></a></span>
+<span id="cb17-37"><a href="reproducible-bioinformatics-with-docker.html#cb17-37" tabindex="-1"></a>sample_metadata <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb17-38"><a href="reproducible-bioinformatics-with-docker.html#cb17-38" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="fu">colnames</span>(counts),</span>
+<span id="cb17-39"><a href="reproducible-bioinformatics-with-docker.html#cb17-39" tabindex="-1"></a>  <span class="at">condition =</span> condition</span>
+<span id="cb17-40"><a href="reproducible-bioinformatics-with-docker.html#cb17-40" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="differential-gene-expression" class="section level3 unnumbered hasAnchor">
+<h3>Differential Gene Expression<a href="reproducible-bioinformatics-with-docker.html#differential-gene-expression" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="reproducible-bioinformatics-with-docker.html#cb18-1" tabindex="-1"></a><span class="fu">library</span>(DESeq2)</span>
+<span id="cb18-2"><a href="reproducible-bioinformatics-with-docker.html#cb18-2" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="reproducible-bioinformatics-with-docker.html#cb18-3" tabindex="-1"></a>dds <span class="ot">&lt;-</span> <span class="fu">DESeqDataSetFromMatrix</span>(</span>
+<span id="cb18-4"><a href="reproducible-bioinformatics-with-docker.html#cb18-4" tabindex="-1"></a>  <span class="at">countData =</span> counts,</span>
+<span id="cb18-5"><a href="reproducible-bioinformatics-with-docker.html#cb18-5" tabindex="-1"></a>  <span class="at">colData =</span> sample_metadata,</span>
+<span id="cb18-6"><a href="reproducible-bioinformatics-with-docker.html#cb18-6" tabindex="-1"></a>  <span class="at">design =</span> <span class="sc">~</span> condition</span>
+<span id="cb18-7"><a href="reproducible-bioinformatics-with-docker.html#cb18-7" tabindex="-1"></a>)</span>
+<span id="cb18-8"><a href="reproducible-bioinformatics-with-docker.html#cb18-8" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="reproducible-bioinformatics-with-docker.html#cb18-9" tabindex="-1"></a>dds <span class="ot">&lt;-</span> <span class="fu">DESeq</span>(dds)</span>
+<span id="cb18-10"><a href="reproducible-bioinformatics-with-docker.html#cb18-10" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="reproducible-bioinformatics-with-docker.html#cb18-11" tabindex="-1"></a>results_deseq2 <span class="ot">&lt;-</span> <span class="fu">results</span>(</span>
+<span id="cb18-12"><a href="reproducible-bioinformatics-with-docker.html#cb18-12" tabindex="-1"></a>  dds,</span>
+<span id="cb18-13"><a href="reproducible-bioinformatics-with-docker.html#cb18-13" tabindex="-1"></a>  <span class="at">contrast =</span> <span class="fu">c</span>(<span class="st">&quot;condition&quot;</span>, <span class="st">&quot;Brain&quot;</span>, <span class="st">&quot;Kidney&quot;</span>),</span>
+<span id="cb18-14"><a href="reproducible-bioinformatics-with-docker.html#cb18-14" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span></span>
+<span id="cb18-15"><a href="reproducible-bioinformatics-with-docker.html#cb18-15" tabindex="-1"></a>)</span>
+<span id="cb18-16"><a href="reproducible-bioinformatics-with-docker.html#cb18-16" tabindex="-1"></a></span>
+<span id="cb18-17"><a href="reproducible-bioinformatics-with-docker.html#cb18-17" tabindex="-1"></a><span class="fu">summary</span>(results_deseq2)</span></code></pre></div>
+<p>DESeq2 performs normalization, dispersion estimation and statistical modeling, among other steps, to investigate differences in gene expression between the two conditions.</p>
+<p>The complete analysis script is available at:</p>
+<p><code>Docker/tests/test_deseq2.R</code></p>
+</div>
+<div id="execution-within-docker" class="section level3 unnumbered hasAnchor">
+<h3>Execution within Docker<a href="reproducible-bioinformatics-with-docker.html#execution-within-docker" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The demonstration analysis was performed using:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode cmd"><code class="sourceCode dosbat"><span id="cb19-1"><a href="reproducible-bioinformatics-with-docker.html#cb19-1" tabindex="-1"></a>docker run -<span class="at">-rm</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="pp">%</span><span class="va">cd</span><span class="pp">%</span><span class="st">/Docker:/workspace&quot;</span> bulk<span class="at">-rnaseq:</span>1.0.0 Rscript tests<span class="at">/test_deseq2</span>.R</span></code></pre></div>
+<p>The analysis was executed entirely within the container environment.</p>
+<p>The generated results were saved to my local computer through the bind mount.</p>
+</div>
+</div>
+<div id="functional-validation-results" class="section level2 unnumbered hasAnchor">
+<h2>Functional validation results<a href="reproducible-bioinformatics-with-docker.html#functional-validation-results" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="summary-of-the-analytical-results" class="section level3 unnumbered hasAnchor">
+<h3>Summary of the analytical results<a href="reproducible-bioinformatics-with-docker.html#summary-of-the-analytical-results" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<caption><span id="tab:docker-functional-results">Table 2: </span>Results of the functional DESeq2 validation.</caption>
+<thead>
+<tr class="header">
+<th align="left">Metric</th>
+<th align="right">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Number of genes</td>
+<td align="right">1000</td>
+</tr>
+<tr class="even">
+<td align="left">Number of samples</td>
+<td align="right">6</td>
+</tr>
+<tr class="odd">
+<td align="left">Simulated DE genes</td>
+<td align="right">100</td>
+</tr>
+<tr class="even">
+<td align="left">Significant genes</td>
+<td align="right">122</td>
+</tr>
+<tr class="odd">
+<td align="left">True positives</td>
+<td align="right">98</td>
+</tr>
+<tr class="even">
+<td align="left">False positives</td>
+<td align="right">24</td>
+</tr>
+<tr class="odd">
+<td align="left">False negatives</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="left">True negatives</td>
+<td align="right">876</td>
+</tr>
+</tbody>
+</table>
+<p>Of the 100 simulated differentially expressed genes, 98 were identified as statistically significant.</p>
+<p>A total of 122 genes were classified as significant, of which 100 had a positive log2 fold change and 22 had a negative log2 fold change.</p>
+</div>
+<div id="classification-results" class="section level3 unnumbered hasAnchor">
+<h3>Classification results<a href="reproducible-bioinformatics-with-docker.html#classification-results" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<caption><span id="tab:docker-confusion-matrix">Table 3: </span>Comparison between simulated expression differences and statistical classification.</caption>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="right">Significant</th>
+<th align="right">Not significant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Simulated DE</td>
+<td align="right">98</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="left">No simulated DE</td>
+<td align="right">24</td>
+<td align="right">876</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><span id="tab:docker-performance-metrics">Table 4: </span>Descriptive performance metrics of the simulated analysis.</caption>
+<thead>
+<tr class="header">
+<th align="left">Metric</th>
+<th align="right">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Sensitivity</td>
+<td align="right">98.00</td>
+</tr>
+<tr class="even">
+<td align="left">Specificity</td>
+<td align="right">97.33</td>
+</tr>
+<tr class="odd">
+<td align="left">Precision</td>
+<td align="right">80.33</td>
+</tr>
+<tr class="even">
+<td align="left">Accuracy</td>
+<td align="right">97.40</td>
+</tr>
+<tr class="odd">
+<td align="left">False Discovery Proportion</td>
+<td align="right">19.67</td>
+</tr>
+<tr class="even">
+<td align="left">F1-score</td>
+<td align="right">88.29</td>
+</tr>
+</tbody>
+</table>
+<p>The analysis detected 98% of the simulated DE genes.</p>
+<p>However, the relatively high False Discovery Proportion indicates that genes without simulated differential expression were also classified as significant.</p>
+<p>These results should be interpreted cautiously. The simulation has a simple design, and directly multiplying counts affects both the mean and the variance structure.</p>
+<p>The demonstration is therefore not intended as a comprehensive statistical benchmark of DESeq2, but solely as a functional validation of the Docker environment.</p>
+</div>
+<div id="volcano-plot" class="section level3 unnumbered hasAnchor">
+<h3>Volcano plot<a href="reproducible-bioinformatics-with-docker.html#volcano-plot" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:docker-volcano-plot"></span>
+<img src="Docker/results/volcano_plot.png" alt="Volcano plot of the simulated Brain versus Kidney DESeq2 analysis." width="85%" />
+<p class="caption">
+Figure 1: Volcano plot of the simulated Brain versus Kidney DESeq2 analysis.
+</p>
+</div>
+<p>The volcano plot visualizes the relationship between the log2 fold change and the negative log10 transformation of the adjusted p-value.</p>
+<p>The horizontal dashed line indicates the significance threshold of 0.05.</p>
+<p>The presence of predominantly highly significant positive fold changes corresponds to the simulated increase in expression within the Brain condition.</p>
+<p>Because the data are entirely simulated, no biological conclusions can be drawn from these results regarding actual differences between kidney and brain tissue.</p>
+</div>
+</div>
+<div id="reproducibility" class="section level2 unnumbered hasAnchor">
+<h2>Reproducibility<a href="reproducible-bioinformatics-with-docker.html#reproducibility" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="method" class="section level3 unnumbered hasAnchor">
+<h3>Method<a href="reproducible-bioinformatics-with-docker.html#method" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>To investigate computational reproducibility, the DESeq2 validation script was executed twice in separate Docker containers.</p>
+<p>Both executions used the same components:</p>
+<ul>
+<li>Docker image bulk-rnaseq:1.0.0.</li>
+<li>R 4.4.2.</li>
+<li>Bioconductor 3.20.</li>
+<li>DESeq2 1.46.0.</li>
+<li>The same R script.</li>
+<li>Random seed 42.</li>
+<li>Significance threshold 0.05.</li>
+</ul>
+<p>The exported differential expression results and validation summaries were subsequently imported and compared.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="reproducible-bioinformatics-with-docker.html#cb20-1" tabindex="-1"></a><span class="co"># Import the results of the first execution</span></span>
+<span id="cb20-2"><a href="reproducible-bioinformatics-with-docker.html#cb20-2" tabindex="-1"></a>first_run <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb20-3"><a href="reproducible-bioinformatics-with-docker.html#cb20-3" tabindex="-1"></a>  <span class="st">&quot;Docker/results/deseq2_results.csv&quot;</span></span>
+<span id="cb20-4"><a href="reproducible-bioinformatics-with-docker.html#cb20-4" tabindex="-1"></a>)</span>
+<span id="cb20-5"><a href="reproducible-bioinformatics-with-docker.html#cb20-5" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="reproducible-bioinformatics-with-docker.html#cb20-6" tabindex="-1"></a>first_summary <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb20-7"><a href="reproducible-bioinformatics-with-docker.html#cb20-7" tabindex="-1"></a>  <span class="st">&quot;Docker/results/test_results.csv&quot;</span></span>
+<span id="cb20-8"><a href="reproducible-bioinformatics-with-docker.html#cb20-8" tabindex="-1"></a>)</span></code></pre></div>
+<p>The analysis is then executed again in a separate Docker container.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode cmd"><code class="sourceCode dosbat"><span id="cb21-1"><a href="reproducible-bioinformatics-with-docker.html#cb21-1" tabindex="-1"></a>docker run -<span class="at">-rm</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="pp">%</span><span class="va">cd</span><span class="pp">%</span><span class="st">/Docker:/workspace&quot;</span> bulk<span class="at">-rnaseq:</span>1.0.0 Rscript tests<span class="at">/test_deseq2</span>.R</span></code></pre></div>
+<p>After the second execution has been completed, the new results are imported and compared with the results of the first execution.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="reproducible-bioinformatics-with-docker.html#cb22-1" tabindex="-1"></a><span class="co"># Import the results of the second execution</span></span>
+<span id="cb22-2"><a href="reproducible-bioinformatics-with-docker.html#cb22-2" tabindex="-1"></a>second_run <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb22-3"><a href="reproducible-bioinformatics-with-docker.html#cb22-3" tabindex="-1"></a>  <span class="st">&quot;Docker/results/deseq2_results.csv&quot;</span></span>
+<span id="cb22-4"><a href="reproducible-bioinformatics-with-docker.html#cb22-4" tabindex="-1"></a>)</span>
+<span id="cb22-5"><a href="reproducible-bioinformatics-with-docker.html#cb22-5" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="reproducible-bioinformatics-with-docker.html#cb22-6" tabindex="-1"></a>second_summary <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb22-7"><a href="reproducible-bioinformatics-with-docker.html#cb22-7" tabindex="-1"></a>  <span class="st">&quot;Docker/results/test_results.csv&quot;</span></span>
+<span id="cb22-8"><a href="reproducible-bioinformatics-with-docker.html#cb22-8" tabindex="-1"></a>)</span>
+<span id="cb22-9"><a href="reproducible-bioinformatics-with-docker.html#cb22-9" tabindex="-1"></a></span>
+<span id="cb22-10"><a href="reproducible-bioinformatics-with-docker.html#cb22-10" tabindex="-1"></a><span class="co"># Compare both executions</span></span>
+<span id="cb22-11"><a href="reproducible-bioinformatics-with-docker.html#cb22-11" tabindex="-1"></a><span class="fu">identical</span>(first_run, second_run)</span>
+<span id="cb22-12"><a href="reproducible-bioinformatics-with-docker.html#cb22-12" tabindex="-1"></a></span>
+<span id="cb22-13"><a href="reproducible-bioinformatics-with-docker.html#cb22-13" tabindex="-1"></a><span class="fu">identical</span>(first_summary, second_summary)</span></code></pre></div>
+</div>
+<div id="reproducibility-test-results" class="section level3 unnumbered hasAnchor">
+<h3>Reproducibility test results<a href="reproducible-bioinformatics-with-docker.html#reproducibility-test-results" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<caption><span id="tab:docker-reproducibility-results">Table 5: </span>Comparison of two separate executions using the same Docker image.</caption>
+<thead>
+<tr class="header">
+<th align="left">Reproducibility test</th>
+<th align="left">Identical results</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Differential expression results</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">Validation summary</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>Both comparisons returned <code>TRUE</code>.</p>
+<p>This demonstrates that the two separate executions using the same Docker image, analysis code and random seed produced identical exported analytical results.</p>
+<p>This test supports computational reproducibility within the tested environment.</p>
+<p>However, it has not been investigated whether a future rebuild of the Docker image or execution on different hardware would also produce exactly the same results.</p>
+</div>
+</div>
+<div id="publication-on-docker-hub" class="section level2 unnumbered hasAnchor">
+<h2>Publication on Docker Hub<a href="reproducible-bioinformatics-with-docker.html#publication-on-docker-hub" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="distribution-of-the-docker-image" class="section level3 unnumbered hasAnchor">
+<h3>Distribution of the Docker image<a href="reproducible-bioinformatics-with-docker.html#distribution-of-the-docker-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Following successful validation, the Docker image was published on Docker Hub.</p>
+<p>This allows other users to retrieve the built software environment without first reinstalling all R packages.</p>
+<p>The local image was first assigned a tag referring to my Docker Hub account.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="reproducible-bioinformatics-with-docker.html#cb23-1" tabindex="-1"></a><span class="ex">docker</span> tag bulk-rnaseq:1.0.0 mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>The image was subsequently published.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="reproducible-bioinformatics-with-docker.html#cb24-1" tabindex="-1"></a><span class="ex">docker</span> push mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>The publication was completed successfully.</p>
+</div>
+<div id="docker-environment-for-bulk-rna-seq" class="section level3 unnumbered hasAnchor docker-product-card">
+<h3>Docker environment for bulk RNA-seq<a href="reproducible-bioinformatics-with-docker.html#docker-environment-for-bulk-rna-seq" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Author:</strong> Maurice Boedart</p>
+<p><strong>Base image:</strong> Bioconductor 3.20</p>
+<p><strong>R version:</strong> 4.4.2</p>
+<p><strong>Validation status:</strong> All nine R packages loaded successfully</p>
+<p><strong>Functional validation:</strong> DESeq2 analysis completed successfully</p>
+<p><strong>Reproducibility:</strong> Both comparisons produced identical results</p>
+<p><strong>Availability:</strong> Publicly available through Docker Hub</p>
+<p><a class="docker-hub-button"
+   href="https://hub.docker.com/r/mauriceboedart/bulk-rnaseq"
+   target="_blank"
+   rel="noopener noreferrer">
+View the Docker Hub repository ↗
+</a></p>
+</div>
+<div id="using-the-published-image" class="section level3 unnumbered hasAnchor">
+<h3>Using the published image<a href="reproducible-bioinformatics-with-docker.html#using-the-published-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The image can be retrieved using:</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="reproducible-bioinformatics-with-docker.html#cb25-1" tabindex="-1"></a><span class="ex">docker</span> pull mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>An interactive R session can be started using:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="reproducible-bioinformatics-with-docker.html#cb26-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>The validation scripts are available separately in the GitHub repository of my portfolio.</p>
+<p>Following publication, the image was retrieved again, and package validation was successfully repeated.</p>
+<p>During this verification, existing local image layers could be reused. A fully independent distribution test on another computer has not yet been performed.</p>
+</div>
+</div>
+<div id="problems-and-solutions" class="section level2 unnumbered hasAnchor">
+<h2>Problems and solutions<a href="reproducible-bioinformatics-with-docker.html#problems-and-solutions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Several technical and methodological considerations were identified during development and validation.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Problem or consideration</th>
+<th align="left">Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Differences between the local R installation and container environment</td>
+<td align="left">Verified the R and Bioconductor versions within the container.</td>
+</tr>
+<tr class="even">
+<td align="left">Limited available memory</td>
+<td align="left">Restricted parallel package installation and compilation.</td>
+</tr>
+<tr class="odd">
+<td align="left">Hidden configuration files in RStudio</td>
+<td align="left">Made hidden files visible or opened them directly.</td>
+</tr>
+<tr class="even">
+<td align="left">Local scripts not automatically available within Docker</td>
+<td align="left">Applied bind mounts.</td>
+</tr>
+<tr class="odd">
+<td align="left">Potential loss of results after container removal</td>
+<td align="left">Saved results locally through the bind mount.</td>
+</tr>
+<tr class="even">
+<td align="left">Different significance thresholds in DESeq2 and custom classification</td>
+<td align="left">Explicitly set alpha to 0.05.</td>
+</tr>
+<tr class="odd">
+<td align="left">Unnecessary NULL output in the summary</td>
+<td align="left">Called summary() directly.</td>
+</tr>
+<tr class="even">
+<td align="left">Inadequate parametric dispersion fit</td>
+<td align="left">Accepted and documented the automatic local dispersion fit.</td>
+</tr>
+<tr class="odd">
+<td align="left">Software dependencies not automatically validated</td>
+<td align="left">Developed a separate package validation script.</td>
+</tr>
+</tbody>
+</table>
+<p>The functional DESeq2 analysis was completed successfully despite the message regarding the dispersion fit.</p>
+</div>
+<div id="documentation-and-final-product" class="section level2 unnumbered hasAnchor">
+<h2>Documentation and final product<a href="reproducible-bioinformatics-with-docker.html#documentation-and-final-product" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The final product consists of a publicly available Docker image and a documented project structure within my GitHub portfolio.</p>
+<p>The documentation is provided in <code>Docker/README.md</code>.</p>
+<p>It describes, among other topics:</p>
+<ul>
+<li>The purpose of the software environment.</li>
+<li>The required software.</li>
+<li>The validated package versions.</li>
+<li>Building the Docker image.</li>
+<li>Downloading the published image.</li>
+<li>Executing the validation scripts.</li>
+<li>The generated results.</li>
+<li>The reproducibility test.</li>
+<li>The limitations of the product.</li>
+</ul>
+<p>This provides users with the information required to independently use the software environment and demonstration analysis.</p>
+</div>
+<div id="limitations" class="section level2 unnumbered hasAnchor">
+<h2>Limitations<a href="reproducible-bioinformatics-with-docker.html#limitations" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Although the Docker image was successfully developed and tested, several limitations remain.</p>
+<p>First, the original bulk RNA-seq analysis was not rerun. The demonstration is based exclusively on simulated count data.</p>
+<p>Second, the packages required for alignment, read counting and GO enrichment were validated for successful loading, but these analytical methods were not individually tested for functionality within the container.</p>
+<p>Additionally, it has not been established whether all software versions correspond to the original computational environment of the HU server.</p>
+<p>Although the Dockerfile uses a specific Bioconductor release, the individual package versions are not fully pinned. A future rebuild may therefore result in differences in software versions.</p>
+<p>Furthermore, reproducibility was investigated exclusively using the same Docker image on my own computer. Execution on different hardware platforms has not yet been investigated.</p>
+<p>These limitations mean that the product should be considered a validated bioinformatics software environment with a reproducible DESeq2 demonstration rather than a fully reproduced RNA-seq pipeline.</p>
+</div>
+<div id="reflection-on-my-learning-process" class="section level2 unnumbered hasAnchor">
+<h2>Reflection on my learning process<a href="reproducible-bioinformatics-with-docker.html#reflection-on-my-learning-process" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="development-of-technical-skills" class="section level3 unnumbered hasAnchor">
+<h3>Development of technical skills<a href="reproducible-bioinformatics-with-docker.html#development-of-technical-skills" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Before starting this assignment, I had no practical experience with Docker.</p>
+<p>During its implementation, I learned how Docker images and containers are used to make computational software environments available.</p>
+<p>I gained experience in:</p>
+<ul>
+<li>Downloading and running existing Docker images.</li>
+<li>Developing a Dockerfile.</li>
+<li>Building and tagging a custom image.</li>
+<li>Installing R packages within Docker.</li>
+<li>Connecting local files through bind mounts.</li>
+<li>Executing R scripts within a container.</li>
+<li>Functionally validating bioinformatics software.</li>
+<li>Investigating computational reproducibility.</li>
+<li>Publishing an image on Docker Hub.</li>
+</ul>
+<p>An important insight was that successfully installing software does not automatically mean that the software functions correctly. Therefore, a separate functional analysis was performed in addition to package validation.</p>
+<p>I also learned that containerization represents only one component of reproducible scientific research. The analysis code, input data, settings and software versions remain equally important.</p>
+</div>
+<div id="reflection-on-the-original-planning" class="section level3 unnumbered hasAnchor">
+<h3>Reflection on the original planning<a href="reproducible-bioinformatics-with-docker.html#reflection-on-the-original-planning" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The original plan involved a time investment of 32 hours distributed across several weeks.</p>
+<p>Due to other academic commitments and board responsibilities, I started the practical implementation later than originally planned.</p>
+<p>To make the assignment achievable, I adjusted the scope of the product. Instead of rerunning a complete RNA-seq workflow starting from raw sequencing data, I used an existing analysis as the basis for identifying the required software environment.</p>
+<p>This allowed me to concentrate on the primary learning objective: developing, running, validating and publishing a Docker image.</p>
+<p>This approach taught me the importance of distinguishing between the essential functionality of a software product and additional opportunities for expansion.</p>
+</div>
+<div id="further-professional-development" class="section level3 unnumbered hasAnchor">
+<h3>Further professional development<a href="reproducible-bioinformatics-with-docker.html#further-professional-development" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>This assignment represents my first practical introduction to containerization within bioinformatics and data engineering.</p>
+<p>In the future, I aim to further develop my understanding of:</p>
+<ul>
+<li>Fully pinning software versions.</li>
+<li>Automated testing within Docker.</li>
+<li>Optimizing Docker image sizes.</li>
+<li>Workflow management systems such as Snakemake and Nextflow.</li>
+<li>Continuous integration and deployment (CI/CD).</li>
+<li>Running containers within HPC and cloud environments.</li>
+<li>Containerizing complete bioinformatics analysis pipelines.</li>
+</ul>
+<p>These topics align with my future graduation internship and professional ambition to combine biological data analysis with data engineering.</p>
+</div>
+</div>
+<div id="conclusion-1" class="section level2 unnumbered hasAnchor">
+<h2>Conclusion<a href="reproducible-bioinformatics-with-docker.html#conclusion-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>During this independent portfolio assignment, I developed a Docker image based on the software dependencies of a previously conducted bulk RNA-seq project.</p>
+<p>The developed image contains an R and Bioconductor environment in which all nine required R packages were loaded successfully.</p>
+<p>A simulated DESeq2 analysis demonstrated that the software environment can be used to perform differential gene expression analysis.</p>
+<p>Additionally, two separate container executions produced identical exported analytical results.</p>
+<p>The Docker image was successfully published on Docker Hub and accompanied by documentation.</p>
+<p>Through this assignment, I gained practical experience in containerization, software dependencies, functional validation, computational reproducibility and software distribution.</p>
+<p>These skills provide a relevant addition to my existing biological and analytical knowledge and support my further development in bioinformatics and data engineering.</p>
+</div>
+<div id="references" class="section level2 unnumbered hasAnchor">
+<h2>References<a href="reproducible-bioinformatics-with-docker.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li>Docker. <a href="https://docs.docker.com/">Docker documentation</a>.</li>
+<li>Docker. <a href="https://docs.docker.com/get-started/">Docker Get Started</a>.</li>
+<li>Docker. <a href="https://docs.docker.com/reference/dockerfile/">Dockerfile reference</a>.</li>
+<li>Docker. <a href="https://docs.docker.com/engine/storage/bind-mounts/">Bind mounts</a>.</li>
+<li>Bioconductor. <a href="https://bioconductor.org/help/docker/">Bioconductor Docker documentation</a>.</li>
+<li>Bioconductor. <a href="https://bioconductor.org/news/bioc_3_20_release/">Bioconductor 3.20</a>.</li>
+<li>Bioconductor. <a href="https://bioconductor.org/packages/3.20/bioc/html/DESeq2.html">DESeq2</a>.</li>
+</ul>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="career-vision-professional-development.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="data-management.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

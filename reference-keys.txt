@@ -1,3 +1,14 @@
+tab:docker-package-results
+tab:docker-functional-results
+tab:docker-confusion-matrix
+tab:docker-performance-metrics
+fig:docker-volcano-plot
+tab:docker-reproducibility-results
+fig:datamanagement-rnaseq-tree
+fig:datamanagement-rnaseq-readme
+fig:datamanagement-tree-screenshot
+fig:datamanagement-portfolio-tree
+fig:datamanagement-readme-screenshot
 tab:transparency-criteria
 tab:transparency-assessment
 tab:article-script-overview

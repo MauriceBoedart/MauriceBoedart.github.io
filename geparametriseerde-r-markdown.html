@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Geparametriseerde R Markdown | Portfolio – Data Science for Biology</title>
+  <meta name="description" content="Geparametriseerde R Markdown | Portfolio – Data Science for Biology" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Geparametriseerde R Markdown | Portfolio – Data Science for Biology" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Geparametriseerde R Markdown | Portfolio – Data Science for Biology" />
+  
+  
+  
+
+<meta name="author" content="Maurice Boedart" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="bronvermelding-projecticum.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Mijn Portfolio</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introductie</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#over-dit-portfolio"><i class="fa fa-check"></i>Over dit portfolio</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#kennis-en-vaardigheden"><i class="fa fa-check"></i>Kennis en vaardigheden</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#mijn-ontwikkeling"><i class="fa fa-check"></i>Mijn ontwikkeling</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#opbouw-van-het-portfolio"><i class="fa fa-check"></i>Opbouw van het portfolio</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html"><i class="fa fa-check"></i>Curriculum Vitae</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#professioneel-profiel"><i class="fa fa-check"></i>Professioneel profiel</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#technische-vaardigheden"><i class="fa fa-check"></i>Technische vaardigheden</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#programmeren-en-softwareontwikkeling"><i class="fa fa-check"></i>Programmeren en softwareontwikkeling</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#data-analyse-en-visualisatie"><i class="fa fa-check"></i>Data-analyse en visualisatie</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bio-informatica"><i class="fa fa-check"></i>Bio-informatica</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#reproduceerbaar-onderzoek"><i class="fa fa-check"></i>Reproduceerbaar onderzoek</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#vaardigheden-in-ontwikkeling"><i class="fa fa-check"></i>Vaardigheden in ontwikkeling</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#relevante-projecten"><i class="fa fa-check"></i>Relevante projecten</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#als-variant-database-assistant"><i class="fa fa-check"></i>ALS Variant Database Assistant</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#biodatatools"><i class="fa fa-check"></i>BioDataTools</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#transcriptomische-data-analyse"><i class="fa fa-check"></i>Transcriptomische data-analyse</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#geautomatiseerde-covid-19-rapportage"><i class="fa fa-check"></i>Geautomatiseerde COVID-19-rapportage</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#wetenschappelijke-reproduceerbaarheid"><i class="fa fa-check"></i>Wetenschappelijke reproduceerbaarheid</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#opleidingen"><i class="fa fa-check"></i>Opleidingen</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bachelor-biologie-en-medisch-laboratoriumonderzoek"><i class="fa fa-check"></i>Bachelor Biologie en medisch laboratoriumonderzoek</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#propedeuse-optometrie"><i class="fa fa-check"></i>Propedeuse Optometrie</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#sportmassage-en-verzorging"><i class="fa fa-check"></i>Sportmassage en Verzorging</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#energy-therapist"><i class="fa fa-check"></i>Energy Therapist</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#vmbo-tl-economie"><i class="fa fa-check"></i>VMBO-TL – Economie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#werkervaring"><i class="fa fa-check"></i>Werkervaring</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#laboratoriummedewerker"><i class="fa fa-check"></i>Laboratoriummedewerker</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#zelfstandig-sportmasseur"><i class="fa fa-check"></i>Zelfstandig sportmasseur</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bestuurservaring"><i class="fa fa-check"></i>Bestuurservaring</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#penningmeester"><i class="fa fa-check"></i>Penningmeester</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#certificaten"><i class="fa fa-check"></i>Certificaten</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#persoonlijke-vaardigheden"><i class="fa fa-check"></i>Persoonlijke vaardigheden</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#talen"><i class="fa fa-check"></i>Talen</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html"><i class="fa fa-check"></i>Toekomstvisie &amp; Professionele Ontwikkeling</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#introductie-1"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#professionele-ambitie"><i class="fa fa-check"></i>Professionele ambitie</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#mijn-droombaan"><i class="fa fa-check"></i>Mijn droombaan</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#internationale-en-locatieonafhankelijke-werkomgeving"><i class="fa fa-check"></i>Internationale en locatieonafhankelijke werkomgeving</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#huidige-kennis-en-vaardigheden"><i class="fa fa-check"></i>Huidige kennis en vaardigheden</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#biologische-en-analytische-kennis"><i class="fa fa-check"></i>Biologische en analytische kennis</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#programmeervaardigheden"><i class="fa fa-check"></i>Programmeervaardigheden</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#reproduceerbaar-onderzoek-1"><i class="fa fa-check"></i>Reproduceerbaar onderzoek</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#praktijkervaring-binnen-het-projecticum"><i class="fa fa-check"></i>Praktijkervaring binnen het Projecticum</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#competentieanalyse"><i class="fa fa-check"></i>Competentieanalyse</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#gewenste-professionele-ontwikkeling"><i class="fa fa-check"></i>Gewenste professionele ontwikkeling</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#python"><i class="fa fa-check"></i>Python</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#sql-en-biologische-databases"><i class="fa fa-check"></i>SQL en biologische databases</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#linux-bash-en-workflowautomatisering"><i class="fa fa-check"></i>Linux, Bash en workflowautomatisering</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#docker-en-containerisatie"><i class="fa fa-check"></i>Docker en containerisatie</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#softwareontwikkeling-en-data-engineering"><i class="fa fa-check"></i>Softwareontwikkeling en data engineering</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#hpc-en-cloud-computing"><i class="fa fa-check"></i>HPC en cloud computing</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#kunstmatige-intelligentie-en-llm-integratie"><i class="fa fa-check"></i>Kunstmatige intelligentie en LLM-integratie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#persoonlijk-ontwikkelplan"><i class="fa fa-check"></i>Persoonlijk ontwikkelplan</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#flexibiliteit-van-mijn-ontwikkelplan"><i class="fa fa-check"></i>Flexibiliteit van mijn ontwikkelplan</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#reflectie"><i class="fa fa-check"></i>Reflectie</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#conclusie"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html"><i class="fa fa-check"></i>Reproduceerbare bio-informatica met Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#introductie-2"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#motivatie-en-relevantie-voor-mijn-toekomstplan"><i class="fa fa-check"></i>Motivatie en relevantie voor mijn toekomstplan</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#leerdoelen"><i class="fa fa-check"></i>Leerdoelen</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#oorspronkelijke-planning"><i class="fa fa-check"></i>Oorspronkelijke planning</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#theoretische-achtergrond"><i class="fa fa-check"></i>Theoretische achtergrond</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#wat-is-docker"><i class="fa fa-check"></i>Wat is Docker?</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#belangrijke-docker-concepten"><i class="fa fa-check"></i>Belangrijke Docker-concepten</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#docker-binnen-bio-informatica"><i class="fa fa-check"></i>Docker binnen bio-informatica</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#selectie-van-de-bio-informatische-toepassing"><i class="fa fa-check"></i>Selectie van de bio-informatische toepassing</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#oorspronkelijk-bulk-rna-seq-project"><i class="fa fa-check"></i>Oorspronkelijk bulk RNA-seq-project</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#afbakening-van-de-opdracht"><i class="fa fa-check"></i>Afbakening van de opdracht</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#installatie-en-validatie-van-docker"><i class="fa fa-check"></i>Installatie en validatie van Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#docker-desktop"><i class="fa fa-check"></i>Docker Desktop</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#eerste-docker-container"><i class="fa fa-check"></i>Eerste Docker-container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#ontwikkeling-van-de-docker-image"><i class="fa fa-check"></i>Ontwikkeling van de Docker-image</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#projectstructuur"><i class="fa fa-check"></i>Projectstructuur</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#selectie-van-de-base-image"><i class="fa fa-check"></i>Selectie van de base image</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#dockerfile"><i class="fa fa-check"></i>Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#uitleg-van-de-dockerfile"><i class="fa fa-check"></i>Uitleg van de Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#dockerignore"><i class="fa fa-check"></i>Dockerignore</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#bouwen-van-de-image"><i class="fa fa-check"></i>Bouwen van de image</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#interactieve-container"><i class="fa fa-check"></i>Interactieve container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#validatie-van-de-softwareomgeving"><i class="fa fa-check"></i>Validatie van de softwareomgeving</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#packagevalidatie"><i class="fa fa-check"></i>Packagevalidatie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#bind-mounts"><i class="fa fa-check"></i>Bind mounts</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#resultaten-packagevalidatie"><i class="fa fa-check"></i>Resultaten packagevalidatie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#functionele-deseq2-validatie"><i class="fa fa-check"></i>Functionele DESeq2-validatie</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#doel"><i class="fa fa-check"></i>Doel</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#simulatieopzet"><i class="fa fa-check"></i>Simulatieopzet</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#genereren-van-de-count-data"><i class="fa fa-check"></i>Genereren van de count data</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#differential-gene-expression"><i class="fa fa-check"></i>Differential Gene Expression</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#uitvoering-binnen-docker"><i class="fa fa-check"></i>Uitvoering binnen Docker</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#resultaten-functionele-validatie"><i class="fa fa-check"></i>Resultaten functionele validatie</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#samenvatting-van-de-analyseresultaten"><i class="fa fa-check"></i>Samenvatting van de analyseresultaten</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#classificatieresultaten"><i class="fa fa-check"></i>Classificatieresultaten</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#volcano-plot"><i class="fa fa-check"></i>Volcano plot</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#reproduceerbaarheid"><i class="fa fa-check"></i>Reproduceerbaarheid</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#methode"><i class="fa fa-check"></i>Methode</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#resultaten-reproduceerbaarheidstest"><i class="fa fa-check"></i>Resultaten reproduceerbaarheidstest</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#publicatie-op-docker-hub"><i class="fa fa-check"></i>Publicatie op Docker Hub</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#distributie-van-de-docker-image"><i class="fa fa-check"></i>Distributie van de Docker-image</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#docker-omgeving-voor-bulk-rna-seq"><i class="fa fa-check"></i>Docker-omgeving voor bulk RNA-seq</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#de-gepubliceerde-image-gebruiken"><i class="fa fa-check"></i>De gepubliceerde image gebruiken</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#problemen-en-oplossingen"><i class="fa fa-check"></i>Problemen en oplossingen</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#documentatie-en-eindproduct"><i class="fa fa-check"></i>Documentatie en eindproduct</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#beperkingen"><i class="fa fa-check"></i>Beperkingen</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#reflectie-op-mijn-leerproces"><i class="fa fa-check"></i>Reflectie op mijn leerproces</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#ontwikkeling-van-technische-vaardigheden"><i class="fa fa-check"></i>Ontwikkeling van technische vaardigheden</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#reflectie-op-de-oorspronkelijke-planning"><i class="fa fa-check"></i>Reflectie op de oorspronkelijke planning</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#verdere-professionele-ontwikkeling"><i class="fa fa-check"></i>Verdere professionele ontwikkeling</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#conclusie-1"><i class="fa fa-check"></i>Conclusie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#geraadpleegde-bronnen"><i class="fa fa-check"></i>Geraadpleegde bronnen</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i>Data management</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-daur2"><i class="fa fa-check"></i>RNA-seq DAUR2</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#introductie-3"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#organisatie-van-de-projectbestanden"><i class="fa fa-check"></i>Organisatie van de projectbestanden</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#toepassing-van-guerilla-analytics"><i class="fa fa-check"></i>Toepassing van Guerilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#mappenstructuur-rna-seq-project"><i class="fa fa-check"></i>Mappenstructuur RNA-seq-project</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#readme-rna-seq-project"><i class="fa fa-check"></i>README RNA-seq-project</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository"><i class="fa fa-check"></i>Portfolio repository</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#organisatie-van-bestanden"><i class="fa fa-check"></i>Organisatie van bestanden</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#toepassing-van-guerilla-analytics-1"><i class="fa fa-check"></i>Toepassing van Guerilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#mappenstructuur-portfolio-repository"><i class="fa fa-check"></i>Mappenstructuur portfolio-repository</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#readme-portfolio-repository"><i class="fa fa-check"></i>README portfolio-repository</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#reflectie-1"><i class="fa fa-check"></i>Reflectie</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#conclusie-2"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html"><i class="fa fa-check"></i>Data-analyse reproduceren</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#inleiding"><i class="fa fa-check"></i>Inleiding</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#benodigde-packages-en-data-inlezen"><i class="fa fa-check"></i>Benodigde packages en data inlezen</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#data-inspecteren"><i class="fa fa-check"></i>Data inspecteren</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#datatypes-aanpassen"><i class="fa fa-check"></i>Datatypes aanpassen</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#controle-van-concentraties-en-ontbrekende-waarden"><i class="fa fa-check"></i>Controle van concentraties en ontbrekende waarden</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#visualisatie-van-de-ruwe-meetgegevens"><i class="fa fa-check"></i>Visualisatie van de ruwe meetgegevens</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#verschillende-experimentele-condities-en-controles"><i class="fa fa-check"></i>Verschillende experimentele condities en controles</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#negatieve-controle"><i class="fa fa-check"></i>Negatieve controle</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#positieve-controle"><i class="fa fa-check"></i>Positieve controle</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#vehicle-controle"><i class="fa fa-check"></i>Vehicle controle</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#normalisatie-van-de-meetgegevens"><i class="fa fa-check"></i>Normalisatie van de meetgegevens</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#nut-van-de-normalisatie"><i class="fa fa-check"></i>Nut van de normalisatie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#visualisatie-van-de-genormaliseerde-meetgegevens"><i class="fa fa-check"></i>Visualisatie van de genormaliseerde meetgegevens</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#vervolgonderzoek-dose-response-analyse"><i class="fa fa-check"></i>Vervolgonderzoek: dose-response-analyse</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#conclusie-3"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><i class="fa fa-check"></i>Reproduceerbaarheid van een wetenschappelijk artikel</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#artikelkeuze"><i class="fa fa-check"></i>Artikelkeuze</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#artikelreferentie"><i class="fa fa-check"></i>Artikelreferentie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#onderzoeksvraag"><i class="fa fa-check"></i>Onderzoeksvraag</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#methode-en-resultaten"><i class="fa fa-check"></i>Methode en resultaten</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#transparantiecriteria"><i class="fa fa-check"></i>Transparantiecriteria</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#beoordeling-van-de-transparantie"><i class="fa fa-check"></i>Beoordeling van de transparantie</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#interpretatie-van-de-transparantie"><i class="fa fa-check"></i>Interpretatie van de transparantie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#computational-reproducibility"><i class="fa fa-check"></i>Computational Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#beschikbaarheid-van-data-en-code"><i class="fa fa-check"></i>Beschikbaarheid van data en code</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#beschrijving-van-de-r-code"><i class="fa fa-check"></i>Beschrijving van de R-code</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#selectie-van-de-te-reproduceren-figuur"><i class="fa fa-check"></i>Selectie van de te reproduceren figuur</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#werking-van-de-geselecteerde-r-scripts"><i class="fa fa-check"></i>Werking van de geselecteerde R-scripts</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#leesbaarheid-van-de-r-code"><i class="fa fa-check"></i>Leesbaarheid van de R-code</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#softwareomgeving"><i class="fa fa-check"></i>Softwareomgeving</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#reproductie-van-figuur-1"><i class="fa fa-check"></i>Reproductie van figuur 1</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#logboek-reproduceerbaarheid"><i class="fa fa-check"></i>Logboek reproduceerbaarheid</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#resultaat-van-de-reproductie"><i class="fa fa-check"></i>Resultaat van de reproductie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#beoordeling-van-de-computationele-reproduceerbaarheid"><i class="fa fa-check"></i>Beoordeling van de computationele reproduceerbaarheid</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#conclusie-4"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html"><i class="fa fa-check"></i>R package: BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#introductie-4"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#ontwikkeling-van-het-package"><i class="fa fa-check"></i>Ontwikkeling van het package</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#packagestructuur"><i class="fa fa-check"></i>Packagestructuur</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#description"><i class="fa fa-check"></i>DESCRIPTION</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#namespace"><i class="fa fa-check"></i>NAMESPACE</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#functionaliteit-van-het-package"><i class="fa fa-check"></i>Functionaliteit van het package</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#check_missing"><i class="fa fa-check"></i>check_missing()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#remove_low_variance"><i class="fa fa-check"></i>remove_low_variance()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#summarize_groups"><i class="fa fa-check"></i>summarize_groups()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#plot_distribution"><i class="fa fa-check"></i>plot_distribution()</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#documentatie"><i class="fa fa-check"></i>Documentatie</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#roxygen2-documentatie"><i class="fa fa-check"></i>Roxygen2-documentatie</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#vignette"><i class="fa fa-check"></i>Vignette</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#kwaliteitscontrole"><i class="fa fa-check"></i>Kwaliteitscontrole</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#handmatige-functiecontrole"><i class="fa fa-check"></i>Handmatige functiecontrole</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#r-cmd-check"><i class="fa fa-check"></i>R CMD check</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#installatie-via-github"><i class="fa fa-check"></i>Installatie via GitHub</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#demonstratie-van-biodatatools"><i class="fa fa-check"></i>Demonstratie van BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#gesimuleerde-biologische-dataset"><i class="fa fa-check"></i>Gesimuleerde biologische dataset</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#inspectie-van-ontbrekende-waarden"><i class="fa fa-check"></i>Inspectie van ontbrekende waarden</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#filteren-op-lage-variantie"><i class="fa fa-check"></i>Filteren op lage variantie</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#beschrijvende-statistieken-per-groep"><i class="fa fa-check"></i>Beschrijvende statistieken per groep</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#datavisualisatie"><i class="fa fa-check"></i>Datavisualisatie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#beperkingen-1"><i class="fa fa-check"></i>Beperkingen</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#reflectie-2"><i class="fa fa-check"></i>Reflectie</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#conclusie-5"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="bronvermelding-projecticum.html"><a href="bronvermelding-projecticum.html"><i class="fa fa-check"></i>Bronvermelding: Projecticum</a>
+<ul>
+<li class="chapter" data-level="" data-path="bronvermelding-projecticum.html"><a href="bronvermelding-projecticum.html#introductie-5"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="bronvermelding-projecticum.html"><a href="bronvermelding-projecticum.html#referenties"><i class="fa fa-check"></i>Referenties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html"><i class="fa fa-check"></i>Geparametriseerde R Markdown</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#introductie-6"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#dataset"><i class="fa fa-check"></i>Dataset</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#kenmerken-van-de-dataset"><i class="fa fa-check"></i>Kenmerken van de dataset</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#relevante-variabelen"><i class="fa fa-check"></i>Relevante variabelen</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#verkennende-data-analyse-eda"><i class="fa fa-check"></i>Verkennende data-analyse (EDA)</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#data-import"><i class="fa fa-check"></i>Data-import</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#geografische-en-temporele-dekking"><i class="fa fa-check"></i>Geografische en temporele dekking</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#datumconversie"><i class="fa fa-check"></i>Datumconversie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#datakwaliteitscontrole"><i class="fa fa-check"></i>Datakwaliteitscontrole</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#ontwikkeling-van-de-analyse"><i class="fa fa-check"></i>Ontwikkeling van de analyse</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#initi%C3%ABle-datafiltering"><i class="fa fa-check"></i>Initiële datafiltering</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#beschrijvende-statistiek"><i class="fa fa-check"></i>Beschrijvende statistiek</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#eerste-visualisaties"><i class="fa fa-check"></i>Eerste visualisaties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#parametrisering"><i class="fa fa-check"></i>Parametrisering</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#yaml-configuratie"><i class="fa fa-check"></i>YAML-configuratie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#dynamische-datafiltering"><i class="fa fa-check"></i>Dynamische datafiltering</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#controle-op-lege-datasets"><i class="fa fa-check"></i>Controle op lege datasets</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#dynamische-rapportsubtitels"><i class="fa fa-check"></i>Dynamische rapportsubtitels</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#visualisatie"><i class="fa fa-check"></i>Visualisatie</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#niet-aaneengesloten-rapportageperioden"><i class="fa fa-check"></i>Niet-aaneengesloten rapportageperioden</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#covid-19-gevallen"><i class="fa fa-check"></i>COVID-19 gevallen</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#covid-19-sterfgevallen"><i class="fa fa-check"></i>COVID-19 sterfgevallen</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#geautomatiseerde-rapportage"><i class="fa fa-check"></i>Geautomatiseerde rapportage</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#nederland-januari-tot-en-met-maart-2021"><i class="fa fa-check"></i>Nederland – januari tot en met maart 2021</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#duitsland-april-tot-en-met-juni-2020"><i class="fa fa-check"></i>Duitsland – april tot en met juni 2020</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#itali%C3%AB-juli-tot-en-met-september-2022"><i class="fa fa-check"></i>Italië – juli tot en met september 2022</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#nederland-niet-aaneengesloten-maanden"><i class="fa fa-check"></i>Nederland – niet-aaneengesloten maanden</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#rapportgalerij"><i class="fa fa-check"></i>Rapportgalerij</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#validatie"><i class="fa fa-check"></i>Validatie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#beperkingen-2"><i class="fa fa-check"></i>Beperkingen</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#reflectie-3"><i class="fa fa-check"></i>Reflectie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#conclusie-6"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Portfolio – Data Science for Biology</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="geparametriseerde-r-markdown" class="section level1 unnumbered hasAnchor">
+<h1>Geparametriseerde R Markdown<a href="geparametriseerde-r-markdown.html#geparametriseerde-r-markdown" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="introductie-6" class="section level2 unnumbered hasAnchor">
+<h2>Introductie<a href="geparametriseerde-r-markdown.html#introductie-6" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Binnen Life Sciences Data Science worden regelmatig analyses uitgevoerd waarbij dezelfde analysemethoden worden toegepast op verschillende datasets, onderzoeksgroepen of tijdsperioden. Het handmatig aanpassen van analyses voor iedere afzonderlijke situatie is tijdrovend en vergroot de kans op fouten.</p>
+<p>Geparametriseerde R Markdown biedt hiervoor een oplossing. Door gebruik te maken van parameters kan hetzelfde rapport meerdere keren worden gegenereerd met verschillende invoerwaarden, zonder dat de onderliggende analysecode hoeft te worden aangepast.</p>
+<p>Voor deze opdracht heb ik een geautomatiseerd rapport ontwikkeld waarin het aantal gerapporteerde COVID-19-gevallen en sterfgevallen binnen Europa wordt gevisualiseerd. De gebruiker kan zelf een land, jaar en één of meerdere maanden selecteren.</p>
+<p>Het doel van deze opdracht is het ontwikkelen van een herbruikbare en reproduceerbare rapportageworkflow waarin data-import, dataverwerking, visualisatie en rapportage worden gecombineerd.</p>
+</div>
+<div id="dataset" class="section level2 unnumbered hasAnchor">
+<h2>Dataset<a href="geparametriseerde-r-markdown.html#dataset" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Voor deze opdracht is gebruikgemaakt van een dataset afkomstig van het European Centre for Disease Prevention and Control (ECDC). Deze dataset bevat dagelijks gerapporteerde COVID-19-gevallen en sterfgevallen binnen Europese landen.</p>
+<p>De oorspronkelijke dataset is beschikbaar via:</p>
+<p><a href="https://www.ecdc.europa.eu/en/publications-data/data-daily-new-cases-covid-19-eueea-country">European Centre for Disease Prevention and Control (ECDC)</a></p>
+<p>De dataset is lokaal opgeslagen als <code>data.csv</code> binnen de projectmap <code>COVID-19/data/</code>.</p>
+<div id="kenmerken-van-de-dataset" class="section level3 unnumbered hasAnchor">
+<h3>Kenmerken van de dataset<a href="geparametriseerde-r-markdown.html#kenmerken-van-de-dataset" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Characteristic</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Number of observations</td>
+<td align="right">28,729</td>
+</tr>
+<tr class="even">
+<td align="left">Number of variables</td>
+<td align="right">11</td>
+</tr>
+<tr class="odd">
+<td align="left">Number of countries</td>
+<td align="right">30</td>
+</tr>
+<tr class="even">
+<td align="left">First reporting date</td>
+<td align="right">2020-01-01</td>
+</tr>
+<tr class="odd">
+<td align="left">Last reporting date</td>
+<td align="right">2022-10-26</td>
+</tr>
+<tr class="even">
+<td align="left">Available years</td>
+<td align="right">2020–2022</td>
+</tr>
+<tr class="odd">
+<td align="left">File format</td>
+<td align="right">CSV</td>
+</tr>
+</tbody>
+</table>
+<p>De dataset bevat onder andere informatie over de rapportagedatum, het land, het aantal gerapporteerde besmettingen, het aantal sterfgevallen en de populatiegrootte.</p>
+</div>
+<div id="relevante-variabelen" class="section level3 unnumbered hasAnchor">
+<h3>Relevante variabelen<a href="geparametriseerde-r-markdown.html#relevante-variabelen" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>dateRep</code></td>
+<td align="left">Reporting date</td>
+</tr>
+<tr class="even">
+<td align="left"><code>day</code></td>
+<td align="left">Day of the month</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>month</code></td>
+<td align="left">Month of the year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>year</code></td>
+<td align="left">Reporting year</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>cases</code></td>
+<td align="left">Number of reported COVID-19 cases</td>
+</tr>
+<tr class="even">
+<td align="left"><code>deaths</code></td>
+<td align="left">Number of reported COVID-19-related deaths</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>countriesAndTerritories</code></td>
+<td align="left">Country or territory</td>
+</tr>
+<tr class="even">
+<td align="left"><code>geoId</code></td>
+<td align="left">Geographical identifier</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>countryterritoryCode</code></td>
+<td align="left">Country or territory code</td>
+</tr>
+<tr class="even">
+<td align="left"><code>popData2020</code></td>
+<td align="left">Population size in 2020</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>continentExp</code></td>
+<td align="left">Continent</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="verkennende-data-analyse-eda" class="section level2 unnumbered hasAnchor">
+<h2>Verkennende data-analyse (EDA)<a href="geparametriseerde-r-markdown.html#verkennende-data-analyse-eda" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Voordat het geautomatiseerde rapport werd ontwikkeld, heb ik een Exploratory Data Analysis (EDA) uitgevoerd. Het doel hiervan was inzicht te verkrijgen in de structuur, inhoud en kwaliteit van de dataset.</p>
+<p>De data-exploratie is uitgevoerd in een afzonderlijk R-script, genaamd <code>covid_exploration.R</code>.</p>
+<div id="data-import" class="section level3 unnumbered hasAnchor">
+<h3>Data-import<a href="geparametriseerde-r-markdown.html#data-import" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="geparametriseerde-r-markdown.html#cb119-1" tabindex="-1"></a><span class="co"># Load required packages</span></span>
+<span id="cb119-2"><a href="geparametriseerde-r-markdown.html#cb119-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb119-3"><a href="geparametriseerde-r-markdown.html#cb119-3" tabindex="-1"></a></span>
+<span id="cb119-4"><a href="geparametriseerde-r-markdown.html#cb119-4" tabindex="-1"></a><span class="co"># Import the COVID-19 dataset</span></span>
+<span id="cb119-5"><a href="geparametriseerde-r-markdown.html#cb119-5" tabindex="-1"></a>covid_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;COVID-19/data/data.csv&quot;</span>)</span>
+<span id="cb119-6"><a href="geparametriseerde-r-markdown.html#cb119-6" tabindex="-1"></a></span>
+<span id="cb119-7"><a href="geparametriseerde-r-markdown.html#cb119-7" tabindex="-1"></a><span class="co"># Inspect the structure of the dataset</span></span>
+<span id="cb119-8"><a href="geparametriseerde-r-markdown.html#cb119-8" tabindex="-1"></a><span class="fu">glimpse</span>(covid_data)</span>
+<span id="cb119-9"><a href="geparametriseerde-r-markdown.html#cb119-9" tabindex="-1"></a></span>
+<span id="cb119-10"><a href="geparametriseerde-r-markdown.html#cb119-10" tabindex="-1"></a><span class="co"># Display the first observations</span></span>
+<span id="cb119-11"><a href="geparametriseerde-r-markdown.html#cb119-11" tabindex="-1"></a><span class="fu">head</span>(covid_data)</span>
+<span id="cb119-12"><a href="geparametriseerde-r-markdown.html#cb119-12" tabindex="-1"></a></span>
+<span id="cb119-13"><a href="geparametriseerde-r-markdown.html#cb119-13" tabindex="-1"></a><span class="co"># Determine the dimensions of the dataset</span></span>
+<span id="cb119-14"><a href="geparametriseerde-r-markdown.html#cb119-14" tabindex="-1"></a><span class="fu">dim</span>(covid_data)</span></code></pre></div>
+<p>Met behulp van <code>glimpse()</code>, <code>head()</code> en <code>dim()</code> zijn de variabelen, datatypes, eerste observaties en dimensies van de dataset onderzocht.</p>
+</div>
+<div id="geografische-en-temporele-dekking" class="section level3 unnumbered hasAnchor">
+<h3>Geografische en temporele dekking<a href="geparametriseerde-r-markdown.html#geografische-en-temporele-dekking" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb120"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="geparametriseerde-r-markdown.html#cb120-1" tabindex="-1"></a><span class="co"># Inspect the available countries</span></span>
+<span id="cb120-2"><a href="geparametriseerde-r-markdown.html#cb120-2" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">unique</span>(covid_data<span class="sc">$</span>countriesAndTerritories))</span>
+<span id="cb120-3"><a href="geparametriseerde-r-markdown.html#cb120-3" tabindex="-1"></a></span>
+<span id="cb120-4"><a href="geparametriseerde-r-markdown.html#cb120-4" tabindex="-1"></a><span class="co"># Count the number of countries</span></span>
+<span id="cb120-5"><a href="geparametriseerde-r-markdown.html#cb120-5" tabindex="-1"></a><span class="fu">n_distinct</span>(covid_data<span class="sc">$</span>countriesAndTerritories)</span>
+<span id="cb120-6"><a href="geparametriseerde-r-markdown.html#cb120-6" tabindex="-1"></a></span>
+<span id="cb120-7"><a href="geparametriseerde-r-markdown.html#cb120-7" tabindex="-1"></a><span class="co"># Inspect the available years</span></span>
+<span id="cb120-8"><a href="geparametriseerde-r-markdown.html#cb120-8" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">unique</span>(covid_data<span class="sc">$</span>year))</span>
+<span id="cb120-9"><a href="geparametriseerde-r-markdown.html#cb120-9" tabindex="-1"></a></span>
+<span id="cb120-10"><a href="geparametriseerde-r-markdown.html#cb120-10" tabindex="-1"></a><span class="co"># Count observations per year</span></span>
+<span id="cb120-11"><a href="geparametriseerde-r-markdown.html#cb120-11" tabindex="-1"></a>covid_data <span class="sc">|&gt;</span></span>
+<span id="cb120-12"><a href="geparametriseerde-r-markdown.html#cb120-12" tabindex="-1"></a>  <span class="fu">count</span>(year)</span></code></pre></div>
+<p>Uit deze analyse bleek dat de dataset gegevens bevat van 30 Europese landen, verspreid over de jaren 2020, 2021 en 2022.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="right">Year</th>
+<th align="right">Number of observations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">2020</td>
+<td align="right">9,428</td>
+</tr>
+<tr class="even">
+<td align="right">2021</td>
+<td align="right">10,805</td>
+</tr>
+<tr class="odd">
+<td align="right">2022</td>
+<td align="right">8,496</td>
+</tr>
+<tr class="even">
+<td align="right"><strong>Total</strong></td>
+<td align="right"><strong>28,729</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Het aantal observaties verschilt per jaar. De dataset bevat voor 2022 geen volledig kalenderjaar, aangezien de laatste rapportagedatum 26 oktober 2022 is.</p>
+</div>
+<div id="datumconversie" class="section level3 unnumbered hasAnchor">
+<h3>Datumconversie<a href="geparametriseerde-r-markdown.html#datumconversie" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>De variabele <code>dateRep</code> werd oorspronkelijk ingelezen als tekst. Om de gegevens chronologisch te kunnen ordenen en visualiseren, is deze variabele geconverteerd naar het datatype <code>Date</code>.</p>
+<div class="sourceCode" id="cb121"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb121-1"><a href="geparametriseerde-r-markdown.html#cb121-1" tabindex="-1"></a><span class="co"># Convert the reporting date to Date format</span></span>
+<span id="cb121-2"><a href="geparametriseerde-r-markdown.html#cb121-2" tabindex="-1"></a>covid_data <span class="ot">&lt;-</span> covid_data <span class="sc">|&gt;</span></span>
+<span id="cb121-3"><a href="geparametriseerde-r-markdown.html#cb121-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb121-4"><a href="geparametriseerde-r-markdown.html#cb121-4" tabindex="-1"></a>    <span class="at">dateRep =</span> <span class="fu">as.Date</span>(dateRep, <span class="at">format =</span> <span class="st">&quot;%d/%m/%Y&quot;</span>)</span>
+<span id="cb121-5"><a href="geparametriseerde-r-markdown.html#cb121-5" tabindex="-1"></a>  )</span>
+<span id="cb121-6"><a href="geparametriseerde-r-markdown.html#cb121-6" tabindex="-1"></a></span>
+<span id="cb121-7"><a href="geparametriseerde-r-markdown.html#cb121-7" tabindex="-1"></a><span class="co"># Determine the reporting period</span></span>
+<span id="cb121-8"><a href="geparametriseerde-r-markdown.html#cb121-8" tabindex="-1"></a><span class="fu">range</span>(covid_data<span class="sc">$</span>dateRep)</span></code></pre></div>
+<p>Door deze conversie kunnen datumverschillen worden berekend en kunnen de observaties op een correcte tijdsas worden weergegeven.</p>
+</div>
+<div id="datakwaliteitscontrole" class="section level3 unnumbered hasAnchor">
+<h3>Datakwaliteitscontrole<a href="geparametriseerde-r-markdown.html#datakwaliteitscontrole" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>De dataset is gecontroleerd op ontbrekende waarden, negatieve waarden en dubbele observaties.</p>
+<div class="sourceCode" id="cb122"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="geparametriseerde-r-markdown.html#cb122-1" tabindex="-1"></a><span class="co"># Count missing values per variable</span></span>
+<span id="cb122-2"><a href="geparametriseerde-r-markdown.html#cb122-2" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(covid_data))</span>
+<span id="cb122-3"><a href="geparametriseerde-r-markdown.html#cb122-3" tabindex="-1"></a></span>
+<span id="cb122-4"><a href="geparametriseerde-r-markdown.html#cb122-4" tabindex="-1"></a><span class="co"># Count negative values</span></span>
+<span id="cb122-5"><a href="geparametriseerde-r-markdown.html#cb122-5" tabindex="-1"></a>covid_data <span class="sc">|&gt;</span></span>
+<span id="cb122-6"><a href="geparametriseerde-r-markdown.html#cb122-6" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb122-7"><a href="geparametriseerde-r-markdown.html#cb122-7" tabindex="-1"></a>    <span class="at">negative_cases =</span> <span class="fu">sum</span>(cases <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb122-8"><a href="geparametriseerde-r-markdown.html#cb122-8" tabindex="-1"></a>    <span class="at">negative_deaths =</span> <span class="fu">sum</span>(deaths <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb122-9"><a href="geparametriseerde-r-markdown.html#cb122-9" tabindex="-1"></a>  )</span>
+<span id="cb122-10"><a href="geparametriseerde-r-markdown.html#cb122-10" tabindex="-1"></a></span>
+<span id="cb122-11"><a href="geparametriseerde-r-markdown.html#cb122-11" tabindex="-1"></a><span class="co"># Identify duplicate country-date combinations</span></span>
+<span id="cb122-12"><a href="geparametriseerde-r-markdown.html#cb122-12" tabindex="-1"></a>covid_data <span class="sc">|&gt;</span></span>
+<span id="cb122-13"><a href="geparametriseerde-r-markdown.html#cb122-13" tabindex="-1"></a>  <span class="fu">count</span>(countriesAndTerritories, dateRep) <span class="sc">|&gt;</span></span>
+<span id="cb122-14"><a href="geparametriseerde-r-markdown.html#cb122-14" tabindex="-1"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span></code></pre></div>
+<p>De belangrijkste resultaten van de datakwaliteitscontrole zijn hieronder weergegeven.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Quality check</th>
+<th align="right">Number of observations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Missing reporting dates</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Missing country identifiers</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Missing COVID-19 cases</td>
+<td align="right">93</td>
+</tr>
+<tr class="even">
+<td align="left">Missing COVID-19 deaths</td>
+<td align="right">292</td>
+</tr>
+<tr class="odd">
+<td align="left">Negative COVID-19 cases</td>
+<td align="right">14</td>
+</tr>
+<tr class="even">
+<td align="left">Negative COVID-19 deaths</td>
+<td align="right">17</td>
+</tr>
+<tr class="odd">
+<td align="left">Duplicate country-date combinations</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<p>Ongeveer 0,32% van de observaties bevat een ontbrekende waarde voor het aantal besmettingen. Voor het aantal sterfgevallen bedraagt dit ongeveer 1,02%.</p>
+<p>Ontbrekende waarden zijn behouden, omdat het vervangen van deze waarden door nul ten onrechte zou suggereren dat er op de betreffende datum geen besmettingen of sterfgevallen zijn gerapporteerd.</p>
+<p>Daarnaast zijn negatieve waarden aangetroffen. Deze kunnen het gevolg zijn van administratieve correcties in eerder gerapporteerde gegevens. Omdat de exacte oorzaak niet is vastgesteld, zijn deze waarden niet verwijderd of aangepast.</p>
+<p>Hierdoor blijft de oorspronkelijke informatie uit de dataset zoveel mogelijk behouden.</p>
+</div>
+</div>
+<div id="ontwikkeling-van-de-analyse" class="section level2 unnumbered hasAnchor">
+<h2>Ontwikkeling van de analyse<a href="geparametriseerde-r-markdown.html#ontwikkeling-van-de-analyse" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="initiële-datafiltering" class="section level3 unnumbered hasAnchor">
+<h3>Initiële datafiltering<a href="geparametriseerde-r-markdown.html#initi%C3%ABle-datafiltering" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Tijdens de ontwikkeling van de analyse is eerst gebruikgemaakt van een vaste combinatie van invoerwaarden. Hierbij zijn de gegevens voor Nederland gedurende januari, februari en maart 2021 geselecteerd.</p>
+<div class="sourceCode" id="cb123"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb123-1"><a href="geparametriseerde-r-markdown.html#cb123-1" tabindex="-1"></a><span class="co"># Select the Netherlands during the first quarter of 2021</span></span>
+<span id="cb123-2"><a href="geparametriseerde-r-markdown.html#cb123-2" tabindex="-1"></a>covid_filtered <span class="ot">&lt;-</span> covid_data <span class="sc">|&gt;</span></span>
+<span id="cb123-3"><a href="geparametriseerde-r-markdown.html#cb123-3" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb123-4"><a href="geparametriseerde-r-markdown.html#cb123-4" tabindex="-1"></a>    countriesAndTerritories <span class="sc">==</span> <span class="st">&quot;Netherlands&quot;</span>,</span>
+<span id="cb123-5"><a href="geparametriseerde-r-markdown.html#cb123-5" tabindex="-1"></a>    year <span class="sc">==</span> <span class="dv">2021</span>,</span>
+<span id="cb123-6"><a href="geparametriseerde-r-markdown.html#cb123-6" tabindex="-1"></a>    month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb123-7"><a href="geparametriseerde-r-markdown.html#cb123-7" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb123-8"><a href="geparametriseerde-r-markdown.html#cb123-8" tabindex="-1"></a>  <span class="fu">arrange</span>(dateRep)</span></code></pre></div>
+<p>Met <code>filter()</code> worden uitsluitend de observaties geselecteerd die voldoen aan de opgegeven voorwaarden. Vervolgens worden de gegevens met <code>arrange()</code> chronologisch gesorteerd.</p>
+</div>
+<div id="beschrijvende-statistiek" class="section level3 unnumbered hasAnchor">
+<h3>Beschrijvende statistiek<a href="geparametriseerde-r-markdown.html#beschrijvende-statistiek" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Voor de geselecteerde periode zijn enkele beschrijvende statistieken berekend.</p>
+<div class="sourceCode" id="cb124"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb124-1"><a href="geparametriseerde-r-markdown.html#cb124-1" tabindex="-1"></a><span class="co"># Calculate descriptive statistics</span></span>
+<span id="cb124-2"><a href="geparametriseerde-r-markdown.html#cb124-2" tabindex="-1"></a>covid_filtered <span class="sc">|&gt;</span></span>
+<span id="cb124-3"><a href="geparametriseerde-r-markdown.html#cb124-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb124-4"><a href="geparametriseerde-r-markdown.html#cb124-4" tabindex="-1"></a>    <span class="at">total_cases =</span> <span class="fu">sum</span>(cases, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb124-5"><a href="geparametriseerde-r-markdown.html#cb124-5" tabindex="-1"></a>    <span class="at">total_deaths =</span> <span class="fu">sum</span>(deaths, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb124-6"><a href="geparametriseerde-r-markdown.html#cb124-6" tabindex="-1"></a>    <span class="at">max_cases =</span> <span class="fu">max</span>(cases, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb124-7"><a href="geparametriseerde-r-markdown.html#cb124-7" tabindex="-1"></a>    <span class="at">max_deaths =</span> <span class="fu">max</span>(deaths, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb124-8"><a href="geparametriseerde-r-markdown.html#cb124-8" tabindex="-1"></a>  )</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Statistic</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Number of observations</td>
+<td align="right">90</td>
+</tr>
+<tr class="even">
+<td align="left">Total reported cases</td>
+<td align="right">476,152</td>
+</tr>
+<tr class="odd">
+<td align="left">Total reported deaths</td>
+<td align="right">5,128</td>
+</tr>
+<tr class="even">
+<td align="left">Maximum daily reported cases</td>
+<td align="right">9,673</td>
+</tr>
+<tr class="odd">
+<td align="left">Maximum daily reported deaths</td>
+<td align="right">187</td>
+</tr>
+</tbody>
+</table>
+<p>Binnen deze specifieke selectie waren geen ontbrekende waarden aanwezig voor het aantal besmettingen en sterfgevallen.</p>
+</div>
+<div id="eerste-visualisaties" class="section level3 unnumbered hasAnchor">
+<h3>Eerste visualisaties<a href="geparametriseerde-r-markdown.html#eerste-visualisaties" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Met behulp van <code>ggplot2</code> zijn twee tijdreeksgrafieken ontwikkeld. De eerste grafiek visualiseert het dagelijks gerapporteerde aantal COVID-19-gevallen. De tweede grafiek visualiseert het dagelijks gerapporteerde aantal sterfgevallen.</p>
+<p>De visualisaties laten zien dat het aantal gerapporteerde besmettingen gedurende januari afnam, relatief laag bleef in februari en opnieuw toenam gedurende maart.</p>
+<p>Het aantal gerapporteerde sterfgevallen vertoonde gedurende de geselecteerde periode overwegend een dalende trend.</p>
+<p>Deze resultaten zijn beschrijvend van aard. Op basis van deze visualisaties kunnen geen causale conclusies worden getrokken over de factoren die verantwoordelijk zijn voor de waargenomen veranderingen.</p>
+</div>
+</div>
+<div id="parametrisering" class="section level2 unnumbered hasAnchor">
+<h2>Parametrisering<a href="geparametriseerde-r-markdown.html#parametrisering" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Na het ontwikkelen en controleren van de analyse is de functionaliteit geïmplementeerd in een afzonderlijk R Markdown-bestand, genaamd <code>covid_report.Rmd</code>.</p>
+<p>De vaste invoerwaarden zijn hierbij vervangen door parameters.</p>
+<div id="yaml-configuratie" class="section level3 unnumbered hasAnchor">
+<h3>YAML-configuratie<a href="geparametriseerde-r-markdown.html#yaml-configuratie" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>De parameters zijn gedefinieerd in de YAML-header van het R Markdown-rapport.</p>
+<div class="sourceCode" id="cb125"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb125-1"><a href="geparametriseerde-r-markdown.html#cb125-1" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb125-2"><a href="geparametriseerde-r-markdown.html#cb125-2" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;COVID-19 Report&quot;</span></span>
+<span id="cb125-3"><a href="geparametriseerde-r-markdown.html#cb125-3" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Maurice Boedart&quot;</span></span>
+<span id="cb125-4"><a href="geparametriseerde-r-markdown.html#cb125-4" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span><span class="at"> html_document</span></span>
+<span id="cb125-5"><a href="geparametriseerde-r-markdown.html#cb125-5" tabindex="-1"></a><span class="fu">params</span><span class="kw">:</span></span>
+<span id="cb125-6"><a href="geparametriseerde-r-markdown.html#cb125-6" tabindex="-1"></a><span class="at">  </span><span class="fu">country</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Netherlands&quot;</span></span>
+<span id="cb125-7"><a href="geparametriseerde-r-markdown.html#cb125-7" tabindex="-1"></a><span class="at">  </span><span class="fu">year</span><span class="kw">:</span><span class="at"> </span><span class="dv">2021</span></span>
+<span id="cb125-8"><a href="geparametriseerde-r-markdown.html#cb125-8" tabindex="-1"></a><span class="at">  </span><span class="fu">months</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">1</span><span class="kw">,</span><span class="at"> </span><span class="dv">2</span><span class="kw">,</span><span class="at"> </span><span class="dv">3</span><span class="kw">]</span></span>
+<span id="cb125-9"><a href="geparametriseerde-r-markdown.html#cb125-9" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<p>Het rapport bevat drie parameters.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Parameter</th>
+<th align="left">Description</th>
+<th align="left">Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>country</code></td>
+<td align="left">Selected country</td>
+<td align="left">Netherlands</td>
+</tr>
+<tr class="even">
+<td align="left"><code>year</code></td>
+<td align="left">Selected reporting year</td>
+<td align="left">2021</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>months</code></td>
+<td align="left">Selected reporting months</td>
+<td align="left">1, 2, 3</td>
+</tr>
+</tbody>
+</table>
+<p>De standaardwaarden worden gebruikt wanneer het rapport zonder aanvullende parameterwaarden wordt gegenereerd.</p>
+</div>
+<div id="dynamische-datafiltering" class="section level3 unnumbered hasAnchor">
+<h3>Dynamische datafiltering<a href="geparametriseerde-r-markdown.html#dynamische-datafiltering" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>De vaste filtervoorwaarden zijn vervangen door verwijzingen naar het <code>params</code>-object.</p>
+<div class="sourceCode" id="cb126"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="geparametriseerde-r-markdown.html#cb126-1" tabindex="-1"></a><span class="co"># Filter data using the selected parameters</span></span>
+<span id="cb126-2"><a href="geparametriseerde-r-markdown.html#cb126-2" tabindex="-1"></a>covid_filtered <span class="ot">&lt;-</span> covid_data <span class="sc">|&gt;</span></span>
+<span id="cb126-3"><a href="geparametriseerde-r-markdown.html#cb126-3" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb126-4"><a href="geparametriseerde-r-markdown.html#cb126-4" tabindex="-1"></a>    countriesAndTerritories <span class="sc">==</span> params<span class="sc">$</span>country,</span>
+<span id="cb126-5"><a href="geparametriseerde-r-markdown.html#cb126-5" tabindex="-1"></a>    year <span class="sc">==</span> params<span class="sc">$</span>year,</span>
+<span id="cb126-6"><a href="geparametriseerde-r-markdown.html#cb126-6" tabindex="-1"></a>    month <span class="sc">%in%</span> params<span class="sc">$</span>months</span>
+<span id="cb126-7"><a href="geparametriseerde-r-markdown.html#cb126-7" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb126-8"><a href="geparametriseerde-r-markdown.html#cb126-8" tabindex="-1"></a>  <span class="fu">arrange</span>(dateRep)</span></code></pre></div>
+<p>Hierdoor worden de gegevens automatisch geselecteerd op basis van de invoerwaarden die tijdens het genereren van het rapport worden meegegeven.</p>
+</div>
+<div id="controle-op-lege-datasets" class="section level3 unnumbered hasAnchor">
+<h3>Controle op lege datasets<a href="geparametriseerde-r-markdown.html#controle-op-lege-datasets" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Niet iedere combinatie van land, jaar en maanden hoeft beschikbare observaties op te leveren. Daarom is een controle toegevoegd die voorkomt dat een rapport met een lege dataset wordt gegenereerd.</p>
+<div class="sourceCode" id="cb127"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb127-1"><a href="geparametriseerde-r-markdown.html#cb127-1" tabindex="-1"></a><span class="co"># Stop rendering if no observations are available</span></span>
+<span id="cb127-2"><a href="geparametriseerde-r-markdown.html#cb127-2" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">nrow</span>(covid_filtered) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb127-3"><a href="geparametriseerde-r-markdown.html#cb127-3" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;No data available for the selected parameters.&quot;</span>)</span>
+<span id="cb127-4"><a href="geparametriseerde-r-markdown.html#cb127-4" tabindex="-1"></a>}</span></code></pre></div>
+<p>Wanneer geen observaties beschikbaar zijn, wordt het genereren van het rapport beëindigd met een duidelijke foutmelding.</p>
+</div>
+<div id="dynamische-rapportsubtitels" class="section level3 unnumbered hasAnchor">
+<h3>Dynamische rapportsubtitels<a href="geparametriseerde-r-markdown.html#dynamische-rapportsubtitels" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Ook de subtitels van de grafieken worden automatisch aangepast aan de geselecteerde parameters.</p>
+<div class="sourceCode" id="cb128"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb128-1"><a href="geparametriseerde-r-markdown.html#cb128-1" tabindex="-1"></a><span class="co"># Create a dynamic subtitle</span></span>
+<span id="cb128-2"><a href="geparametriseerde-r-markdown.html#cb128-2" tabindex="-1"></a>report_subtitle <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
+<span id="cb128-3"><a href="geparametriseerde-r-markdown.html#cb128-3" tabindex="-1"></a>  params<span class="sc">$</span>country,</span>
+<span id="cb128-4"><a href="geparametriseerde-r-markdown.html#cb128-4" tabindex="-1"></a>  params<span class="sc">$</span>year,</span>
+<span id="cb128-5"><a href="geparametriseerde-r-markdown.html#cb128-5" tabindex="-1"></a>  <span class="fu">paste</span>(month.name[params<span class="sc">$</span>months], <span class="at">collapse =</span> <span class="st">&quot;, &quot;</span>),</span>
+<span id="cb128-6"><a href="geparametriseerde-r-markdown.html#cb128-6" tabindex="-1"></a>  <span class="at">sep =</span> <span class="st">&quot; | &quot;</span></span>
+<span id="cb128-7"><a href="geparametriseerde-r-markdown.html#cb128-7" tabindex="-1"></a>)</span></code></pre></div>
+<p>Hierdoor geeft de subtitel automatisch weer welk land, jaar en welke maanden voor het rapport zijn geselecteerd.</p>
+</div>
+</div>
+<div id="visualisatie" class="section level2 unnumbered hasAnchor">
+<h2>Visualisatie<a href="geparametriseerde-r-markdown.html#visualisatie" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="niet-aaneengesloten-rapportageperioden" class="section level3 unnumbered hasAnchor">
+<h3>Niet-aaneengesloten rapportageperioden<a href="geparametriseerde-r-markdown.html#niet-aaneengesloten-rapportageperioden" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Tijdens het testen van verschillende parametercombinaties is een aandachtspunt gevonden bij het selecteren van niet-aaneengesloten maanden.</p>
+<p>Wanneer bijvoorbeeld januari, maart en juni worden geselecteerd, verbindt <code>geom_line()</code> standaard de laatste observatie van januari met de eerste observatie van maart.</p>
+<p>Hierdoor ontstaan verbindingslijnen over perioden die niet zijn geselecteerd. Dit kan een misleidende indruk geven van het verloop van de gerapporteerde besmettingen en sterfgevallen.</p>
+<p>Om dit probleem op te lossen, zijn aaneengesloten rapportageperioden geïdentificeerd op basis van de verschillen tussen opeenvolgende datums.</p>
+<div class="sourceCode" id="cb129"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb129-1"><a href="geparametriseerde-r-markdown.html#cb129-1" tabindex="-1"></a><span class="co"># Identify consecutive reporting periods</span></span>
+<span id="cb129-2"><a href="geparametriseerde-r-markdown.html#cb129-2" tabindex="-1"></a>covid_filtered <span class="ot">&lt;-</span> covid_filtered <span class="sc">|&gt;</span></span>
+<span id="cb129-3"><a href="geparametriseerde-r-markdown.html#cb129-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb129-4"><a href="geparametriseerde-r-markdown.html#cb129-4" tabindex="-1"></a>    <span class="at">period =</span> <span class="fu">cumsum</span>(<span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="fu">as.numeric</span>(<span class="fu">diff</span>(dateRep)) <span class="sc">!=</span> <span class="dv">1</span>))</span>
+<span id="cb129-5"><a href="geparametriseerde-r-markdown.html#cb129-5" tabindex="-1"></a>  )</span></code></pre></div>
+<p>Wanneer het verschil tussen twee opeenvolgende rapportagedatums groter is dan één dag, wordt een nieuwe groep aangemaakt.</p>
+<p>Door deze groepen vervolgens te gebruiken binnen <code>ggplot2</code>, worden uitsluitend observaties binnen dezelfde aaneengesloten periode met elkaar verbonden.</p>
+</div>
+<div id="covid-19-gevallen" class="section level3 unnumbered hasAnchor">
+<h3>COVID-19 gevallen<a href="geparametriseerde-r-markdown.html#covid-19-gevallen" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb130"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb130-1"><a href="geparametriseerde-r-markdown.html#cb130-1" tabindex="-1"></a><span class="co"># Visualize daily reported COVID-19 cases</span></span>
+<span id="cb130-2"><a href="geparametriseerde-r-markdown.html#cb130-2" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb130-3"><a href="geparametriseerde-r-markdown.html#cb130-3" tabindex="-1"></a>  covid_filtered,</span>
+<span id="cb130-4"><a href="geparametriseerde-r-markdown.html#cb130-4" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dateRep, <span class="at">y =</span> cases, <span class="at">group =</span> period)</span>
+<span id="cb130-5"><a href="geparametriseerde-r-markdown.html#cb130-5" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb130-6"><a href="geparametriseerde-r-markdown.html#cb130-6" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb130-7"><a href="geparametriseerde-r-markdown.html#cb130-7" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb130-8"><a href="geparametriseerde-r-markdown.html#cb130-8" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Daily reported COVID-19 cases&quot;</span>,</span>
+<span id="cb130-9"><a href="geparametriseerde-r-markdown.html#cb130-9" tabindex="-1"></a>    <span class="at">subtitle =</span> report_subtitle,</span>
+<span id="cb130-10"><a href="geparametriseerde-r-markdown.html#cb130-10" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Reporting date&quot;</span>,</span>
+<span id="cb130-11"><a href="geparametriseerde-r-markdown.html#cb130-11" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Number of cases&quot;</span></span>
+<span id="cb130-12"><a href="geparametriseerde-r-markdown.html#cb130-12" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb130-13"><a href="geparametriseerde-r-markdown.html#cb130-13" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+</div>
+<div id="covid-19-sterfgevallen" class="section level3 unnumbered hasAnchor">
+<h3>COVID-19 sterfgevallen<a href="geparametriseerde-r-markdown.html#covid-19-sterfgevallen" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb131"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb131-1"><a href="geparametriseerde-r-markdown.html#cb131-1" tabindex="-1"></a><span class="co"># Visualize daily reported COVID-19 deaths</span></span>
+<span id="cb131-2"><a href="geparametriseerde-r-markdown.html#cb131-2" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb131-3"><a href="geparametriseerde-r-markdown.html#cb131-3" tabindex="-1"></a>  covid_filtered,</span>
+<span id="cb131-4"><a href="geparametriseerde-r-markdown.html#cb131-4" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dateRep, <span class="at">y =</span> deaths, <span class="at">group =</span> period)</span>
+<span id="cb131-5"><a href="geparametriseerde-r-markdown.html#cb131-5" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb131-6"><a href="geparametriseerde-r-markdown.html#cb131-6" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">&quot;firebrick&quot;</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb131-7"><a href="geparametriseerde-r-markdown.html#cb131-7" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb131-8"><a href="geparametriseerde-r-markdown.html#cb131-8" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Daily reported COVID-19 deaths&quot;</span>,</span>
+<span id="cb131-9"><a href="geparametriseerde-r-markdown.html#cb131-9" tabindex="-1"></a>    <span class="at">subtitle =</span> report_subtitle,</span>
+<span id="cb131-10"><a href="geparametriseerde-r-markdown.html#cb131-10" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Reporting date&quot;</span>,</span>
+<span id="cb131-11"><a href="geparametriseerde-r-markdown.html#cb131-11" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Number of deaths&quot;</span></span>
+<span id="cb131-12"><a href="geparametriseerde-r-markdown.html#cb131-12" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb131-13"><a href="geparametriseerde-r-markdown.html#cb131-13" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p>Deze aanpak zorgt ervoor dat de visualisaties ook bij het selecteren van niet-aaneengesloten maanden geen onterechte verbindingen tussen afzonderlijke rapportageperioden bevatten.</p>
+</div>
+</div>
+<div id="geautomatiseerde-rapportage" class="section level2 unnumbered hasAnchor">
+<h2>Geautomatiseerde rapportage<a href="geparametriseerde-r-markdown.html#geautomatiseerde-rapportage" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Het rapport kan vanuit RStudio worden gegenereerd met behulp van de functie <code>rmarkdown::render()</code>.</p>
+<p>Door gebruik te maken van het argument <code>params</code> kunnen de standaardwaarden uit de YAML-header worden overschreven.</p>
+<div id="nederland-januari-tot-en-met-maart-2021" class="section level3 unnumbered hasAnchor">
+<h3>Nederland – januari tot en met maart 2021<a href="geparametriseerde-r-markdown.html#nederland-januari-tot-en-met-maart-2021" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb132"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb132-1"><a href="geparametriseerde-r-markdown.html#cb132-1" tabindex="-1"></a>rmarkdown<span class="sc">::</span><span class="fu">render</span>(</span>
+<span id="cb132-2"><a href="geparametriseerde-r-markdown.html#cb132-2" tabindex="-1"></a>  <span class="at">input =</span> <span class="st">&quot;COVID-19/reports/covid_report.Rmd&quot;</span>,</span>
+<span id="cb132-3"><a href="geparametriseerde-r-markdown.html#cb132-3" tabindex="-1"></a>  <span class="at">output_file =</span> <span class="st">&quot;COVID_Netherlands_2021_Q1.html&quot;</span>,</span>
+<span id="cb132-4"><a href="geparametriseerde-r-markdown.html#cb132-4" tabindex="-1"></a>  <span class="at">params =</span> <span class="fu">list</span>(</span>
+<span id="cb132-5"><a href="geparametriseerde-r-markdown.html#cb132-5" tabindex="-1"></a>    <span class="at">country =</span> <span class="st">&quot;Netherlands&quot;</span>,</span>
+<span id="cb132-6"><a href="geparametriseerde-r-markdown.html#cb132-6" tabindex="-1"></a>    <span class="at">year =</span> <span class="dv">2021</span>,</span>
+<span id="cb132-7"><a href="geparametriseerde-r-markdown.html#cb132-7" tabindex="-1"></a>    <span class="at">months =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb132-8"><a href="geparametriseerde-r-markdown.html#cb132-8" tabindex="-1"></a>  )</span>
+<span id="cb132-9"><a href="geparametriseerde-r-markdown.html#cb132-9" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="duitsland-april-tot-en-met-juni-2020" class="section level3 unnumbered hasAnchor">
+<h3>Duitsland – april tot en met juni 2020<a href="geparametriseerde-r-markdown.html#duitsland-april-tot-en-met-juni-2020" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb133"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb133-1"><a href="geparametriseerde-r-markdown.html#cb133-1" tabindex="-1"></a>rmarkdown<span class="sc">::</span><span class="fu">render</span>(</span>
+<span id="cb133-2"><a href="geparametriseerde-r-markdown.html#cb133-2" tabindex="-1"></a>  <span class="at">input =</span> <span class="st">&quot;COVID-19/reports/covid_report.Rmd&quot;</span>,</span>
+<span id="cb133-3"><a href="geparametriseerde-r-markdown.html#cb133-3" tabindex="-1"></a>  <span class="at">output_file =</span> <span class="st">&quot;COVID_Germany_2020_Q2.html&quot;</span>,</span>
+<span id="cb133-4"><a href="geparametriseerde-r-markdown.html#cb133-4" tabindex="-1"></a>  <span class="at">params =</span> <span class="fu">list</span>(</span>
+<span id="cb133-5"><a href="geparametriseerde-r-markdown.html#cb133-5" tabindex="-1"></a>    <span class="at">country =</span> <span class="st">&quot;Germany&quot;</span>,</span>
+<span id="cb133-6"><a href="geparametriseerde-r-markdown.html#cb133-6" tabindex="-1"></a>    <span class="at">year =</span> <span class="dv">2020</span>,</span>
+<span id="cb133-7"><a href="geparametriseerde-r-markdown.html#cb133-7" tabindex="-1"></a>    <span class="at">months =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>)</span>
+<span id="cb133-8"><a href="geparametriseerde-r-markdown.html#cb133-8" tabindex="-1"></a>  )</span>
+<span id="cb133-9"><a href="geparametriseerde-r-markdown.html#cb133-9" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="italië-juli-tot-en-met-september-2022" class="section level3 unnumbered hasAnchor">
+<h3>Italië – juli tot en met september 2022<a href="geparametriseerde-r-markdown.html#itali%C3%AB-juli-tot-en-met-september-2022" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb134"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb134-1"><a href="geparametriseerde-r-markdown.html#cb134-1" tabindex="-1"></a>rmarkdown<span class="sc">::</span><span class="fu">render</span>(</span>
+<span id="cb134-2"><a href="geparametriseerde-r-markdown.html#cb134-2" tabindex="-1"></a>  <span class="at">input =</span> <span class="st">&quot;COVID-19/reports/covid_report.Rmd&quot;</span>,</span>
+<span id="cb134-3"><a href="geparametriseerde-r-markdown.html#cb134-3" tabindex="-1"></a>  <span class="at">output_file =</span> <span class="st">&quot;COVID_Italy_2022_Q3.html&quot;</span>,</span>
+<span id="cb134-4"><a href="geparametriseerde-r-markdown.html#cb134-4" tabindex="-1"></a>  <span class="at">params =</span> <span class="fu">list</span>(</span>
+<span id="cb134-5"><a href="geparametriseerde-r-markdown.html#cb134-5" tabindex="-1"></a>    <span class="at">country =</span> <span class="st">&quot;Italy&quot;</span>,</span>
+<span id="cb134-6"><a href="geparametriseerde-r-markdown.html#cb134-6" tabindex="-1"></a>    <span class="at">year =</span> <span class="dv">2022</span>,</span>
+<span id="cb134-7"><a href="geparametriseerde-r-markdown.html#cb134-7" tabindex="-1"></a>    <span class="at">months =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>)</span>
+<span id="cb134-8"><a href="geparametriseerde-r-markdown.html#cb134-8" tabindex="-1"></a>  )</span>
+<span id="cb134-9"><a href="geparametriseerde-r-markdown.html#cb134-9" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="nederland-niet-aaneengesloten-maanden" class="section level3 unnumbered hasAnchor">
+<h3>Nederland – niet-aaneengesloten maanden<a href="geparametriseerde-r-markdown.html#nederland-niet-aaneengesloten-maanden" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb135"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb135-1"><a href="geparametriseerde-r-markdown.html#cb135-1" tabindex="-1"></a>rmarkdown<span class="sc">::</span><span class="fu">render</span>(</span>
+<span id="cb135-2"><a href="geparametriseerde-r-markdown.html#cb135-2" tabindex="-1"></a>  <span class="at">input =</span> <span class="st">&quot;COVID-19/reports/covid_report.Rmd&quot;</span>,</span>
+<span id="cb135-3"><a href="geparametriseerde-r-markdown.html#cb135-3" tabindex="-1"></a>  <span class="at">output_file =</span> <span class="st">&quot;COVID_Netherlands_2021_selected_months.html&quot;</span>,</span>
+<span id="cb135-4"><a href="geparametriseerde-r-markdown.html#cb135-4" tabindex="-1"></a>  <span class="at">params =</span> <span class="fu">list</span>(</span>
+<span id="cb135-5"><a href="geparametriseerde-r-markdown.html#cb135-5" tabindex="-1"></a>    <span class="at">country =</span> <span class="st">&quot;Netherlands&quot;</span>,</span>
+<span id="cb135-6"><a href="geparametriseerde-r-markdown.html#cb135-6" tabindex="-1"></a>    <span class="at">year =</span> <span class="dv">2021</span>,</span>
+<span id="cb135-7"><a href="geparametriseerde-r-markdown.html#cb135-7" tabindex="-1"></a>    <span class="at">months =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">6</span>)</span>
+<span id="cb135-8"><a href="geparametriseerde-r-markdown.html#cb135-8" tabindex="-1"></a>  )</span>
+<span id="cb135-9"><a href="geparametriseerde-r-markdown.html#cb135-9" tabindex="-1"></a>)</span></code></pre></div>
+<p>Alle rapporten worden gegenereerd vanuit hetzelfde R Markdown-bronbestand. Alleen de parameterwaarden en de bestandsnaam van het gegenereerde rapport worden aangepast.</p>
+</div>
+</div>
+<div id="rapportgalerij" class="section level2 unnumbered hasAnchor">
+<h2>Rapportgalerij<a href="geparametriseerde-r-markdown.html#rapportgalerij" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Om de functionaliteit van de geautomatiseerde rapportageworkflow te demonstreren, zijn vier verschillende rapporten gegenereerd.</p>
+<p>De onderstaande rapporten kunnen afzonderlijk worden geopend. Elk rapport bevat de geselecteerde parameters en de bijbehorende visualisaties van COVID-19-gevallen en sterfgevallen.</p>
+<div class="covid-report-grid">
+
+  <div class="covid-report-card">
+    <span class="covid-report-flag">🇳🇱</span>
+    <h3>Nederland</h3>
+    <p>Januari – maart 2021</p>
+    <span class="covid-report-description">Standaardrapportageperiode</span>
+    <a class="covid-report-link"
+       href="COVID-19/reports/COVID_Netherlands_2021_Q1.html"
+       target="_blank" rel="noopener">
+       Bekijk rapport →
+    </a>
+  </div>
+
+  <div class="covid-report-card">
+    <span class="covid-report-flag">🇩🇪</span>
+    <h3>Duitsland</h3>
+    <p>April – juni 2020</p>
+    <span class="covid-report-description">Alternatief land en jaar</span>
+    <a class="covid-report-link"
+       href="COVID-19/reports/COVID_Germany_2020_Q2.html"
+       target="_blank" rel="noopener">
+       Bekijk rapport →
+    </a>
+  </div>
+
+  <div class="covid-report-card">
+    <span class="covid-report-flag">🇮🇹</span>
+    <h3>Italië</h3>
+    <p>Juli – september 2022</p>
+    <span class="covid-report-description">Alternatieve rapportageperiode</span>
+    <a class="covid-report-link"
+       href="COVID-19/reports/COVID_Italy_2022_Q3.html"
+       target="_blank" rel="noopener">
+       Bekijk rapport →
+    </a>
+  </div>
+
+  <div class="covid-report-card">
+    <span class="covid-report-flag">🇳🇱</span>
+    <h3>Nederland</h3>
+    <p>Januari, maart en juni 2021</p>
+    <span class="covid-report-description">Niet-aaneengesloten rapportageperioden</span>
+    <a class="covid-report-link"
+       href="COVID-19/reports/COVID_Netherlands_2021_selected_months.html"
+       target="_blank" rel="noopener">
+       Bekijk rapport →
+    </a>
+  </div>
+
+</div>
+<p>De rapportgalerij demonstreert hoe verschillende rapportages kunnen worden gegenereerd zonder de onderliggende analysecode handmatig aan te passen.</p>
+</div>
+<div id="validatie" class="section level2 unnumbered hasAnchor">
+<h2>Validatie<a href="geparametriseerde-r-markdown.html#validatie" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>De functionaliteit van het rapport is getest met verschillende combinaties van landen, jaren en maanden.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Test</th>
+<th align="left">Country</th>
+<th align="right">Year</th>
+<th align="left">Months</th>
+<th align="left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">T01</td>
+<td align="left">Netherlands</td>
+<td align="right">2021</td>
+<td align="left">1, 2, 3</td>
+<td align="left">Passed</td>
+</tr>
+<tr class="even">
+<td align="left">T02</td>
+<td align="left">Germany</td>
+<td align="right">2020</td>
+<td align="left">4, 5, 6</td>
+<td align="left">Passed</td>
+</tr>
+<tr class="odd">
+<td align="left">T03</td>
+<td align="left">Italy</td>
+<td align="right">2022</td>
+<td align="left">7, 8, 9</td>
+<td align="left">Passed</td>
+</tr>
+<tr class="even">
+<td align="left">T04</td>
+<td align="left">Netherlands</td>
+<td align="right">2021</td>
+<td align="left">1, 3, 6</td>
+<td align="left">Visualization corrected</td>
+</tr>
+</tbody>
+</table>
+<p>Tijdens de eerste drie tests is gecontroleerd of de rapporten succesvol werden gegenereerd en of de visualisaties en subtitels overeenkwamen met de geselecteerde parameters.</p>
+<p>Tijdens de vierde test is vastgesteld dat niet-aaneengesloten maanden aanvankelijk onterecht met elkaar werden verbonden. Hiervoor is de groepering van aaneengesloten rapportageperioden toegevoegd.</p>
+<p>Deze tests demonstreren de herbruikbaarheid van het rapport voor verschillende geldige parametercombinaties. Ze vormen echter geen volledige validatie van alle mogelijke invoerwaarden.</p>
+</div>
+<div id="beperkingen-2" class="section level2 unnumbered hasAnchor">
+<h2>Beperkingen<a href="geparametriseerde-r-markdown.html#beperkingen-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Hoewel het rapport geautomatiseerd kan worden gegenereerd, zijn er enkele beperkingen waarmee rekening moet worden gehouden.</p>
+<ul>
+<li>De dataset bevat uitsluitend gegevens van de 30 beschikbare Europese landen.</li>
+<li>De beschikbare rapportageperiode loopt van 1 januari 2020 tot en met 26 oktober 2022.</li>
+<li>Niet iedere combinatie van land, jaar en maanden hoeft beschikbare observaties te bevatten.</li>
+<li>Ontbrekende waarden kunnen leiden tot onderbrekingen in de visualisaties.</li>
+<li>Negatieve waarden kunnen het gevolg zijn van administratieve correcties.</li>
+<li>Verschillen in nationale rapportagemethoden kunnen de vergelijkbaarheid tussen landen beïnvloeden.</li>
+<li>De visualisaties tonen absolute aantallen en zijn niet gecorrigeerd voor verschillen in populatiegrootte.</li>
+<li>Het rapport bevat beschrijvende visualisaties en geen statistische toetsing of causale analyse.</li>
+</ul>
+<p>De resultaten moeten daarom worden geïnterpreteerd als een overzicht van gerapporteerde COVID-19-gegevens binnen de geselecteerde periode.</p>
+</div>
+<div id="reflectie-3" class="section level2 unnumbered hasAnchor">
+<h2>Reflectie<a href="geparametriseerde-r-markdown.html#reflectie-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Tijdens deze opdracht heb ik geleerd hoe een reguliere data-analyse kan worden omgezet naar een herbruikbare en geautomatiseerde rapportageworkflow.</p>
+<p>Door eerst de dataset te onderzoeken en vervolgens een analyse met vaste invoerwaarden te ontwikkelen, kon ik de afzonderlijke onderdelen van de workflow controleren voordat deze werden geparametriseerd.</p>
+<p>Een belangrijk leermoment was het testen van niet-aaneengesloten maanden. Hoewel het rapport technisch correct werd gegenereerd, bleek dat de visualisaties een misleidende verbinding tussen afzonderlijke rapportageperioden konden bevatten.</p>
+<p>Hierdoor heb ik geleerd dat het succesvol uitvoeren van code niet automatisch betekent dat de resultaten ook methodologisch correct zijn. Het controleren van verschillende invoersituaties is daarom een belangrijk onderdeel van het ontwikkelen van betrouwbare data-analyseworkflows.</p>
+<p>Daarnaast heb ik ervaring opgedaan met het scheiden van data-exploratie, rapportagecode en gegenereerde resultaten. Deze structuur draagt bij aan de overzichtelijkheid, onderhoudbaarheid en reproduceerbaarheid van het project.</p>
+<p>De kennis die ik tijdens deze opdracht heb opgedaan, is ook toepasbaar binnen andere Life Sciences-projecten waarin regelmatig vergelijkbare analyses moeten worden uitgevoerd met verschillende datasets of onderzoeksgroepen.</p>
+</div>
+<div id="conclusie-6" class="section level2 unnumbered hasAnchor">
+<h2>Conclusie<a href="geparametriseerde-r-markdown.html#conclusie-6" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Voor deze opdracht is een geparametriseerd R Markdown-rapport ontwikkeld waarmee COVID-19-gegevens voor verschillende Europese landen en tijdsperioden kunnen worden gevisualiseerd.</p>
+<p>Het rapport maakt gebruik van drie parameters waarmee het land, het jaar en de maanden kunnen worden geselecteerd. Op basis van deze invoerwaarden worden de gegevens automatisch gefilterd en gevisualiseerd.</p>
+<p>De gegenereerde rapporten demonstreren hoe één R Markdown-bronbestand kan worden gebruikt voor meerdere rapportages.</p>
+<p>Hiermee vormt de ontwikkelde workflow een praktisch voorbeeld van geautomatiseerde, herbruikbare en reproduceerbare rapportage binnen Life Sciences Data Science.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="bronvermelding-projecticum.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

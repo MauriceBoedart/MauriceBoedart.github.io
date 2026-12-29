@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Reproduceerbare bio-informatica met Docker | Portfolio – Data Science for Biology</title>
+  <meta name="description" content="Reproduceerbare bio-informatica met Docker | Portfolio – Data Science for Biology" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Reproduceerbare bio-informatica met Docker | Portfolio – Data Science for Biology" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reproduceerbare bio-informatica met Docker | Portfolio – Data Science for Biology" />
+  
+  
+  
+
+<meta name="author" content="Maurice Boedart" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="toekomstvisie-professionele-ontwikkeling.html"/>
+<link rel="next" href="data-management.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Mijn Portfolio</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introductie</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#over-dit-portfolio"><i class="fa fa-check"></i>Over dit portfolio</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#kennis-en-vaardigheden"><i class="fa fa-check"></i>Kennis en vaardigheden</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#mijn-ontwikkeling"><i class="fa fa-check"></i>Mijn ontwikkeling</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#opbouw-van-het-portfolio"><i class="fa fa-check"></i>Opbouw van het portfolio</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html"><i class="fa fa-check"></i>Curriculum Vitae</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#professioneel-profiel"><i class="fa fa-check"></i>Professioneel profiel</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#technische-vaardigheden"><i class="fa fa-check"></i>Technische vaardigheden</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#programmeren-en-softwareontwikkeling"><i class="fa fa-check"></i>Programmeren en softwareontwikkeling</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#data-analyse-en-visualisatie"><i class="fa fa-check"></i>Data-analyse en visualisatie</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bio-informatica"><i class="fa fa-check"></i>Bio-informatica</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#reproduceerbaar-onderzoek"><i class="fa fa-check"></i>Reproduceerbaar onderzoek</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#vaardigheden-in-ontwikkeling"><i class="fa fa-check"></i>Vaardigheden in ontwikkeling</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#relevante-projecten"><i class="fa fa-check"></i>Relevante projecten</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#als-variant-database-assistant"><i class="fa fa-check"></i>ALS Variant Database Assistant</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#biodatatools"><i class="fa fa-check"></i>BioDataTools</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#transcriptomische-data-analyse"><i class="fa fa-check"></i>Transcriptomische data-analyse</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#geautomatiseerde-covid-19-rapportage"><i class="fa fa-check"></i>Geautomatiseerde COVID-19-rapportage</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#wetenschappelijke-reproduceerbaarheid"><i class="fa fa-check"></i>Wetenschappelijke reproduceerbaarheid</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#opleidingen"><i class="fa fa-check"></i>Opleidingen</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bachelor-biologie-en-medisch-laboratoriumonderzoek"><i class="fa fa-check"></i>Bachelor Biologie en medisch laboratoriumonderzoek</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#propedeuse-optometrie"><i class="fa fa-check"></i>Propedeuse Optometrie</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#sportmassage-en-verzorging"><i class="fa fa-check"></i>Sportmassage en Verzorging</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#energy-therapist"><i class="fa fa-check"></i>Energy Therapist</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#vmbo-tl-economie"><i class="fa fa-check"></i>VMBO-TL – Economie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#werkervaring"><i class="fa fa-check"></i>Werkervaring</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#laboratoriummedewerker"><i class="fa fa-check"></i>Laboratoriummedewerker</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#zelfstandig-sportmasseur"><i class="fa fa-check"></i>Zelfstandig sportmasseur</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#bestuurservaring"><i class="fa fa-check"></i>Bestuurservaring</a>
+<ul>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#penningmeester"><i class="fa fa-check"></i>Penningmeester</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#certificaten"><i class="fa fa-check"></i>Certificaten</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#persoonlijke-vaardigheden"><i class="fa fa-check"></i>Persoonlijke vaardigheden</a></li>
+<li class="chapter" data-level="" data-path="curriculum-vitae.html"><a href="curriculum-vitae.html#talen"><i class="fa fa-check"></i>Talen</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html"><i class="fa fa-check"></i>Toekomstvisie &amp; Professionele Ontwikkeling</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#introductie-1"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#professionele-ambitie"><i class="fa fa-check"></i>Professionele ambitie</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#mijn-droombaan"><i class="fa fa-check"></i>Mijn droombaan</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#internationale-en-locatieonafhankelijke-werkomgeving"><i class="fa fa-check"></i>Internationale en locatieonafhankelijke werkomgeving</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#huidige-kennis-en-vaardigheden"><i class="fa fa-check"></i>Huidige kennis en vaardigheden</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#biologische-en-analytische-kennis"><i class="fa fa-check"></i>Biologische en analytische kennis</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#programmeervaardigheden"><i class="fa fa-check"></i>Programmeervaardigheden</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#reproduceerbaar-onderzoek-1"><i class="fa fa-check"></i>Reproduceerbaar onderzoek</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#praktijkervaring-binnen-het-projecticum"><i class="fa fa-check"></i>Praktijkervaring binnen het Projecticum</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#competentieanalyse"><i class="fa fa-check"></i>Competentieanalyse</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#gewenste-professionele-ontwikkeling"><i class="fa fa-check"></i>Gewenste professionele ontwikkeling</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#python"><i class="fa fa-check"></i>Python</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#sql-en-biologische-databases"><i class="fa fa-check"></i>SQL en biologische databases</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#linux-bash-en-workflowautomatisering"><i class="fa fa-check"></i>Linux, Bash en workflowautomatisering</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#docker-en-containerisatie"><i class="fa fa-check"></i>Docker en containerisatie</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#softwareontwikkeling-en-data-engineering"><i class="fa fa-check"></i>Softwareontwikkeling en data engineering</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#hpc-en-cloud-computing"><i class="fa fa-check"></i>HPC en cloud computing</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#kunstmatige-intelligentie-en-llm-integratie"><i class="fa fa-check"></i>Kunstmatige intelligentie en LLM-integratie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#persoonlijk-ontwikkelplan"><i class="fa fa-check"></i>Persoonlijk ontwikkelplan</a>
+<ul>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#flexibiliteit-van-mijn-ontwikkelplan"><i class="fa fa-check"></i>Flexibiliteit van mijn ontwikkelplan</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#reflectie"><i class="fa fa-check"></i>Reflectie</a></li>
+<li class="chapter" data-level="" data-path="toekomstvisie-professionele-ontwikkeling.html"><a href="toekomstvisie-professionele-ontwikkeling.html#conclusie"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html"><i class="fa fa-check"></i>Reproduceerbare bio-informatica met Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#introductie-2"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#motivatie-en-relevantie-voor-mijn-toekomstplan"><i class="fa fa-check"></i>Motivatie en relevantie voor mijn toekomstplan</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#leerdoelen"><i class="fa fa-check"></i>Leerdoelen</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#oorspronkelijke-planning"><i class="fa fa-check"></i>Oorspronkelijke planning</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#theoretische-achtergrond"><i class="fa fa-check"></i>Theoretische achtergrond</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#wat-is-docker"><i class="fa fa-check"></i>Wat is Docker?</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#belangrijke-docker-concepten"><i class="fa fa-check"></i>Belangrijke Docker-concepten</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#docker-binnen-bio-informatica"><i class="fa fa-check"></i>Docker binnen bio-informatica</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#selectie-van-de-bio-informatische-toepassing"><i class="fa fa-check"></i>Selectie van de bio-informatische toepassing</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#oorspronkelijk-bulk-rna-seq-project"><i class="fa fa-check"></i>Oorspronkelijk bulk RNA-seq-project</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#afbakening-van-de-opdracht"><i class="fa fa-check"></i>Afbakening van de opdracht</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#installatie-en-validatie-van-docker"><i class="fa fa-check"></i>Installatie en validatie van Docker</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#docker-desktop"><i class="fa fa-check"></i>Docker Desktop</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#eerste-docker-container"><i class="fa fa-check"></i>Eerste Docker-container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#ontwikkeling-van-de-docker-image"><i class="fa fa-check"></i>Ontwikkeling van de Docker-image</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#projectstructuur"><i class="fa fa-check"></i>Projectstructuur</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#selectie-van-de-base-image"><i class="fa fa-check"></i>Selectie van de base image</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#dockerfile"><i class="fa fa-check"></i>Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#uitleg-van-de-dockerfile"><i class="fa fa-check"></i>Uitleg van de Dockerfile</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#dockerignore"><i class="fa fa-check"></i>Dockerignore</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#bouwen-van-de-image"><i class="fa fa-check"></i>Bouwen van de image</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#interactieve-container"><i class="fa fa-check"></i>Interactieve container</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#validatie-van-de-softwareomgeving"><i class="fa fa-check"></i>Validatie van de softwareomgeving</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#packagevalidatie"><i class="fa fa-check"></i>Packagevalidatie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#bind-mounts"><i class="fa fa-check"></i>Bind mounts</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#resultaten-packagevalidatie"><i class="fa fa-check"></i>Resultaten packagevalidatie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#functionele-deseq2-validatie"><i class="fa fa-check"></i>Functionele DESeq2-validatie</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#doel"><i class="fa fa-check"></i>Doel</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#simulatieopzet"><i class="fa fa-check"></i>Simulatieopzet</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#genereren-van-de-count-data"><i class="fa fa-check"></i>Genereren van de count data</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#differential-gene-expression"><i class="fa fa-check"></i>Differential Gene Expression</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#uitvoering-binnen-docker"><i class="fa fa-check"></i>Uitvoering binnen Docker</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#resultaten-functionele-validatie"><i class="fa fa-check"></i>Resultaten functionele validatie</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#samenvatting-van-de-analyseresultaten"><i class="fa fa-check"></i>Samenvatting van de analyseresultaten</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#classificatieresultaten"><i class="fa fa-check"></i>Classificatieresultaten</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#volcano-plot"><i class="fa fa-check"></i>Volcano plot</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#reproduceerbaarheid"><i class="fa fa-check"></i>Reproduceerbaarheid</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#methode"><i class="fa fa-check"></i>Methode</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#resultaten-reproduceerbaarheidstest"><i class="fa fa-check"></i>Resultaten reproduceerbaarheidstest</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#publicatie-op-docker-hub"><i class="fa fa-check"></i>Publicatie op Docker Hub</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#distributie-van-de-docker-image"><i class="fa fa-check"></i>Distributie van de Docker-image</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#docker-omgeving-voor-bulk-rna-seq"><i class="fa fa-check"></i>Docker-omgeving voor bulk RNA-seq</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#de-gepubliceerde-image-gebruiken"><i class="fa fa-check"></i>De gepubliceerde image gebruiken</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#problemen-en-oplossingen"><i class="fa fa-check"></i>Problemen en oplossingen</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#documentatie-en-eindproduct"><i class="fa fa-check"></i>Documentatie en eindproduct</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#beperkingen"><i class="fa fa-check"></i>Beperkingen</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#reflectie-op-mijn-leerproces"><i class="fa fa-check"></i>Reflectie op mijn leerproces</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#ontwikkeling-van-technische-vaardigheden"><i class="fa fa-check"></i>Ontwikkeling van technische vaardigheden</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#reflectie-op-de-oorspronkelijke-planning"><i class="fa fa-check"></i>Reflectie op de oorspronkelijke planning</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#verdere-professionele-ontwikkeling"><i class="fa fa-check"></i>Verdere professionele ontwikkeling</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#conclusie-1"><i class="fa fa-check"></i>Conclusie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbare-bio-informatica-met-docker.html"><a href="reproduceerbare-bio-informatica-met-docker.html#geraadpleegde-bronnen"><i class="fa fa-check"></i>Geraadpleegde bronnen</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i>Data management</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#rna-seq-daur2"><i class="fa fa-check"></i>RNA-seq DAUR2</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#introductie-3"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#organisatie-van-de-projectbestanden"><i class="fa fa-check"></i>Organisatie van de projectbestanden</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#toepassing-van-guerilla-analytics"><i class="fa fa-check"></i>Toepassing van Guerilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#mappenstructuur-rna-seq-project"><i class="fa fa-check"></i>Mappenstructuur RNA-seq-project</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#readme-rna-seq-project"><i class="fa fa-check"></i>README RNA-seq-project</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#portfolio-repository"><i class="fa fa-check"></i>Portfolio repository</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#organisatie-van-bestanden"><i class="fa fa-check"></i>Organisatie van bestanden</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#toepassing-van-guerilla-analytics-1"><i class="fa fa-check"></i>Toepassing van Guerilla Analytics</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#mappenstructuur-portfolio-repository"><i class="fa fa-check"></i>Mappenstructuur portfolio-repository</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#readme-portfolio-repository"><i class="fa fa-check"></i>README portfolio-repository</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#reflectie-1"><i class="fa fa-check"></i>Reflectie</a></li>
+<li class="chapter" data-level="" data-path="data-management.html"><a href="data-management.html#conclusie-2"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html"><i class="fa fa-check"></i>Data-analyse reproduceren</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#inleiding"><i class="fa fa-check"></i>Inleiding</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#benodigde-packages-en-data-inlezen"><i class="fa fa-check"></i>Benodigde packages en data inlezen</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#data-inspecteren"><i class="fa fa-check"></i>Data inspecteren</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#datatypes-aanpassen"><i class="fa fa-check"></i>Datatypes aanpassen</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#controle-van-concentraties-en-ontbrekende-waarden"><i class="fa fa-check"></i>Controle van concentraties en ontbrekende waarden</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#visualisatie-van-de-ruwe-meetgegevens"><i class="fa fa-check"></i>Visualisatie van de ruwe meetgegevens</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#verschillende-experimentele-condities-en-controles"><i class="fa fa-check"></i>Verschillende experimentele condities en controles</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#negatieve-controle"><i class="fa fa-check"></i>Negatieve controle</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#positieve-controle"><i class="fa fa-check"></i>Positieve controle</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#vehicle-controle"><i class="fa fa-check"></i>Vehicle controle</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#normalisatie-van-de-meetgegevens"><i class="fa fa-check"></i>Normalisatie van de meetgegevens</a>
+<ul>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#nut-van-de-normalisatie"><i class="fa fa-check"></i>Nut van de normalisatie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#visualisatie-van-de-genormaliseerde-meetgegevens"><i class="fa fa-check"></i>Visualisatie van de genormaliseerde meetgegevens</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#vervolgonderzoek-dose-response-analyse"><i class="fa fa-check"></i>Vervolgonderzoek: dose-response-analyse</a></li>
+<li class="chapter" data-level="" data-path="data-analyse-reproduceren.html"><a href="data-analyse-reproduceren.html#conclusie-3"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><i class="fa fa-check"></i>Reproduceerbaarheid van een wetenschappelijk artikel</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#artikelkeuze"><i class="fa fa-check"></i>Artikelkeuze</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#artikelreferentie"><i class="fa fa-check"></i>Artikelreferentie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#onderzoeksvraag"><i class="fa fa-check"></i>Onderzoeksvraag</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#methode-en-resultaten"><i class="fa fa-check"></i>Methode en resultaten</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#transparantiecriteria"><i class="fa fa-check"></i>Transparantiecriteria</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#beoordeling-van-de-transparantie"><i class="fa fa-check"></i>Beoordeling van de transparantie</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#interpretatie-van-de-transparantie"><i class="fa fa-check"></i>Interpretatie van de transparantie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#computational-reproducibility"><i class="fa fa-check"></i>Computational Reproducibility</a>
+<ul>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#beschikbaarheid-van-data-en-code"><i class="fa fa-check"></i>Beschikbaarheid van data en code</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#beschrijving-van-de-r-code"><i class="fa fa-check"></i>Beschrijving van de R-code</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#selectie-van-de-te-reproduceren-figuur"><i class="fa fa-check"></i>Selectie van de te reproduceren figuur</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#werking-van-de-geselecteerde-r-scripts"><i class="fa fa-check"></i>Werking van de geselecteerde R-scripts</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#leesbaarheid-van-de-r-code"><i class="fa fa-check"></i>Leesbaarheid van de R-code</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#softwareomgeving"><i class="fa fa-check"></i>Softwareomgeving</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#reproductie-van-figuur-1"><i class="fa fa-check"></i>Reproductie van figuur 1</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#logboek-reproduceerbaarheid"><i class="fa fa-check"></i>Logboek reproduceerbaarheid</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#resultaat-van-de-reproductie"><i class="fa fa-check"></i>Resultaat van de reproductie</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#beoordeling-van-de-computationele-reproduceerbaarheid"><i class="fa fa-check"></i>Beoordeling van de computationele reproduceerbaarheid</a></li>
+<li class="chapter" data-level="" data-path="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html"><a href="reproduceerbaarheid-van-een-wetenschappelijk-artikel.html#conclusie-4"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html"><i class="fa fa-check"></i>R package: BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#introductie-4"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#ontwikkeling-van-het-package"><i class="fa fa-check"></i>Ontwikkeling van het package</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#packagestructuur"><i class="fa fa-check"></i>Packagestructuur</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#description"><i class="fa fa-check"></i>DESCRIPTION</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#namespace"><i class="fa fa-check"></i>NAMESPACE</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#functionaliteit-van-het-package"><i class="fa fa-check"></i>Functionaliteit van het package</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#check_missing"><i class="fa fa-check"></i>check_missing()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#remove_low_variance"><i class="fa fa-check"></i>remove_low_variance()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#summarize_groups"><i class="fa fa-check"></i>summarize_groups()</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#plot_distribution"><i class="fa fa-check"></i>plot_distribution()</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#documentatie"><i class="fa fa-check"></i>Documentatie</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#roxygen2-documentatie"><i class="fa fa-check"></i>Roxygen2-documentatie</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#vignette"><i class="fa fa-check"></i>Vignette</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#kwaliteitscontrole"><i class="fa fa-check"></i>Kwaliteitscontrole</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#handmatige-functiecontrole"><i class="fa fa-check"></i>Handmatige functiecontrole</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#r-cmd-check"><i class="fa fa-check"></i>R CMD check</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#installatie-via-github"><i class="fa fa-check"></i>Installatie via GitHub</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#demonstratie-van-biodatatools"><i class="fa fa-check"></i>Demonstratie van BioDataTools</a>
+<ul>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#gesimuleerde-biologische-dataset"><i class="fa fa-check"></i>Gesimuleerde biologische dataset</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#inspectie-van-ontbrekende-waarden"><i class="fa fa-check"></i>Inspectie van ontbrekende waarden</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#filteren-op-lage-variantie"><i class="fa fa-check"></i>Filteren op lage variantie</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#beschrijvende-statistieken-per-groep"><i class="fa fa-check"></i>Beschrijvende statistieken per groep</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#datavisualisatie"><i class="fa fa-check"></i>Datavisualisatie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#beperkingen-1"><i class="fa fa-check"></i>Beperkingen</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#reflectie-2"><i class="fa fa-check"></i>Reflectie</a></li>
+<li class="chapter" data-level="" data-path="r-package-biodatatools.html"><a href="r-package-biodatatools.html#conclusie-5"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="bronvermelding-projecticum.html"><a href="bronvermelding-projecticum.html"><i class="fa fa-check"></i>Bronvermelding: Projecticum</a>
+<ul>
+<li class="chapter" data-level="" data-path="bronvermelding-projecticum.html"><a href="bronvermelding-projecticum.html#introductie-5"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="bronvermelding-projecticum.html"><a href="bronvermelding-projecticum.html#referenties"><i class="fa fa-check"></i>Referenties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html"><i class="fa fa-check"></i>Geparametriseerde R Markdown</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#introductie-6"><i class="fa fa-check"></i>Introductie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#dataset"><i class="fa fa-check"></i>Dataset</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#kenmerken-van-de-dataset"><i class="fa fa-check"></i>Kenmerken van de dataset</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#relevante-variabelen"><i class="fa fa-check"></i>Relevante variabelen</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#verkennende-data-analyse-eda"><i class="fa fa-check"></i>Verkennende data-analyse (EDA)</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#data-import"><i class="fa fa-check"></i>Data-import</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#geografische-en-temporele-dekking"><i class="fa fa-check"></i>Geografische en temporele dekking</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#datumconversie"><i class="fa fa-check"></i>Datumconversie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#datakwaliteitscontrole"><i class="fa fa-check"></i>Datakwaliteitscontrole</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#ontwikkeling-van-de-analyse"><i class="fa fa-check"></i>Ontwikkeling van de analyse</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#initi%C3%ABle-datafiltering"><i class="fa fa-check"></i>Initiële datafiltering</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#beschrijvende-statistiek"><i class="fa fa-check"></i>Beschrijvende statistiek</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#eerste-visualisaties"><i class="fa fa-check"></i>Eerste visualisaties</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#parametrisering"><i class="fa fa-check"></i>Parametrisering</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#yaml-configuratie"><i class="fa fa-check"></i>YAML-configuratie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#dynamische-datafiltering"><i class="fa fa-check"></i>Dynamische datafiltering</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#controle-op-lege-datasets"><i class="fa fa-check"></i>Controle op lege datasets</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#dynamische-rapportsubtitels"><i class="fa fa-check"></i>Dynamische rapportsubtitels</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#visualisatie"><i class="fa fa-check"></i>Visualisatie</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#niet-aaneengesloten-rapportageperioden"><i class="fa fa-check"></i>Niet-aaneengesloten rapportageperioden</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#covid-19-gevallen"><i class="fa fa-check"></i>COVID-19 gevallen</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#covid-19-sterfgevallen"><i class="fa fa-check"></i>COVID-19 sterfgevallen</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#geautomatiseerde-rapportage"><i class="fa fa-check"></i>Geautomatiseerde rapportage</a>
+<ul>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#nederland-januari-tot-en-met-maart-2021"><i class="fa fa-check"></i>Nederland – januari tot en met maart 2021</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#duitsland-april-tot-en-met-juni-2020"><i class="fa fa-check"></i>Duitsland – april tot en met juni 2020</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#itali%C3%AB-juli-tot-en-met-september-2022"><i class="fa fa-check"></i>Italië – juli tot en met september 2022</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#nederland-niet-aaneengesloten-maanden"><i class="fa fa-check"></i>Nederland – niet-aaneengesloten maanden</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#rapportgalerij"><i class="fa fa-check"></i>Rapportgalerij</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#validatie"><i class="fa fa-check"></i>Validatie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#beperkingen-2"><i class="fa fa-check"></i>Beperkingen</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#reflectie-3"><i class="fa fa-check"></i>Reflectie</a></li>
+<li class="chapter" data-level="" data-path="geparametriseerde-r-markdown.html"><a href="geparametriseerde-r-markdown.html#conclusie-6"><i class="fa fa-check"></i>Conclusie</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Portfolio – Data Science for Biology</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="reproduceerbare-bio-informatica-met-docker" class="section level1 unnumbered hasAnchor">
+<h1>Reproduceerbare bio-informatica met Docker<a href="reproduceerbare-bio-informatica-met-docker.html#reproduceerbare-bio-informatica-met-docker" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="introductie-2" class="section level2 unnumbered hasAnchor">
+<h2>Introductie<a href="reproduceerbare-bio-informatica-met-docker.html#introductie-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Binnen bio-informatica en data engineering is reproduceerbaarheid een belangrijk onderdeel van wetenschappelijk onderzoek. Computationele analyses zijn vaak afhankelijk van specifieke programmeertalen, softwareversies, R-packages en onderliggende besturingssystemen.</p>
+<p>Wanneer een analyse wordt overgedragen naar een andere computer of onderzoeksomgeving, kunnen verschillen in softwareafhankelijkheden leiden tot installatieproblemen, versieconflicten of afwijkende analyseresultaten.</p>
+<p>Voor mijn vrije portfolio-opdracht heb ik daarom gekozen voor het ontwikkelen van een reproduceerbare bio-informatische softwareomgeving met Docker.</p>
+<p>Het eindproduct is een Docker-image waarin de softwareafhankelijkheden van een eerder uitgevoerd bulk RNA-seq-project zijn geïnstalleerd en gevalideerd. Daarnaast is een functionele DESeq2-analyse uitgevoerd met gesimuleerde genexpressiedata om de werking en reproduceerbaarheid van de omgeving te demonstreren.</p>
+</div>
+<div id="motivatie-en-relevantie-voor-mijn-toekomstplan" class="section level2 unnumbered hasAnchor">
+<h2>Motivatie en relevantie voor mijn toekomstplan<a href="reproduceerbare-bio-informatica-met-docker.html#motivatie-en-relevantie-voor-mijn-toekomstplan" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Mijn professionele ambitie ligt op het snijvlak van bio-informatica en data engineering. Ik wil mij ontwikkelen tot een professional die niet alleen biologische datasets kan analyseren, maar ook de software, datapipelines en computationele infrastructuur kan ontwikkelen die deze analyses ondersteunen.</p>
+<p>Hoewel ik al ervaring heb met versiebeheer via Git en GitHub, wordt de volledige computationele omgeving hiermee niet automatisch vastgelegd.</p>
+<p>Docker biedt de mogelijkheid om software en bijbehorende afhankelijkheden binnen een gestandaardiseerde omgeving beschikbaar te stellen.</p>
+<p>Deze vaardigheid sluit aan bij mijn toekomstplannen op het gebied van:</p>
+<ul>
+<li>Reproduceerbaar wetenschappelijk onderzoek.</li>
+<li>Bio-informatische analysepipelines.</li>
+<li>Softwareontwikkeling.</li>
+<li>Data engineering.</li>
+<li>Beheer van softwareafhankelijkheden.</li>
+<li>Internationale en locatieonafhankelijke samenwerking.</li>
+</ul>
+<p>Daarnaast verwacht ik dat kennis van containerisatie relevant zal zijn tijdens mijn toekomstige afstudeerstage in het collegejaar 2027–2028.</p>
+</div>
+<div id="leerdoelen" class="section level2 unnumbered hasAnchor">
+<h2>Leerdoelen<a href="reproduceerbare-bio-informatica-met-docker.html#leerdoelen" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Voorafgaand aan deze opdracht had ik nog geen praktische ervaring met Docker.</p>
+<p>Mijn centrale leerdoel was om zelfstandig een Docker-image te ontwikkelen, uit te voeren, te valideren en beschikbaar te stellen voor andere gebruikers.</p>
+<p>Om dit leerdoel te bereiken, heb ik de volgende deeldoelen opgesteld:</p>
+<ol style="list-style-type: decimal">
+<li>De basisprincipes van Docker begrijpen.</li>
+<li>Docker Desktop installeren en configureren.</li>
+<li>Bestaande Docker-images downloaden en uitvoeren.</li>
+<li>Een eigen Dockerfile ontwikkelen.</li>
+<li>R en Bioconductor-packages binnen een containeromgeving beschikbaar stellen.</li>
+<li>Lokale bestanden toegankelijk maken via bind mounts.</li>
+<li>Een bio-informatische analyse uitvoeren binnen Docker.</li>
+<li>De reproduceerbaarheid van analyseresultaten controleren.</li>
+<li>Een eigen Docker-image publiceren op Docker Hub.</li>
+<li>De ontwikkelde softwareomgeving documenteren.</li>
+</ol>
+</div>
+<div id="oorspronkelijke-planning" class="section level2 unnumbered hasAnchor">
+<h2>Oorspronkelijke planning<a href="reproduceerbare-bio-informatica-met-docker.html#oorspronkelijke-planning" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Voor deze vrije portfolio-opdracht was oorspronkelijk een tijdsinvestering van 32 uur gepland.</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Fase</th>
+<th align="left">Activiteit</th>
+<th align="left">Geplande periode</th>
+<th align="right">Geplande uren</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">1</td>
+<td align="left">Oriëntatie, installatie en Docker-basisconcepten</td>
+<td align="left">Week 47–48</td>
+<td align="right">6</td>
+</tr>
+<tr class="even">
+<td align="left">2</td>
+<td align="left">Dockerfiles en softwareafhankelijkheden</td>
+<td align="left">Week 49</td>
+<td align="right">6</td>
+</tr>
+<tr class="odd">
+<td align="left">3</td>
+<td align="left">Ontwikkelen van een bio-informatische toepassing</td>
+<td align="left">Week 50–51</td>
+<td align="right">10</td>
+</tr>
+<tr class="even">
+<td align="left">4</td>
+<td align="left">Testen en publiceren</td>
+<td align="left">Week 52</td>
+<td align="right">4</td>
+</tr>
+<tr class="odd">
+<td align="left">5</td>
+<td align="left">Documentatie en reflectie</td>
+<td align="left">Eind december</td>
+<td align="right">6</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Totaal</strong></td>
+<td align="left"></td>
+<td align="left"></td>
+<td align="right"><strong>32</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Door andere studieverplichtingen en mijn bestuurlijke verantwoordelijkheden als penningmeester is de uitvoering later gestart dan oorspronkelijk gepland.</p>
+<p>Om de opdracht binnen de beschikbare tijd te realiseren, heb ik ervoor gekozen voort te bouwen op een eerder uitgevoerd bulk RNA-seq-project. Hierdoor kon ik mij voornamelijk richten op het leren en toepassen van Docker, in plaats van het opnieuw ontwikkelen en uitvoeren van een volledige biologische analyse.</p>
+<p>De geplande uren vertegenwoordigen de oorspronkelijke tijdsplanning en niet de daadwerkelijk geregistreerde tijdsbesteding.</p>
+</div>
+<div id="theoretische-achtergrond" class="section level2 unnumbered hasAnchor">
+<h2>Theoretische achtergrond<a href="reproduceerbare-bio-informatica-met-docker.html#theoretische-achtergrond" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="wat-is-docker" class="section level3 unnumbered hasAnchor">
+<h3>Wat is Docker?<a href="reproduceerbare-bio-informatica-met-docker.html#wat-is-docker" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Docker is een platform waarmee applicaties en softwareafhankelijkheden binnen geïsoleerde computationele omgevingen kunnen worden uitgevoerd.</p>
+<p>Deze omgevingen worden containers genoemd. Door software en afhankelijkheden gezamenlijk beschikbaar te stellen, wordt de overdraagbaarheid van computationele workflows verbeterd.</p>
+<p>Docker maakt het mogelijk om een analyseomgeving te gebruiken zonder dat alle benodigde software afzonderlijk op de computer van de gebruiker geïnstalleerd hoeft te worden.</p>
+</div>
+<div id="belangrijke-docker-concepten" class="section level3 unnumbered hasAnchor">
+<h3>Belangrijke Docker-concepten<a href="reproduceerbare-bio-informatica-met-docker.html#belangrijke-docker-concepten" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Concept</th>
+<th align="left">Beschrijving</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Docker Engine</td>
+<td align="left">Software die Docker-images en containers beheert.</td>
+</tr>
+<tr class="even">
+<td align="left">Dockerfile</td>
+<td align="left">Tekstbestand met instructies voor het bouwen van een image.</td>
+</tr>
+<tr class="odd">
+<td align="left">Base image</td>
+<td align="left">Bestaande image waarop een nieuwe softwareomgeving wordt gebaseerd.</td>
+</tr>
+<tr class="even">
+<td align="left">Image</td>
+<td align="left">Softwarepakket met een vastgelegde computationele omgeving.</td>
+</tr>
+<tr class="odd">
+<td align="left">Container</td>
+<td align="left">Uitvoerbare instantie van een Docker-image.</td>
+</tr>
+<tr class="even">
+<td align="left">Bind mount</td>
+<td align="left">Koppeling tussen een lokale map en een map binnen de container.</td>
+</tr>
+<tr class="odd">
+<td align="left">Volume</td>
+<td align="left">Door Docker beheerde opslag die onafhankelijk van de levensduur van een container kan blijven bestaan.</td>
+</tr>
+<tr class="even">
+<td align="left">Docker Hub</td>
+<td align="left">Online platform voor het distribueren van Docker-images.</td>
+</tr>
+<tr class="odd">
+<td align="left">Tag</td>
+<td align="left">Naam of versieaanduiding waarmee een image kan worden geïdentificeerd.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="docker-binnen-bio-informatica" class="section level3 unnumbered hasAnchor">
+<h3>Docker binnen bio-informatica<a href="reproduceerbare-bio-informatica-met-docker.html#docker-binnen-bio-informatica" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Bio-informatische analyses maken vaak gebruik van meerdere programmeertalen, annotatiedatabases en softwarebibliotheken.</p>
+<p>Vooral bij het gebruik van R en Bioconductor kunnen verschillen tussen softwareversies van invloed zijn op de uitvoerbaarheid van analyses.</p>
+<p>Docker biedt een manier om deze computationele afhankelijkheden gezamenlijk beschikbaar te stellen. Hierdoor kan dezelfde gebouwde softwareomgeving op verschillende geschikte systemen worden gebruikt.</p>
+<p>Containerisatie garandeert echter niet automatisch volledige wetenschappelijke reproduceerbaarheid. Ook invoergegevens, analysecode, parameters, random seeds en externe referentiebestanden moeten worden gedocumenteerd.</p>
+</div>
+</div>
+<div id="selectie-van-de-bio-informatische-toepassing" class="section level2 unnumbered hasAnchor">
+<h2>Selectie van de bio-informatische toepassing<a href="reproduceerbare-bio-informatica-met-docker.html#selectie-van-de-bio-informatische-toepassing" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="oorspronkelijk-bulk-rna-seq-project" class="section level3 unnumbered hasAnchor">
+<h3>Oorspronkelijk bulk RNA-seq-project<a href="reproduceerbare-bio-informatica-met-docker.html#oorspronkelijk-bulk-rna-seq-project" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Als uitgangspunt voor deze opdracht heb ik gebruikgemaakt van een eerder uitgevoerd bulk RNA-seq-groepsproject.</p>
+<p>Binnen dit project werden genexpressieprofielen van menselijk nierweefsel en hersenweefsel met elkaar vergeleken.</p>
+<p>De oorspronkelijke workflow bestond onder andere uit:</p>
+<ul>
+<li>Alignment van sequencingreads.</li>
+<li>Read counting met featureCounts.</li>
+<li>Exploratory Data Analysis.</li>
+<li>Principal Component Analysis (PCA).</li>
+<li>Differential Gene Expression (DGE).</li>
+<li>Gene Ontology (GO) enrichment.</li>
+<li>Biologische interpretatie van de resultaten.</li>
+</ul>
+<p>De oorspronkelijke analyse is uitgevoerd op de Daur server van de Hogeschool Utrecht.</p>
+<p>Het bijbehorende R Markdown-bestand is gebruikt om de softwareafhankelijkheden voor de Docker-omgeving te identificeren.</p>
+</div>
+<div id="afbakening-van-de-opdracht" class="section level3 unnumbered hasAnchor">
+<h3>Afbakening van de opdracht<a href="reproduceerbare-bio-informatica-met-docker.html#afbakening-van-de-opdracht" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Het opnieuw uitvoeren van de oorspronkelijke RNA-seq-analyse zou toegang vereisen tot de sequencingbestanden, het referentiegenoom en aanvullende computationele resources.</p>
+<p>Omdat het primaire leerdoel van deze opdracht containerisatie is, heb ik ervoor gekozen de oorspronkelijke analyse niet opnieuw uit te voeren.</p>
+<p>In plaats daarvan heb ik:</p>
+<ol style="list-style-type: decimal">
+<li>De benodigde R-packages geïnventariseerd.</li>
+<li>Een geschikte Bioconductor-base-image geselecteerd.</li>
+<li>Een eigen Docker-image ontwikkeld.</li>
+<li>Alle benodigde R-packages gevalideerd.</li>
+<li>Een afzonderlijke DESeq2-analyse uitgevoerd met gesimuleerde data.</li>
+<li>De reproduceerbaarheid van deze demonstratieanalyse onderzocht.</li>
+</ol>
+<p>De oorspronkelijke analysecode is afkomstig uit een groepsproject. De Docker-implementatie, validatie en documentatie vormen mijn individuele bijdrage binnen deze portfolio-opdracht.</p>
+</div>
+</div>
+<div id="installatie-en-validatie-van-docker" class="section level2 unnumbered hasAnchor">
+<h2>Installatie en validatie van Docker<a href="reproduceerbare-bio-informatica-met-docker.html#installatie-en-validatie-van-docker" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="docker-desktop" class="section level3 unnumbered hasAnchor">
+<h3>Docker Desktop<a href="reproduceerbare-bio-informatica-met-docker.html#docker-desktop" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Docker Desktop is geïnstalleerd op mijn Windows-computer, waarbij Windows Subsystem for Linux 2 (WSL 2) wordt gebruikt als backend.</p>
+<p>De installatie is gecontroleerd met de volgende terminalcommando’s:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb1-1" tabindex="-1"></a><span class="ex">docker</span> <span class="at">--version</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb2-1" tabindex="-1"></a><span class="ex">docker</span> info</span></code></pre></div>
+<p>De volgende configuratie werd vastgesteld:</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Onderdeel</th>
+<th align="left">Configuratie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Docker Engine</td>
+<td align="left">29.10.2</td>
+</tr>
+<tr class="even">
+<td align="left">Docker Desktop</td>
+<td align="left">4.103.0</td>
+</tr>
+<tr class="odd">
+<td align="left">Backend</td>
+<td align="left">WSL 2</td>
+</tr>
+<tr class="even">
+<td align="left">Containerbesturingssysteem</td>
+<td align="left">Linux</td>
+</tr>
+<tr class="odd">
+<td align="left">Architectuur</td>
+<td align="left">x86_64</td>
+</tr>
+<tr class="even">
+<td align="left">Beschikbare CPU’s</td>
+<td align="left">6</td>
+</tr>
+<tr class="odd">
+<td align="left">Beschikbaar werkgeheugen</td>
+<td align="left">3.512 GiB</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="eerste-docker-container" class="section level3 unnumbered hasAnchor">
+<h3>Eerste Docker-container<a href="reproduceerbare-bio-informatica-met-docker.html#eerste-docker-container" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Om te controleren of Docker correct functioneerde, is de officiële hello-world-image uitgevoerd.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb3-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> hello-world</span></code></pre></div>
+<p>De uitvoer bevatte de volgende bevestiging:</p>
+<pre class="text"><code>Hello from Docker!
+This message shows that your installation appears
+to be working correctly.</code></pre>
+<p>Hiermee werd aangetoond dat Docker verbinding kon maken met Docker Hub, een image kon downloaden en een container kon uitvoeren.</p>
+<p>Met de volgende commando’s zijn vervolgens de beschikbare images en containers gecontroleerd:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb5-1" tabindex="-1"></a><span class="ex">docker</span> images</span>
+<span id="cb5-2"><a href="reproduceerbare-bio-informatica-met-docker.html#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="reproduceerbare-bio-informatica-met-docker.html#cb5-3" tabindex="-1"></a><span class="ex">docker</span> ps <span class="at">-a</span></span></code></pre></div>
+<p>Door het argument <code>--rm</code> werd de testcontainer na uitvoering automatisch verwijderd.</p>
+<p>De gedownloade image bleef lokaal beschikbaar.</p>
+</div>
+</div>
+<div id="ontwikkeling-van-de-docker-image" class="section level2 unnumbered hasAnchor">
+<h2>Ontwikkeling van de Docker-image<a href="reproduceerbare-bio-informatica-met-docker.html#ontwikkeling-van-de-docker-image" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="projectstructuur" class="section level3 unnumbered hasAnchor">
+<h3>Projectstructuur<a href="reproduceerbare-bio-informatica-met-docker.html#projectstructuur" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Voor de Docker-opdracht is binnen mijn portfolio een afzonderlijke projectmap aangemaakt.</p>
+<pre class="text"><code>Docker/
+├── Dockerfile
+├── .dockerignore
+├── README.md
+│
+├── analysis/
+│   └── RNAseq_GO_term_groep_2.Rmd
+│
+├── tests/
+│   ├── validate_environment.R
+│   └── test_deseq2.R
+│
+└── results/
+    ├── package_validation.csv
+    ├── sessionInfo.txt
+    ├── simulated_counts.csv
+    ├── sample_metadata.csv
+    ├── deseq2_results.csv
+    ├── test_results.csv
+    ├── volcano_plot.png
+    └── reproducibility_test.csv</code></pre>
+<p>Door analysecode, configuratiebestanden, tests en resultaten afzonderlijk te organiseren, blijft het project overzichtelijk en onderhoudbaar.</p>
+</div>
+<div id="selectie-van-de-base-image" class="section level3 unnumbered hasAnchor">
+<h3>Selectie van de base image<a href="reproduceerbare-bio-informatica-met-docker.html#selectie-van-de-base-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Voor de computationele omgeving is gekozen voor de officiële Bioconductor Docker-image met release 3.20.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb7-1" tabindex="-1"></a><span class="ex">docker</span> pull bioconductor/bioconductor_docker:RELEASE_3_20</span></code></pre></div>
+<p>Bioconductor 3.20 is compatibel met de R 4.4-versiereeks. Deze release sluit daarmee aan op mijn lokaal geïnstalleerde R-versie 4.4.3.</p>
+<p>De softwareversies binnen de container zijn gecontroleerd met:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb8-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> bioconductor/bioconductor_docker:RELEASE_3_20 Rscript <span class="at">--version</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb9-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> bioconductor/bioconductor_docker:RELEASE_3_20 Rscript <span class="at">-e</span> <span class="st">&quot;BiocManager::version()&quot;</span></span></code></pre></div>
+<p>Hieruit bleek dat de base image R 4.4.2 en Bioconductor 3.20 bevat.</p>
+<p>Dit demonstreert dat de R-installatie binnen Docker onafhankelijk is van mijn lokale R-installatie.</p>
+<p>Er is bewust gekozen voor een specifieke release-tag in plaats van de tag <code>latest</code>, omdat laatstgenoemde in de toekomst naar een andere softwareversie kan verwijzen.</p>
+</div>
+<div id="dockerfile" class="section level3 unnumbered hasAnchor">
+<h3>Dockerfile<a href="reproduceerbare-bio-informatica-met-docker.html#dockerfile" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>De Dockerfile vormt de definitie van mijn eigen computationele omgeving.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="cb10-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-1" tabindex="-1"></a><span class="co"># Use an official Bioconductor base image</span></span>
+<span id="cb10-2"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-2" tabindex="-1"></a><span class="kw">FROM</span> bioconductor/bioconductor_docker:RELEASE_3_20</span>
+<span id="cb10-3"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-4" tabindex="-1"></a><span class="co"># Add image metadata</span></span>
+<span id="cb10-5"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-5" tabindex="-1"></a><span class="kw">LABEL</span> maintainer=<span class="st">&quot;Maurice Boedart&quot;</span></span>
+<span id="cb10-6"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-6" tabindex="-1"></a><span class="kw">LABEL</span> description=<span class="st">&quot;Containerized bulk RNA-seq analysis environment&quot;</span></span>
+<span id="cb10-7"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-7" tabindex="-1"></a><span class="kw">LABEL</span> version=<span class="st">&quot;1.0.0&quot;</span></span>
+<span id="cb10-8"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-8" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-9" tabindex="-1"></a><span class="co"># Set the working directory inside the container</span></span>
+<span id="cb10-10"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-10" tabindex="-1"></a><span class="kw">WORKDIR</span> /workspace</span>
+<span id="cb10-11"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-11" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-12" tabindex="-1"></a><span class="co"># Limit parallel compilation to reduce memory usage</span></span>
+<span id="cb10-13"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-13" tabindex="-1"></a><span class="kw">ENV</span> MAKEFLAGS=<span class="st">&quot;-j1&quot;</span></span>
+<span id="cb10-14"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-14" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-15" tabindex="-1"></a><span class="co"># Install the required R packages</span></span>
+<span id="cb10-16"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-16" tabindex="-1"></a><span class="kw">RUN</span> <span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">&quot;BiocManager::install(c( </span><span class="dt">\</span></span>
+<span id="cb10-17"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-17" tabindex="-1"></a><span class="st">    &#39;tidyverse&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-18"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-18" tabindex="-1"></a><span class="st">    &#39;Rsubread&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-19"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-19" tabindex="-1"></a><span class="st">    &#39;DESeq2&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-20"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-20" tabindex="-1"></a><span class="st">    &#39;GOstats&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-21"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-21" tabindex="-1"></a><span class="st">    &#39;pheatmap&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-22"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-22" tabindex="-1"></a><span class="st">    &#39;AnnotationDbi&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-23"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-23" tabindex="-1"></a><span class="st">    &#39;org.Hs.eg.db&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-24"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-24" tabindex="-1"></a><span class="st">    &#39;rmarkdown&#39;, </span><span class="dt">\</span></span>
+<span id="cb10-25"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-25" tabindex="-1"></a><span class="st">    &#39;knitr&#39; </span><span class="dt">\</span></span>
+<span id="cb10-26"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-26" tabindex="-1"></a><span class="st">    ), ask = FALSE, update = FALSE, Ncpus = 1)&quot;</span></span>
+<span id="cb10-27"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-27" tabindex="-1"></a></span>
+<span id="cb10-28"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-28" tabindex="-1"></a><span class="co"># Start an interactive R session by default</span></span>
+<span id="cb10-29"><a href="reproduceerbare-bio-informatica-met-docker.html#cb10-29" tabindex="-1"></a><span class="kw">CMD</span> [<span class="st">&quot;R&quot;</span>, <span class="st">&quot;--vanilla&quot;</span>]</span></code></pre></div>
+<p>De Dockerfile bouwt voort op de officiële Bioconductor-image en installeert de aanvullende R-packages die nodig zijn voor de geselecteerde bio-informatische toepassing.</p>
+<p>Vanwege het beschikbare werkgeheugen is ervoor gekozen package-installaties en compilatie niet parallel uit te voeren.</p>
+</div>
+<div id="uitleg-van-de-dockerfile" class="section level3 unnumbered hasAnchor">
+<h3>Uitleg van de Dockerfile<a href="reproduceerbare-bio-informatica-met-docker.html#uitleg-van-de-dockerfile" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Instructie</th>
+<th align="left">Functie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>FROM</code></td>
+<td align="left">Selecteert de Bioconductor-base-image.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>LABEL</code></td>
+<td align="left">Voegt informatie over de auteur, beschrijving en versie toe.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>WORKDIR</code></td>
+<td align="left">Definieert de werkmap binnen de container.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>ENV</code></td>
+<td align="left">Configureert een omgevingsvariabele.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>RUN</code></td>
+<td align="left">Voert software-installatie uit tijdens de build.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>CMD</code></td>
+<td align="left">Start standaard een interactieve R-sessie.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="dockerignore" class="section level3 unnumbered hasAnchor">
+<h3>Dockerignore<a href="reproduceerbare-bio-informatica-met-docker.html#dockerignore" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Het <code>.dockerignore</code>-bestand is gebruikt om onnodige bestanden uit te sluiten van de Docker-buildcontext.</p>
+<pre class="text"><code>.Rhistory
+.RData
+.Rproj.user/
+.git/
+results/
+*.html
+*.fastq
+*.fastq.gz
+*.bam
+*.sam</code></pre>
+<p>Hierdoor worden onder andere tijdelijke bestanden, analyseresultaten en grote sequencingbestanden uitgesloten.</p>
+<p>De oorspronkelijke onderzoeksgegevens worden niet opgenomen in de Docker-image.</p>
+</div>
+<div id="bouwen-van-de-image" class="section level3 unnumbered hasAnchor">
+<h3>Bouwen van de image<a href="reproduceerbare-bio-informatica-met-docker.html#bouwen-van-de-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>De eigen Docker-image is gebouwd met:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb12-1" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> bulk-rnaseq:1.0.0 Docker/</span></code></pre></div>
+<p>Met het argument <code>-t</code> is de image voorzien van de naam <code>bulk-rnaseq</code> en versietag <code>1.0.0</code>.</p>
+<p>De build is succesvol afgerond.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Eigenschap</th>
+<th align="left">Resultaat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Image</td>
+<td align="left">bulk-rnaseq:1.0.0</td>
+</tr>
+<tr class="even">
+<td align="left">Buildstatus</td>
+<td align="left">Succesvol</td>
+</tr>
+<tr class="odd">
+<td align="left">Totale buildtijd</td>
+<td align="left">396.4 seconden</td>
+</tr>
+<tr class="even">
+<td align="left">Package-installatie</td>
+<td align="left">283.6 seconden</td>
+</tr>
+<tr class="odd">
+<td align="left">Disk usage</td>
+<td align="left">7.81 GB</td>
+</tr>
+<tr class="even">
+<td align="left">Content size</td>
+<td align="left">1.91 GB</td>
+</tr>
+</tbody>
+</table>
+<p>De oorspronkelijke Bioconductor-image had een gerapporteerde disk usage van 6.56 GB.</p>
+<p>Na toevoeging van de benodigde softwareafhankelijkheden is de gerapporteerde grootte van de eigen image toegenomen met 1.25 GB.</p>
+<p>Docker kan gedeelde imagelagen hergebruiken. De afzonderlijk gerapporteerde imagegroottes hoeven daarom niet overeen te komen met de totale fysieke opslag die beide images gezamenlijk gebruiken.</p>
+</div>
+<div id="interactieve-container" class="section level3 unnumbered hasAnchor">
+<h3>Interactieve container<a href="reproduceerbare-bio-informatica-met-docker.html#interactieve-container" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Na het bouwen van de image is een interactieve R-sessie gestart.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb13-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>Binnen deze container is gecontroleerd of DESeq2 geladen kon worden.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb14-1" tabindex="-1"></a><span class="fu">library</span>(DESeq2)</span>
+<span id="cb14-2"><a href="reproduceerbare-bio-informatica-met-docker.html#cb14-2" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="reproduceerbare-bio-informatica-met-docker.html#cb14-3" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div>
+<p>Deze test is succesvol uitgevoerd.</p>
+<p>De container gebruikte Ubuntu 24.04.1 LTS, R 4.4.2 en DESeq2 1.46.0.</p>
+</div>
+</div>
+<div id="validatie-van-de-softwareomgeving" class="section level2 unnumbered hasAnchor">
+<h2>Validatie van de softwareomgeving<a href="reproduceerbare-bio-informatica-met-docker.html#validatie-van-de-softwareomgeving" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="packagevalidatie" class="section level3 unnumbered hasAnchor">
+<h3>Packagevalidatie<a href="reproduceerbare-bio-informatica-met-docker.html#packagevalidatie" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Een succesvolle Docker-build garandeert niet automatisch dat alle benodigde R-packages correct kunnen worden geladen.</p>
+<p>Daarom is een afzonderlijk validatiescript ontwikkeld waarin ieder vereist package wordt gecontroleerd.</p>
+<p>Het volledige script bevindt zich in:</p>
+<p><code>Docker/tests/validate_environment.R</code></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-1" tabindex="-1"></a>packages <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb15-2"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-2" tabindex="-1"></a>  <span class="st">&quot;tidyverse&quot;</span>,</span>
+<span id="cb15-3"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-3" tabindex="-1"></a>  <span class="st">&quot;Rsubread&quot;</span>,</span>
+<span id="cb15-4"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-4" tabindex="-1"></a>  <span class="st">&quot;DESeq2&quot;</span>,</span>
+<span id="cb15-5"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-5" tabindex="-1"></a>  <span class="st">&quot;GOstats&quot;</span>,</span>
+<span id="cb15-6"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-6" tabindex="-1"></a>  <span class="st">&quot;pheatmap&quot;</span>,</span>
+<span id="cb15-7"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-7" tabindex="-1"></a>  <span class="st">&quot;AnnotationDbi&quot;</span>,</span>
+<span id="cb15-8"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-8" tabindex="-1"></a>  <span class="st">&quot;org.Hs.eg.db&quot;</span>,</span>
+<span id="cb15-9"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-9" tabindex="-1"></a>  <span class="st">&quot;rmarkdown&quot;</span>,</span>
+<span id="cb15-10"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-10" tabindex="-1"></a>  <span class="st">&quot;knitr&quot;</span></span>
+<span id="cb15-11"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-11" tabindex="-1"></a>)</span>
+<span id="cb15-12"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-12" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-13" tabindex="-1"></a><span class="cf">for</span> (package <span class="cf">in</span> packages) {</span>
+<span id="cb15-14"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-14" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-15" tabindex="-1"></a>  available <span class="ot">&lt;-</span> <span class="fu">requireNamespace</span>(</span>
+<span id="cb15-16"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-16" tabindex="-1"></a>    package,</span>
+<span id="cb15-17"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-17" tabindex="-1"></a>    <span class="at">quietly =</span> <span class="cn">TRUE</span></span>
+<span id="cb15-18"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-18" tabindex="-1"></a>  )</span>
+<span id="cb15-19"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-19" tabindex="-1"></a></span>
+<span id="cb15-20"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-20" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>available) {</span>
+<span id="cb15-21"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-21" tabindex="-1"></a></span>
+<span id="cb15-22"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-22" tabindex="-1"></a>    <span class="fu">stop</span>(</span>
+<span id="cb15-23"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-23" tabindex="-1"></a>      <span class="fu">paste</span>(package, <span class="st">&quot;could not be loaded&quot;</span>)</span>
+<span id="cb15-24"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-24" tabindex="-1"></a>    )</span>
+<span id="cb15-25"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-25" tabindex="-1"></a></span>
+<span id="cb15-26"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-26" tabindex="-1"></a>  }</span>
+<span id="cb15-27"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-27" tabindex="-1"></a></span>
+<span id="cb15-28"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-28" tabindex="-1"></a>  <span class="fu">message</span>(</span>
+<span id="cb15-29"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-29" tabindex="-1"></a>    package,</span>
+<span id="cb15-30"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-30" tabindex="-1"></a>    <span class="st">&quot;: &quot;</span>,</span>
+<span id="cb15-31"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-31" tabindex="-1"></a>    <span class="fu">packageVersion</span>(package)</span>
+<span id="cb15-32"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-32" tabindex="-1"></a>  )</span>
+<span id="cb15-33"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-33" tabindex="-1"></a></span>
+<span id="cb15-34"><a href="reproduceerbare-bio-informatica-met-docker.html#cb15-34" tabindex="-1"></a>}</span></code></pre></div>
+<p>Bovenstaande code toont het centrale validatieprincipe. Het volledige validatiescript exporteert daarnaast een overzicht van de packageversies en de informatie over de R-omgeving.</p>
+</div>
+<div id="bind-mounts" class="section level3 unnumbered hasAnchor">
+<h3>Bind mounts<a href="reproduceerbare-bio-informatica-met-docker.html#bind-mounts" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Om lokale scripts binnen de Docker-container te kunnen uitvoeren, is gebruikgemaakt van een bind mount. De onderstaande Docker-commando’s zijn uitgevoerd vanuit de Windows-opdrachtprompt (CMD), waarbij de hoofdmap van het portfolio als huidige werkmap is ingesteld.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode cmd"><code class="sourceCode dosbat"><span id="cb16-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb16-1" tabindex="-1"></a>docker run -<span class="at">-rm</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="pp">%</span><span class="va">cd</span><span class="pp">%</span><span class="st">/Docker:/workspace&quot;</span> bulk<span class="at">-rnaseq:</span>1.0.0 Rscript tests<span class="at">/validate_environment</span>.R</span></code></pre></div>
+<p>Hierbij wordt de lokale projectmap <code>Docker/</code> gekoppeld aan de map <code>/workspace</code> binnen de container.</p>
+<p>De container kan hierdoor scripts lezen en resultaten rechtstreeks naar mijn lokale computer schrijven.</p>
+<p>Dit is belangrijk omdat bestanden die uitsluitend binnen een tijdelijke container worden opgeslagen, verloren kunnen gaan wanneer de container wordt verwijderd.</p>
+</div>
+<div id="resultaten-packagevalidatie" class="section level3 unnumbered hasAnchor">
+<h3>Resultaten packagevalidatie<a href="reproduceerbare-bio-informatica-met-docker.html#resultaten-packagevalidatie" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<caption><span id="tab:docker-package-results">Table 1: </span>Resultaten van de packagevalidatie.</caption>
+<thead>
+<tr class="header">
+<th align="left">Package</th>
+<th align="left">Versie</th>
+<th align="left">Beschikbaar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">tidyverse</td>
+<td align="left">2.0.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">Rsubread</td>
+<td align="left">2.20.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">DESeq2</td>
+<td align="left">1.46.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">GOstats</td>
+<td align="left">2.72.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">pheatmap</td>
+<td align="left">1.0.13</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">AnnotationDbi</td>
+<td align="left">1.68.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">org.Hs.eg.db</td>
+<td align="left">3.20.0</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">rmarkdown</td>
+<td align="left">2.33</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">knitr</td>
+<td align="left">1.53</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>Alle negen benodigde R-packages konden succesvol worden geladen.</p>
+<p>De gevalideerde softwareversies zijn geëxporteerd naar <code>package_validation.csv</code>. Daarnaast is met <code>sessionInfo()</code> informatie over de computationele omgeving opgeslagen in <code>sessionInfo.txt</code>.</p>
+</div>
+</div>
+<div id="functionele-deseq2-validatie" class="section level2 unnumbered hasAnchor">
+<h2>Functionele DESeq2-validatie<a href="reproduceerbare-bio-informatica-met-docker.html#functionele-deseq2-validatie" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="doel" class="section level3 unnumbered hasAnchor">
+<h3>Doel<a href="reproduceerbare-bio-informatica-met-docker.html#doel" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Naast de controle van de geïnstalleerde packages wilde ik aantonen dat de Docker-image daadwerkelijk gebruikt kon worden voor een bio-informatische analyse.</p>
+<p>Hiervoor is een afzonderlijke demonstratieanalyse ontwikkeld met DESeq2 en gesimuleerde genexpressiedata.</p>
+<p>De demonstratie is gebaseerd op de algemene onderzoeksopzet van het oorspronkelijke bulk RNA-seq-project, maar bevat geen oorspronkelijke biologische sequencinggegevens.</p>
+</div>
+<div id="simulatieopzet" class="section level3 unnumbered hasAnchor">
+<h3>Simulatieopzet<a href="reproduceerbare-bio-informatica-met-docker.html#simulatieopzet" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Eigenschap</th>
+<th align="left">Waarde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Aantal genen</td>
+<td align="left">1000</td>
+</tr>
+<tr class="even">
+<td align="left">Aantal samples</td>
+<td align="left">6</td>
+</tr>
+<tr class="odd">
+<td align="left">Condities</td>
+<td align="left">Kidney en Brain</td>
+</tr>
+<tr class="even">
+<td align="left">Samples per conditie</td>
+<td align="left">3</td>
+</tr>
+<tr class="odd">
+<td align="left">Gesimuleerde DE-genen</td>
+<td align="left">100</td>
+</tr>
+<tr class="even">
+<td align="left">Random seed</td>
+<td align="left">42</td>
+</tr>
+<tr class="odd">
+<td align="left">Significantiedrempel</td>
+<td align="left">0.05</td>
+</tr>
+</tbody>
+</table>
+<p>De count data zijn gegenereerd met een negatief-binomiale verdeling.</p>
+<p>Voor de eerste 100 genen zijn de counts in de Brain-conditie vermenigvuldigd met vier om een verschil in expressie te simuleren.</p>
+<p>Hierdoor is vooraf bekend welke genen een gesimuleerd expressieverschil hebben gekregen.</p>
+</div>
+<div id="genereren-van-de-count-data" class="section level3 unnumbered hasAnchor">
+<h3>Genereren van de count data<a href="reproduceerbare-bio-informatica-met-docker.html#genereren-van-de-count-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb17-2"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-2" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-3" tabindex="-1"></a>n_genes <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb17-4"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-4" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-5" tabindex="-1"></a>n_samples <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb17-6"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-6" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-7" tabindex="-1"></a>condition <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb17-8"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-8" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Kidney&quot;</span>, <span class="st">&quot;Brain&quot;</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb17-9"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-9" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Kidney&quot;</span>, <span class="st">&quot;Brain&quot;</span>)</span>
+<span id="cb17-10"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-10" tabindex="-1"></a>)</span>
+<span id="cb17-11"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-11" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-12" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
+<span id="cb17-13"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-13" tabindex="-1"></a>  <span class="fu">rnbinom</span>(</span>
+<span id="cb17-14"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-14" tabindex="-1"></a>    n_genes <span class="sc">*</span> n_samples,</span>
+<span id="cb17-15"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-15" tabindex="-1"></a>    <span class="at">mu =</span> <span class="dv">100</span>,</span>
+<span id="cb17-16"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-16" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">10</span></span>
+<span id="cb17-17"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-17" tabindex="-1"></a>  ),</span>
+<span id="cb17-18"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-18" tabindex="-1"></a>  <span class="at">nrow =</span> n_genes,</span>
+<span id="cb17-19"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-19" tabindex="-1"></a>  <span class="at">ncol =</span> n_samples</span>
+<span id="cb17-20"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-20" tabindex="-1"></a>)</span>
+<span id="cb17-21"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-21" tabindex="-1"></a></span>
+<span id="cb17-22"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-22" tabindex="-1"></a><span class="fu">rownames</span>(counts) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
+<span id="cb17-23"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-23" tabindex="-1"></a>  <span class="st">&quot;Gene_&quot;</span>, <span class="fu">seq_len</span>(n_genes)</span>
+<span id="cb17-24"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-24" tabindex="-1"></a>)</span>
+<span id="cb17-25"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-25" tabindex="-1"></a></span>
+<span id="cb17-26"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-26" tabindex="-1"></a><span class="fu">colnames</span>(counts) <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb17-27"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-27" tabindex="-1"></a>  <span class="st">&quot;Kidney_1&quot;</span>,</span>
+<span id="cb17-28"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-28" tabindex="-1"></a>  <span class="st">&quot;Kidney_2&quot;</span>,</span>
+<span id="cb17-29"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-29" tabindex="-1"></a>  <span class="st">&quot;Kidney_3&quot;</span>,</span>
+<span id="cb17-30"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-30" tabindex="-1"></a>  <span class="st">&quot;Brain_1&quot;</span>,</span>
+<span id="cb17-31"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-31" tabindex="-1"></a>  <span class="st">&quot;Brain_2&quot;</span>,</span>
+<span id="cb17-32"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-32" tabindex="-1"></a>  <span class="st">&quot;Brain_3&quot;</span></span>
+<span id="cb17-33"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-33" tabindex="-1"></a>)</span>
+<span id="cb17-34"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-34" tabindex="-1"></a></span>
+<span id="cb17-35"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-35" tabindex="-1"></a>counts[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">4</span><span class="sc">:</span><span class="dv">6</span>] <span class="ot">&lt;-</span> counts[<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">4</span><span class="sc">:</span><span class="dv">6</span>] <span class="sc">*</span> <span class="dv">4</span></span>
+<span id="cb17-36"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-36" tabindex="-1"></a></span>
+<span id="cb17-37"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-37" tabindex="-1"></a>sample_metadata <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb17-38"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-38" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="fu">colnames</span>(counts),</span>
+<span id="cb17-39"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-39" tabindex="-1"></a>  <span class="at">condition =</span> condition</span>
+<span id="cb17-40"><a href="reproduceerbare-bio-informatica-met-docker.html#cb17-40" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="differential-gene-expression" class="section level3 unnumbered hasAnchor">
+<h3>Differential Gene Expression<a href="reproduceerbare-bio-informatica-met-docker.html#differential-gene-expression" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-1" tabindex="-1"></a><span class="fu">library</span>(DESeq2)</span>
+<span id="cb18-2"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-2" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-3" tabindex="-1"></a>dds <span class="ot">&lt;-</span> <span class="fu">DESeqDataSetFromMatrix</span>(</span>
+<span id="cb18-4"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-4" tabindex="-1"></a>  <span class="at">countData =</span> counts,</span>
+<span id="cb18-5"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-5" tabindex="-1"></a>  <span class="at">colData =</span> sample_metadata,</span>
+<span id="cb18-6"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-6" tabindex="-1"></a>  <span class="at">design =</span> <span class="sc">~</span> condition</span>
+<span id="cb18-7"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-7" tabindex="-1"></a>)</span>
+<span id="cb18-8"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-8" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-9" tabindex="-1"></a>dds <span class="ot">&lt;-</span> <span class="fu">DESeq</span>(dds)</span>
+<span id="cb18-10"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-10" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-11" tabindex="-1"></a>results_deseq2 <span class="ot">&lt;-</span> <span class="fu">results</span>(</span>
+<span id="cb18-12"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-12" tabindex="-1"></a>  dds,</span>
+<span id="cb18-13"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-13" tabindex="-1"></a>  <span class="at">contrast =</span> <span class="fu">c</span>(<span class="st">&quot;condition&quot;</span>, <span class="st">&quot;Brain&quot;</span>, <span class="st">&quot;Kidney&quot;</span>),</span>
+<span id="cb18-14"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-14" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.05</span></span>
+<span id="cb18-15"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-15" tabindex="-1"></a>)</span>
+<span id="cb18-16"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-16" tabindex="-1"></a></span>
+<span id="cb18-17"><a href="reproduceerbare-bio-informatica-met-docker.html#cb18-17" tabindex="-1"></a><span class="fu">summary</span>(results_deseq2)</span></code></pre></div>
+<p>DESeq2 voert onder andere normalisatie, dispersieschatting en statistische modellering uit om verschillen in genexpressie tussen beide condities te onderzoeken.</p>
+<p>Het volledige analysescript bevindt zich in:</p>
+<p><code>Docker/tests/test_deseq2.R</code></p>
+</div>
+<div id="uitvoering-binnen-docker" class="section level3 unnumbered hasAnchor">
+<h3>Uitvoering binnen Docker<a href="reproduceerbare-bio-informatica-met-docker.html#uitvoering-binnen-docker" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>De demonstratieanalyse is uitgevoerd met:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode cmd"><code class="sourceCode dosbat"><span id="cb19-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb19-1" tabindex="-1"></a>docker run -<span class="at">-rm</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="pp">%</span><span class="va">cd</span><span class="pp">%</span><span class="st">/Docker:/workspace&quot;</span> bulk<span class="at">-rnaseq:</span>1.0.0 Rscript tests<span class="at">/test_deseq2</span>.R</span></code></pre></div>
+<p>De analyse is volledig uitgevoerd binnen de containeromgeving.</p>
+<p>De gegenereerde resultaten zijn via de bind mount opgeslagen op mijn lokale computer.</p>
+</div>
+</div>
+<div id="resultaten-functionele-validatie" class="section level2 unnumbered hasAnchor">
+<h2>Resultaten functionele validatie<a href="reproduceerbare-bio-informatica-met-docker.html#resultaten-functionele-validatie" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="samenvatting-van-de-analyseresultaten" class="section level3 unnumbered hasAnchor">
+<h3>Samenvatting van de analyseresultaten<a href="reproduceerbare-bio-informatica-met-docker.html#samenvatting-van-de-analyseresultaten" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<caption><span id="tab:docker-functional-results">Table 2: </span>Resultaten van de functionele DESeq2-validatie.</caption>
+<thead>
+<tr class="header">
+<th align="left">Meetwaarde</th>
+<th align="right">Resultaat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Aantal genen</td>
+<td align="right">1000</td>
+</tr>
+<tr class="even">
+<td align="left">Aantal samples</td>
+<td align="right">6</td>
+</tr>
+<tr class="odd">
+<td align="left">Gesimuleerde DE-genen</td>
+<td align="right">100</td>
+</tr>
+<tr class="even">
+<td align="left">Significante genen</td>
+<td align="right">122</td>
+</tr>
+<tr class="odd">
+<td align="left">True positives</td>
+<td align="right">98</td>
+</tr>
+<tr class="even">
+<td align="left">False positives</td>
+<td align="right">24</td>
+</tr>
+<tr class="odd">
+<td align="left">False negatives</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="left">True negatives</td>
+<td align="right">876</td>
+</tr>
+</tbody>
+</table>
+<p>Van de 100 gesimuleerde differentieel tot expressie komende genen zijn 98 genen als statistisch significant geïdentificeerd.</p>
+<p>In totaal zijn 122 genen significant geclassificeerd, waarvan 100 een positieve log2 fold change en 22 een negatieve log2 fold change hadden.</p>
+</div>
+<div id="classificatieresultaten" class="section level3 unnumbered hasAnchor">
+<h3>Classificatieresultaten<a href="reproduceerbare-bio-informatica-met-docker.html#classificatieresultaten" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<caption><span id="tab:docker-confusion-matrix">Table 3: </span>Vergelijking tussen gesimuleerde expressieverschillen en statistische classificatie.</caption>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="right">Significant</th>
+<th align="right">Niet significant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Gesimuleerde DE</td>
+<td align="right">98</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="left">Geen gesimuleerde DE</td>
+<td align="right">24</td>
+<td align="right">876</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption><span id="tab:docker-performance-metrics">Table 4: </span>Beschrijvende prestatiematen van de gesimuleerde analyse.</caption>
+<thead>
+<tr class="header">
+<th align="left">Meetwaarde</th>
+<th align="right">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Sensitiviteit</td>
+<td align="right">98.00</td>
+</tr>
+<tr class="even">
+<td align="left">Specificiteit</td>
+<td align="right">97.33</td>
+</tr>
+<tr class="odd">
+<td align="left">Precisie</td>
+<td align="right">80.33</td>
+</tr>
+<tr class="even">
+<td align="left">Accuracy</td>
+<td align="right">97.40</td>
+</tr>
+<tr class="odd">
+<td align="left">False Discovery Proportion</td>
+<td align="right">19.67</td>
+</tr>
+<tr class="even">
+<td align="left">F1-score</td>
+<td align="right">88.29</td>
+</tr>
+</tbody>
+</table>
+<p>De analyse detecteerde 98% van de gesimuleerde DE-genen.</p>
+<p>De relatief hoge False Discovery Proportion laat echter zien dat ook genen zonder gesimuleerde differentiële expressie significant werden geclassificeerd.</p>
+<p>Deze resultaten moeten voorzichtig worden geïnterpreteerd. De simulatie is eenvoudig opgezet en het rechtstreeks vermenigvuldigen van counts beïnvloedt naast het gemiddelde ook de variantiestructuur.</p>
+<p>De demonstratie is daarom niet bedoeld als een uitgebreide statistische benchmark van DESeq2, maar uitsluitend als functionele validatie van de Docker-omgeving.</p>
+</div>
+<div id="volcano-plot" class="section level3 unnumbered hasAnchor">
+<h3>Volcano plot<a href="reproduceerbare-bio-informatica-met-docker.html#volcano-plot" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:docker-volcano-plot"></span>
+<img src="Docker/results/volcano_plot.png" alt="Volcano plot van de gesimuleerde Brain versus Kidney DESeq2-analyse." width="85%" />
+<p class="caption">
+Figure 1: Volcano plot van de gesimuleerde Brain versus Kidney DESeq2-analyse.
+</p>
+</div>
+<p>De volcano plot visualiseert de relatie tussen de log2 fold change en de negatieve log10-transformatie van de gecorrigeerde p-waarde.</p>
+<p>De horizontale stippellijn geeft de significantiedrempel van 0.05 aan.</p>
+<p>De aanwezigheid van voornamelijk sterk significante positieve fold changes komt overeen met de gesimuleerde verhoogde expressie binnen de Brain-conditie.</p>
+<p>Omdat de gegevens volledig gesimuleerd zijn, kunnen uit deze resultaten geen biologische conclusies worden getrokken over daadwerkelijke verschillen tussen nier- en hersenweefsel.</p>
+</div>
+</div>
+<div id="reproduceerbaarheid" class="section level2 unnumbered hasAnchor">
+<h2>Reproduceerbaarheid<a href="reproduceerbare-bio-informatica-met-docker.html#reproduceerbaarheid" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="methode" class="section level3 unnumbered hasAnchor">
+<h3>Methode<a href="reproduceerbare-bio-informatica-met-docker.html#methode" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Om de computationele reproduceerbaarheid te onderzoeken, is het DESeq2-validatiescript tweemaal uitgevoerd in afzonderlijke Docker-containers.</p>
+<p>Bij beide uitvoeringen zijn dezelfde componenten gebruikt:</p>
+<ul>
+<li>Docker-image bulk-rnaseq:1.0.0.</li>
+<li>R 4.4.2.</li>
+<li>Bioconductor 3.20.</li>
+<li>DESeq2 1.46.0.</li>
+<li>Hetzelfde R-script.</li>
+<li>Random seed 42.</li>
+<li>Significantiedrempel 0.05.</li>
+</ul>
+<p>De geëxporteerde differential expression-resultaten en validatiesamenvattingen zijn vervolgens ingelezen en vergeleken.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb20-1" tabindex="-1"></a><span class="co"># Import the results of the first execution</span></span>
+<span id="cb20-2"><a href="reproduceerbare-bio-informatica-met-docker.html#cb20-2" tabindex="-1"></a>first_run <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb20-3"><a href="reproduceerbare-bio-informatica-met-docker.html#cb20-3" tabindex="-1"></a>  <span class="st">&quot;Docker/results/deseq2_results.csv&quot;</span></span>
+<span id="cb20-4"><a href="reproduceerbare-bio-informatica-met-docker.html#cb20-4" tabindex="-1"></a>)</span>
+<span id="cb20-5"><a href="reproduceerbare-bio-informatica-met-docker.html#cb20-5" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="reproduceerbare-bio-informatica-met-docker.html#cb20-6" tabindex="-1"></a>first_summary <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb20-7"><a href="reproduceerbare-bio-informatica-met-docker.html#cb20-7" tabindex="-1"></a>  <span class="st">&quot;Docker/results/test_results.csv&quot;</span></span>
+<span id="cb20-8"><a href="reproduceerbare-bio-informatica-met-docker.html#cb20-8" tabindex="-1"></a>)</span></code></pre></div>
+<p>Vervolgens wordt de analyse opnieuw uitgevoerd in een afzonderlijke Docker-container.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode cmd"><code class="sourceCode dosbat"><span id="cb21-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb21-1" tabindex="-1"></a>docker run -<span class="at">-rm</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="pp">%</span><span class="va">cd</span><span class="pp">%</span><span class="st">/Docker:/workspace&quot;</span> bulk<span class="at">-rnaseq:</span>1.0.0 Rscript tests<span class="at">/test_deseq2</span>.R</span></code></pre></div>
+<p>Nadat de tweede uitvoering is afgerond, worden de nieuwe resultaten ingelezen en vergeleken met de resultaten van de eerste uitvoering.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-1" tabindex="-1"></a><span class="co"># Import the results of the second execution</span></span>
+<span id="cb22-2"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-2" tabindex="-1"></a>second_run <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb22-3"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-3" tabindex="-1"></a>  <span class="st">&quot;Docker/results/deseq2_results.csv&quot;</span></span>
+<span id="cb22-4"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-4" tabindex="-1"></a>)</span>
+<span id="cb22-5"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-5" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-6" tabindex="-1"></a>second_summary <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb22-7"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-7" tabindex="-1"></a>  <span class="st">&quot;Docker/results/test_results.csv&quot;</span></span>
+<span id="cb22-8"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-8" tabindex="-1"></a>)</span>
+<span id="cb22-9"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-9" tabindex="-1"></a></span>
+<span id="cb22-10"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-10" tabindex="-1"></a><span class="co"># Compare both executions</span></span>
+<span id="cb22-11"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-11" tabindex="-1"></a><span class="fu">identical</span>(first_run, second_run)</span>
+<span id="cb22-12"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-12" tabindex="-1"></a></span>
+<span id="cb22-13"><a href="reproduceerbare-bio-informatica-met-docker.html#cb22-13" tabindex="-1"></a><span class="fu">identical</span>(first_summary, second_summary)</span></code></pre></div>
+</div>
+<div id="resultaten-reproduceerbaarheidstest" class="section level3 unnumbered hasAnchor">
+<h3>Resultaten reproduceerbaarheidstest<a href="reproduceerbare-bio-informatica-met-docker.html#resultaten-reproduceerbaarheidstest" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<table>
+<caption><span id="tab:docker-reproducibility-results">Table 5: </span>Vergelijking van twee afzonderlijke uitvoeringen binnen dezelfde Docker-image.</caption>
+<thead>
+<tr class="header">
+<th align="left">Reproduceerbaarheidstest</th>
+<th align="left">Identieke resultaten</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Differential expression results</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">Validation summary</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>Beide vergelijkingen resulteerden in <code>TRUE</code>.</p>
+<p>Hieruit blijkt dat de twee afzonderlijke uitvoeringen met dezelfde Docker-image, analysecode en random seed identieke geëxporteerde analyseresultaten hebben opgeleverd.</p>
+<p>Deze test ondersteunt de computationele reproduceerbaarheid binnen de geteste omgeving.</p>
+<p>Er is echter niet onderzocht of een toekomstige rebuild van de Docker-image of uitvoering op andere hardware eveneens exact dezelfde resultaten oplevert.</p>
+</div>
+</div>
+<div id="publicatie-op-docker-hub" class="section level2 unnumbered hasAnchor">
+<h2>Publicatie op Docker Hub<a href="reproduceerbare-bio-informatica-met-docker.html#publicatie-op-docker-hub" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="distributie-van-de-docker-image" class="section level3 unnumbered hasAnchor">
+<h3>Distributie van de Docker-image<a href="reproduceerbare-bio-informatica-met-docker.html#distributie-van-de-docker-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Na succesvolle validatie is de Docker-image gepubliceerd op Docker Hub.</p>
+<p>Hierdoor kan de gebouwde softwareomgeving door andere gebruikers worden opgehaald zonder eerst alle R-packages opnieuw te installeren.</p>
+<p>De lokale image is eerst voorzien van een tag die verwijst naar mijn Docker Hub-account.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb23-1" tabindex="-1"></a><span class="ex">docker</span> tag bulk-rnaseq:1.0.0 mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>Vervolgens is de image gepubliceerd.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb24-1" tabindex="-1"></a><span class="ex">docker</span> push mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>De publicatie is succesvol afgerond.</p>
+</div>
+<div id="docker-omgeving-voor-bulk-rna-seq" class="section level3 unnumbered hasAnchor docker-product-card">
+<h3>Docker-omgeving voor bulk RNA-seq<a href="reproduceerbare-bio-informatica-met-docker.html#docker-omgeving-voor-bulk-rna-seq" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>Versie:</strong> 1.0.0</p>
+<p><strong>Auteur:</strong> Maurice Boedart</p>
+<p><strong>Base image:</strong> Bioconductor 3.20</p>
+<p><strong>R-versie:</strong> 4.4.2</p>
+<p><strong>Validatiestatus:</strong> Alle negen R-packages succesvol geladen</p>
+<p><strong>Functionele validatie:</strong> DESeq2-analyse succesvol uitgevoerd</p>
+<p><strong>Reproduceerbaarheid:</strong> Beide vergelijkingen identiek</p>
+<p><strong>Beschikbaarheid:</strong> Publiek via Docker Hub</p>
+<p><a class="docker-hub-button"
+   href="https://hub.docker.com/r/mauriceboedart/bulk-rnaseq"
+   target="_blank"
+   rel="noopener noreferrer">
+Bekijk de Docker Hub-repository ↗
+</a></p>
+</div>
+<div id="de-gepubliceerde-image-gebruiken" class="section level3 unnumbered hasAnchor">
+<h3>De gepubliceerde image gebruiken<a href="reproduceerbare-bio-informatica-met-docker.html#de-gepubliceerde-image-gebruiken" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>De image kan worden opgehaald met:</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb25-1" tabindex="-1"></a><span class="ex">docker</span> pull mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>Een interactieve R-sessie kan worden gestart met:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="reproduceerbare-bio-informatica-met-docker.html#cb26-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> mauriceboedart/bulk-rnaseq:1.0.0</span></code></pre></div>
+<p>De validatiescripts bevinden zich afzonderlijk in de GitHub-repository van mijn portfolio.</p>
+<p>Na publicatie is de image opnieuw opgehaald en is de packagevalidatie opnieuw succesvol uitgevoerd.</p>
+<p>Bij deze controle konden bestaande lokale imagelagen worden hergebruikt. Een volledig onafhankelijke distributietest op een andere computer is nog niet uitgevoerd.</p>
+</div>
+</div>
+<div id="problemen-en-oplossingen" class="section level2 unnumbered hasAnchor">
+<h2>Problemen en oplossingen<a href="reproduceerbare-bio-informatica-met-docker.html#problemen-en-oplossingen" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Tijdens de ontwikkeling en validatie zijn verschillende technische en methodologische aandachtspunten vastgesteld.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Probleem of aandachtspunt</th>
+<th align="left">Oplossing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Verschillen tussen lokale R-installatie en containeromgeving</td>
+<td align="left">R- en Bioconductor-versies binnen de container gecontroleerd.</td>
+</tr>
+<tr class="even">
+<td align="left">Beperkt beschikbaar werkgeheugen</td>
+<td align="left">Parallelle package-installatie en compilatie beperkt.</td>
+</tr>
+<tr class="odd">
+<td align="left">Verborgen configuratiebestanden in RStudio</td>
+<td align="left">Verborgen bestanden zichtbaar gemaakt of rechtstreeks geopend.</td>
+</tr>
+<tr class="even">
+<td align="left">Lokale scripts niet automatisch beschikbaar in Docker</td>
+<td align="left">Bind mounts toegepast.</td>
+</tr>
+<tr class="odd">
+<td align="left">Mogelijk verlies van resultaten na verwijderen container</td>
+<td align="left">Resultaten via de bind mount lokaal opgeslagen.</td>
+</tr>
+<tr class="even">
+<td align="left">Verschillende significantiedrempels in DESeq2 en eigen classificatie</td>
+<td align="left">Alpha expliciet ingesteld op 0.05.</td>
+</tr>
+<tr class="odd">
+<td align="left">Overbodige NULL-uitvoer bij de samenvatting</td>
+<td align="left">summary() rechtstreeks aangeroepen.</td>
+</tr>
+<tr class="even">
+<td align="left">Parametrische dispersiefit onvoldoende passend</td>
+<td align="left">Automatische lokale dispersiefit geaccepteerd en gedocumenteerd.</td>
+</tr>
+<tr class="odd">
+<td align="left">Softwareafhankelijkheden niet automatisch gevalideerd</td>
+<td align="left">Afzonderlijk packagevalidatiescript ontwikkeld.</td>
+</tr>
+</tbody>
+</table>
+<p>De functionele DESeq2-analyse is ondanks de melding over de dispersiefit succesvol afgerond.</p>
+</div>
+<div id="documentatie-en-eindproduct" class="section level2 unnumbered hasAnchor">
+<h2>Documentatie en eindproduct<a href="reproduceerbare-bio-informatica-met-docker.html#documentatie-en-eindproduct" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Het eindproduct bestaat uit een publiek beschikbare Docker-image en een gedocumenteerde projectstructuur binnen mijn GitHub-portfolio.</p>
+<p>De documentatie is vastgelegd in <code>Docker/README.md</code>.</p>
+<p>Hierin worden onder andere beschreven:</p>
+<ul>
+<li>Het doel van de softwareomgeving.</li>
+<li>De benodigde software.</li>
+<li>De gevalideerde packageversies.</li>
+<li>Het bouwen van de Docker-image.</li>
+<li>Het downloaden van de gepubliceerde image.</li>
+<li>Het uitvoeren van de validatiescripts.</li>
+<li>De gegenereerde resultaten.</li>
+<li>De reproduceerbaarheidstest.</li>
+<li>De beperkingen van het product.</li>
+</ul>
+<p>Hierdoor beschikt een gebruiker over de informatie die nodig is om de softwareomgeving en demonstratieanalyse zelfstandig te gebruiken.</p>
+</div>
+<div id="beperkingen" class="section level2 unnumbered hasAnchor">
+<h2>Beperkingen<a href="reproduceerbare-bio-informatica-met-docker.html#beperkingen" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Hoewel de Docker-image succesvol is ontwikkeld en getest, zijn er verschillende beperkingen.</p>
+<p>Ten eerste is de oorspronkelijke bulk RNA-seq-analyse niet opnieuw uitgevoerd. De demonstratie is uitsluitend gebaseerd op gesimuleerde count data.</p>
+<p>Ten tweede zijn de packages voor alignment, read counting en GO enrichment gevalideerd op laadbaarheid, maar zijn deze analysemethoden niet afzonderlijk functioneel getest binnen de container.</p>
+<p>Daarnaast is niet vastgesteld of alle softwareversies overeenkomen met de oorspronkelijke computationele omgeving van de HU-server.</p>
+<p>Hoewel de Dockerfile een specifieke Bioconductor-release gebruikt, zijn de afzonderlijke packageversies niet volledig vastgezet. Een toekomstige rebuild kan daardoor verschillen in softwareversies opleveren.</p>
+<p>Ook is de reproduceerbaarheid uitsluitend onderzocht met dezelfde Docker-image op mijn eigen computer. Uitvoering op andere hardwareplatformen is nog niet onderzocht.</p>
+<p>Deze beperkingen betekenen dat het product beschouwd moet worden als een gevalideerde bio-informatische softwareomgeving met een reproduceerbare DESeq2-demonstratie, en niet als een volledig gereproduceerde RNA-seq-pipeline.</p>
+</div>
+<div id="reflectie-op-mijn-leerproces" class="section level2 unnumbered hasAnchor">
+<h2>Reflectie op mijn leerproces<a href="reproduceerbare-bio-informatica-met-docker.html#reflectie-op-mijn-leerproces" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="ontwikkeling-van-technische-vaardigheden" class="section level3 unnumbered hasAnchor">
+<h3>Ontwikkeling van technische vaardigheden<a href="reproduceerbare-bio-informatica-met-docker.html#ontwikkeling-van-technische-vaardigheden" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Voorafgaand aan deze opdracht had ik nog geen praktische ervaring met Docker.</p>
+<p>Tijdens de uitvoering heb ik geleerd hoe Docker-images en containers worden gebruikt om computationele softwareomgevingen beschikbaar te stellen.</p>
+<p>Ik heb onder andere ervaring opgedaan met:</p>
+<ul>
+<li>Het downloaden en uitvoeren van bestaande Docker-images.</li>
+<li>Het ontwikkelen van een Dockerfile.</li>
+<li>Het bouwen en taggen van een eigen image.</li>
+<li>Het installeren van R-packages binnen Docker.</li>
+<li>Het koppelen van lokale bestanden via bind mounts.</li>
+<li>Het uitvoeren van R-scripts binnen een container.</li>
+<li>Het functioneel valideren van bio-informatische software.</li>
+<li>Het onderzoeken van computationele reproduceerbaarheid.</li>
+<li>Het publiceren van een image op Docker Hub.</li>
+</ul>
+<p>Een belangrijk inzicht was dat het succesvol installeren van software niet automatisch betekent dat deze software ook daadwerkelijk correct functioneert. Daarom is naast packagevalidatie een afzonderlijke functionele analyse uitgevoerd.</p>
+<p>Ook heb ik geleerd dat containerisatie slechts één onderdeel vormt van reproduceerbaar wetenschappelijk onderzoek. De gebruikte analysecode, invoergegevens, instellingen en softwareversies blijven eveneens belangrijk.</p>
+</div>
+<div id="reflectie-op-de-oorspronkelijke-planning" class="section level3 unnumbered hasAnchor">
+<h3>Reflectie op de oorspronkelijke planning<a href="reproduceerbare-bio-informatica-met-docker.html#reflectie-op-de-oorspronkelijke-planning" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>De oorspronkelijke planning voorzag in een tijdsinvestering van 32 uur, verspreid over meerdere weken.</p>
+<p>Door andere studieverplichtingen en bestuurlijke verantwoordelijkheden ben ik later gestart met de praktische uitvoering dan oorspronkelijk gepland.</p>
+<p>Om de opdracht haalbaar te maken, heb ik de omvang van het product aangepast. In plaats van een volledige RNA-seq-workflow vanaf ruwe sequencingdata opnieuw uit te voeren, heb ik een bestaande analyse gebruikt als uitgangspunt voor de benodigde softwareomgeving.</p>
+<p>Hierdoor kon ik mij concentreren op het primaire leerdoel: het ontwikkelen, uitvoeren, valideren en publiceren van een Docker-image.</p>
+<p>Deze aanpak heeft mij geleerd dat het belangrijk is om binnen softwareontwikkeling onderscheid te maken tussen de noodzakelijke functionaliteit van een product en aanvullende uitbreidingsmogelijkheden.</p>
+</div>
+<div id="verdere-professionele-ontwikkeling" class="section level3 unnumbered hasAnchor">
+<h3>Verdere professionele ontwikkeling<a href="reproduceerbare-bio-informatica-met-docker.html#verdere-professionele-ontwikkeling" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Deze opdracht vormt een eerste praktische kennismaking met containerisatie binnen bio-informatica en data engineering.</p>
+<p>In de toekomst wil ik mij verder verdiepen in:</p>
+<ul>
+<li>Het volledig vastleggen van softwareversies.</li>
+<li>Geautomatiseerde tests binnen Docker.</li>
+<li>Het optimaliseren van Docker-imagegroottes.</li>
+<li>Workflowmanagementsystemen zoals Snakemake en Nextflow.</li>
+<li>Continue integratie en deployment (CI/CD).</li>
+<li>Het uitvoeren van containers binnen HPC- en cloudomgevingen.</li>
+<li>Het containeriseren van volledige bio-informatische analysepipelines.</li>
+</ul>
+<p>Deze onderwerpen sluiten aan bij mijn toekomstige afstudeerstage en professionele ambitie om biologische data-analyse te combineren met data engineering.</p>
+</div>
+</div>
+<div id="conclusie-1" class="section level2 unnumbered hasAnchor">
+<h2>Conclusie<a href="reproduceerbare-bio-informatica-met-docker.html#conclusie-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Tijdens deze vrije portfolio-opdracht heb ik een Docker-image ontwikkeld op basis van de softwareafhankelijkheden van een eerder uitgevoerd bulk RNA-seq-project.</p>
+<p>De ontwikkelde image bevat een R- en Bioconductor-omgeving waarin alle negen benodigde R-packages succesvol konden worden geladen.</p>
+<p>Met een gesimuleerde DESeq2-analyse is aangetoond dat de softwareomgeving functioneel gebruikt kan worden voor differential gene expression-analyse.</p>
+<p>Daarnaast zijn bij twee afzonderlijke containeruitvoeringen identieke geëxporteerde analyseresultaten verkregen.</p>
+<p>De Docker-image is succesvol gepubliceerd op Docker Hub en voorzien van documentatie.</p>
+<p>Hiermee heb ik praktische ervaring opgedaan met containerisatie, softwareafhankelijkheden, functionele validatie, computationele reproduceerbaarheid en softwaredistributie.</p>
+<p>Deze vaardigheden vormen een relevante aanvulling op mijn bestaande biologische en analytische kennis en ondersteunen mijn verdere ontwikkeling binnen bio-informatica en data engineering.</p>
+</div>
+<div id="geraadpleegde-bronnen" class="section level2 unnumbered hasAnchor">
+<h2>Geraadpleegde bronnen<a href="reproduceerbare-bio-informatica-met-docker.html#geraadpleegde-bronnen" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ul>
+<li>Docker. <a href="https://docs.docker.com/">Docker documentation</a>.</li>
+<li>Docker. <a href="https://docs.docker.com/get-started/">Docker Get Started</a>.</li>
+<li>Docker. <a href="https://docs.docker.com/reference/dockerfile/">Dockerfile reference</a>.</li>
+<li>Docker. <a href="https://docs.docker.com/engine/storage/bind-mounts/">Bind mounts</a>.</li>
+<li>Bioconductor. <a href="https://bioconductor.org/help/docker/">Bioconductor Docker documentation</a>.</li>
+<li>Bioconductor. <a href="https://bioconductor.org/news/bioc_3_20_release/">Bioconductor 3.20</a>.</li>
+<li>Bioconductor. <a href="https://bioconductor.org/packages/3.20/bioc/html/DESeq2.html">DESeq2</a>.</li>
+</ul>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="toekomstvisie-professionele-ontwikkeling.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="data-management.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
